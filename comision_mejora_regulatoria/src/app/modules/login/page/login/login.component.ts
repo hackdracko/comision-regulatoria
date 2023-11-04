@@ -7,4 +7,17 @@ import { Component } from '@angular/core';
 })
 export class LoginComponent {
 
+  email: string;
+  password: string;
+
+  constructor() {
+    this.email = '';
+    this.password = '';
+  }
+
+  login() {
+    console.log(this.email);
+    console.log(this.password);
+  }
+
 }
