@@ -1,4 +1,10 @@
 import { Component } from '@angular/core';
+import { FormGroup, FormBuilder, Validators } from '@angular/forms';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { Router } from '@angular/router';
+import { TextConstants } from 'src/app/_constants/texts.contants';
+import { DummyService } from 'src/app/_services/dummy.service';
+import { MessageComponent } from 'src/app/common/message/message.component';
 
 @Component({
   selector: 'app-login',
@@ -7,17 +13,85 @@ import { Component } from '@angular/core';
 })
 export class LoginComponent {
 
-  email: string;
-  password: string;
+  public form: FormGroup;
+  public TEXTS: any;
 
-  constructor() {
-    this.email = '';
-    this.password = '';
+  constructor(
+    private _formBuilder: FormBuilder,
+    private _dialog: MatDialog,
+    private _router: Router,
+    private _dummyService: DummyService
+  ) {
+    this.TEXTS = TextConstants;
+    this.initForm();
+  }
+
+  initForm() {
+    this.form = this._formBuilder.group({
+      username: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(5)]],
+      showPassword: [''],
+    });
+  }
+
+  get username() {
+    return this.form.get('username');
+  }
+  
+  get password() {
+    return this.form.get('password');
+  }
+
+  get showPassword() {
+    return this.form.get('showPassword');
   }
 
   login() {
-    console.log(this.email);
-    console.log(this.password);
+    this._dummyService.getDummieOcr('login.json').then(res => {
+      this.errorMessage();
+    });
   }
+
+  errorMessage() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: TextConstants.MESSAGE_LOGIN_TITLE,
+      content: TextConstants.MESSAGE_LOGIN_CONTENT,
+      cancel: '',
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(result => {
+    });
+  }
+
+  showRecoveryPassword() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '500px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'recovery',
+      title: TextConstants.MESSAGE_RECOVERY_TITLE,
+      content: TextConstants.MESSAGE_RECOVERY_CONTENT,
+      cancel: TextConstants.MESSAGE_CANCEL,
+      accept: TextConstants.MESSAGE_RECOVERY_PASSWORD,
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(result => {
+    });
+  }
+
+  /* async getDummie(document) {
+    let image = '';
+    await this._ocr.getDummieOcr(document).then(res => {
+      image = res.image;
+    });
+    return image;
+  }*/
 
 }

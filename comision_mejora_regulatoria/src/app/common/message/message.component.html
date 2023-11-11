@@ -1,0 +1,31 @@
+<div class="message" *ngIf="data.type==='message'">
+    <div mat-dialog-title class="title">{{data.title}}</div>
+    <div mat-dialog-content class="content">{{data.content}}</div>
+    <div class="actions">
+        <button mat-raised-button *ngIf="data.cancel" color="primary" (click)="close()">{{data.cancel}}</button>
+        <button mat-raised-button *ngIf="data.accept" color="primary" (click)="next()">{{data.accept}}</button>
+    </div>
+</div>
+
+<div class="message" *ngIf="data.type==='recovery'">
+    <div mat-dialog-title class="title">{{data.title}}</div>
+    <div mat-dialog-content class="content-recovery">{{data.content}}</div>
+    <div class="recovery-form">
+        <form [formGroup]="form">
+          <mat-form-field>
+            <mat-label>{{TEXTS.LOGIN_FORM_EMAIL}}</mat-label>
+            <input matInput formControlName="username" placeholder="{{TEXTS.LOGIN_FORM_EMAIL}}">
+          </mat-form-field>
+    
+          <mat-form-field>
+            <mat-label>{{TEXTS.MESSAGE_RECOVERY_NEW_PASSWORD}}</mat-label>
+            <input matInput [type]="showPassword?.value ? 'text' : 'password'" formControlName="password" placeholder="{{TEXTS.MESSAGE_RECOVERY_NEW_PASSWORD}}">
+          </mat-form-field>
+          <mat-checkbox color="primary" formControlName="showPassword">{{TEXTS.LOGIN_FORM_SHOW_PASSWORD}}</mat-checkbox>
+        </form>
+      </div>
+    <div class="actions-recovery">
+        <button mat-raised-button *ngIf="data.cancel" color="primary" (click)="close()">{{data.cancel}}</button>
+        <button mat-raised-button *ngIf="data.accept" [disabled]="!form.valid"  color="primary" (click)="recovery()">{{data.accept}}</button>
+    </div>
+</div>

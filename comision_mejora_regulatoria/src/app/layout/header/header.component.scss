@@ -1,4 +1,19 @@
-.img-header{
-    width: 100%;
-    height: auto;
+.header {
+    .first {
+        height: 180px;
+        padding-left: 80px;
+        background-color: #F0EFEB;
+        img {
+            width: auto;
+            height: 90px;
+        }
+    }
+    .second {
+        height: 6px;
+        background-color: #BEB99B;
+    }
+    .third {
+        height: 18px;
+        background-color: #911A40;
+    }
 }

@@ -1,23 +1,32 @@
+<div class="container">
+  <div class="title">
+    <span>|</span>
+    <div class="description">
+      <span>{{TEXTS.LOGIN_WELCOME}}</span>
+      <span>{{TEXTS.LOGIN_LEGEND1}}</span>
+    </div>
+  </div>
+  <div class="login-form">
+    <form [formGroup]="form">
+      <mat-form-field>
+        <mat-label>{{TEXTS.LOGIN_FORM_EMAIL}}</mat-label>
+        <input matInput formControlName="username" placeholder="{{TEXTS.LOGIN_FORM_EMAIL}}">
+      </mat-form-field>
 
-
-    <div class="login">
-        <form class="custom-form" method="post">
-          <h1>Login</h1>
-          <input
-            type="email"
-            [(ngModel)]="email"
-            name="email"
-            placeholder="Email"
-            required="required"
-          />
-          <input
-            type="password"
-            [(ngModel)]="password"
-            name="password"
-            placeholder="Password"
-            required="required"
-          />
-          <button type="submit" (click)="login()">Log in</button>
-        </form>
-      </div>
-
+      <mat-form-field>
+        <mat-label>{{TEXTS.LOGIN_FORM_PASSWORD}}</mat-label>
+        <input matInput [type]="showPassword?.value ? 'text' : 'password'" formControlName="password" placeholder="{{TEXTS.LOGIN_FORM_PASSWORD}}">
+      </mat-form-field>
+      <mat-checkbox color="primary" formControlName="showPassword">{{TEXTS.LOGIN_FORM_SHOW_PASSWORD}}</mat-checkbox>
+    </form>
+  </div>
+  <div class="login-forget">
+    <div>
+      <span (click)="showRecoveryPassword()">{{TEXTS.LOGIN_FORGET_LEGEND1}}</span>
+      <span>{{TEXTS.LOGIN_FORGET_LEGEND2}}</span>
+    </div>
+  </div>
+  <div class="login-actions">
+    <button mat-raised-button color="primary" [disabled]="!form.valid" (click)="login()">{{TEXTS.LOGIN_LOG}}</button>
+  </div>
+</div>

@@ -1,0 +1,55 @@
+@use '@angular/material' as mat;
+
+@include mat.core();
+
+$my-custom-style: (
+  50: #911A40,
+  100: #F0EFEB,
+  200: #911A40,
+  300: #911A40,
+  400: #911A40,
+  500: #911A40,
+  600: #911A40,
+  700: #911A40,
+  800: #911A40,
+  900: #911A40,
+  A100: #911A40,
+  A200: #911A40,
+  A400: #911A40,
+  A700: #911A40,
+  contrast: (
+    50: white,
+    100: white,
+    200: white,
+    300: white,
+    400: white,
+    500: white,
+    600: white,
+    700: white,
+    800: white,
+    900: white,
+    A100: white,
+    A200: white,
+    A400: white,
+    A700: white,
+  )
+);
+
+$my-primary: mat.define-palette($my-custom-style, 50);
+$my-accent: mat.define-palette($my-custom-style, 100);
+$my-warn: mat.define-palette(mat.$red-palette);
+/* $my-typography: mat.define-typography-config(
+  $font-family: 'Mooli',
+); */
+
+$my-theme: mat.define-light-theme((
+ color: (
+   primary: $my-primary,
+   accent: $my-accent,
+   warn: $my-warn
+ ),
+ // typography: $my-typography,
+ density: 0,
+));
+
+@include mat.all-component-themes($my-theme);
