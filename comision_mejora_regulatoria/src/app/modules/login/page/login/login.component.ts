@@ -3,7 +3,9 @@ import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
+import { AuthService } from 'src/app/_services/auth.service';
 import { DummyService } from 'src/app/_services/dummy.service';
+import { SessionService } from 'src/app/_services/session.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 
 @Component({
@@ -17,6 +19,8 @@ export class LoginComponent {
   public TEXTS: any;
 
   constructor(
+    private _sessionService: SessionService,
+    private _authService: AuthService,
     private _formBuilder: FormBuilder,
     private _dialog: MatDialog,
     private _router: Router,
@@ -48,6 +52,8 @@ export class LoginComponent {
 
   login() {
     this._dummyService.getDummieOcr('login.json').then(res => {
+      this._sessionService.setToken(res.token);
+      this._authService.isAuthenticated();
       this.errorMessage();
     });
   }
@@ -66,6 +72,7 @@ export class LoginComponent {
     const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
 
     dialogRef.afterClosed().subscribe(result => {
+      this._router.navigateByUrl('/main');
     });
   }
 
@@ -86,12 +93,8 @@ export class LoginComponent {
     });
   }
 
-  /* async getDummie(document) {
-    let image = '';
-    await this._ocr.getDummieOcr(document).then(res => {
-      image = res.image;
-    });
-    return image;
-  }*/
+  goToSignIn() {
+    this._router.navigateByUrl('/login/sign-up');
+  }
 
 }

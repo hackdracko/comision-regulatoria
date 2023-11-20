@@ -1,4 +1,25 @@
 export const TextConstants = {
+    FULLNAME: 'Nombre completo',
+    PROFILES: 'Perfil(es)',
+    STATUS: 'Estatus',
+    ACTIONS: 'Acciones',
+    FORMATS: 'Formato(s)',
+    AREA: 'Area',
+    PERSON: 'Persona',
+    CREATE: 'Crear',
+
+    FORM_EMAIL: 'Dirección de correo electrónico',
+    FORM_NAME: 'Nombre',
+    FORM_LASTNAME: 'Apellido paterno',
+    FORM_SECONDLASTNAME: 'Apellido Materno',
+    FORM_SUBJECT: 'Sujeto obligado',
+    FORM_ADDRESS: 'Dirección o unidad',
+    FORM_PHONE: 'Teléfono',
+    FORM_PASSWORD: 'Contraseña',
+    FORM_FOLIO: 'Folio',
+    FORM_SEARCH: 'Buscar',
+    FORM_ID_USER: 'ID Usuario',
+
     LOGIN_WELCOME: 'Bienvenido',
     LOGIN_LEGEND1: 'Ingresa tus datos para iniciar sesión',
     LOGIN_FORM_EMAIL: 'Dirección de correo electrónico',
@@ -18,5 +39,11 @@ export const TextConstants = {
     MESSAGE_RECOVERY_CONTENT: 'Ingrese la dirección de correo electrónico de su cuenta y su nueva contraseña. Recibirá una notificación a esta dirección cuando se haya activado su contraseña.',
     MESSAGE_RECOVERY_NEW_PASSWORD: 'Nueva Contraseña',
     MESSAGE_RECOVERY_PASSWORD: 'Reestablecer contraseña',
-    MESSAGE_RECOVERY_SUCCESS: 'La solicitud se ha enviado con éxito, se autorizará en un periodo máximo de 24 horas.'
+    MESSAGE_RECOVERY_SUCCESS: 'La solicitud se ha enviado con éxito, se autorizará en un periodo máximo de 24 horas.',
+
+    SIGNUP_WELCOME: 'Crea un cuenta',
+    SIGNUP_LEGEND1: 'Registra tus datos',
+    SIGNUP_REGISTER: 'Registrar',
+    SIGNUP_REGISTER_SUCCESS: 'REGISTRO EXITOSO',
+    SIGNUP_SUCCESS: 'El registro se ha realizado exitosamente, se autorizará en un periodo máximo de 24 horas.',
 }

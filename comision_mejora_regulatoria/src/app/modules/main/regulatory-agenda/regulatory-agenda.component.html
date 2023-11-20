@@ -1,0 +1,64 @@
+<div class="container">
+    <div class="title">
+      <span>|</span>
+      <div class="description">
+        <span>{{TEXTS.SIGNUP_WELCOME}}</span>
+        <span>{{TEXTS.SIGNUP_LEGEND1}}</span>
+      </div>
+    </div>
+    <div class="signup-form">
+      <form [formGroup]="form">
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
+            <mat-label>{{TEXTS.FORM_NAME}}</mat-label>
+            <input matInput formControlName="name" placeholder="{{TEXTS.FORM_NAME}}">
+            <mat-error><app-errors-viewer [control]="name"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
+            <mat-label>{{TEXTS.FORM_LASTNAME}}</mat-label>
+            <input matInput formControlName="lastName" placeholder="{{TEXTS.FORM_LASTNAME}}">
+            <mat-error><app-errors-viewer [control]="lastName"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
+            <mat-label>{{TEXTS.FORM_SECONDLASTNAME}}</mat-label>
+            <input matInput formControlName="secondLastName" placeholder="{{TEXTS.FORM_SECONDLASTNAME}}">
+            <mat-error><app-errors-viewer [control]="secondLastName"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
+            <mat-label>{{TEXTS.FORM_SUBJECT}}</mat-label>
+            <input matInput formControlName="subject" placeholder="{{TEXTS.FORM_SUBJECT}}">
+            <mat-error><app-errors-viewer [control]="subject"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
+            <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
+            <input matInput formControlName="address" placeholder="{{TEXTS.FORM_ADDRESS}}">
+            <mat-error><app-errors-viewer [control]="address"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
+            <mat-label>{{TEXTS.FORM_PHONE}}</mat-label>
+            <input matInput formControlName="phone" placeholder="{{TEXTS.FORM_PHONE}}">
+            <mat-error><app-errors-viewer [control]="phone"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
+            <mat-label>{{TEXTS.FORM_EMAIL}}</mat-label>
+            <input matInput formControlName="username" placeholder="{{TEXTS.FORM_EMAIL}}">
+            <mat-error><app-errors-viewer [control]="username"></app-errors-viewer></mat-error>
+        </mat-form-field>
+  
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
+            <mat-label>{{TEXTS.FORM_PASSWORD}}</mat-label>
+            <input matInput [type]="showPassword?.value ? 'text' : 'password'" formControlName="password" placeholder="{{TEXTS.FORM_PASSWORD}}">
+            <mat-error><app-errors-viewer [control]="password"></app-errors-viewer></mat-error>
+        </mat-form-field>
+        <mat-checkbox color="primary" formControlName="showPassword">{{TEXTS.LOGIN_FORM_SHOW_PASSWORD}}</mat-checkbox>
+      </form>
+    </div>
+    <div class="actions">
+      <button mat-raised-button color="primary" [disabled]="!form.valid" (click)="signUp()">{{TEXTS.SIGNUP_REGISTER}}</button>
+    </div>
+  </div>

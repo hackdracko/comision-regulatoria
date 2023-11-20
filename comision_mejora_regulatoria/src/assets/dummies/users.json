@@ -1,0 +1,9 @@
+{
+    "success": true,
+    "code": 200,
+    "data": [
+        {"id": 1, "username": "email1@mail-puebla.gob", "name": "Jesus Arriaga Mendez", "profile": "Admin", "status": "Activo"},
+        {"id": 2, "username": "email2@mail-puebla.gob", "name": "Hugo Lopez Aguilar", "profile": "User", "status": "Activo"},
+        {"id": 3, "username": "emai3@mail-puebla.gob", "name": "Antonio Hernandez Hernandez", "profile": "User", "status": "Inactivo"}
+    ]
+}

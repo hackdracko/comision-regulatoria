@@ -17,6 +17,9 @@
       width: 50%;
       display: flex;
       flex-direction: column;
+      mat-form-field {
+        padding-bottom: 15px;
+      }
     }
   }
   .login-forget {

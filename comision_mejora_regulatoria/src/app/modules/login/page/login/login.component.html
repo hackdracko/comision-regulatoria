@@ -8,14 +8,15 @@
   </div>
   <div class="login-form">
     <form [formGroup]="form">
-      <mat-form-field>
+      <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
         <mat-label>{{TEXTS.LOGIN_FORM_EMAIL}}</mat-label>
         <input matInput formControlName="username" placeholder="{{TEXTS.LOGIN_FORM_EMAIL}}">
+        <mat-error><app-errors-viewer [control]="username"></app-errors-viewer></mat-error>
       </mat-form-field>
-
-      <mat-form-field>
+      <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
         <mat-label>{{TEXTS.LOGIN_FORM_PASSWORD}}</mat-label>
         <input matInput [type]="showPassword?.value ? 'text' : 'password'" formControlName="password" placeholder="{{TEXTS.LOGIN_FORM_PASSWORD}}">
+        <mat-error><app-errors-viewer [control]="password"></app-errors-viewer></mat-error>
       </mat-form-field>
       <mat-checkbox color="primary" formControlName="showPassword">{{TEXTS.LOGIN_FORM_SHOW_PASSWORD}}</mat-checkbox>
     </form>
@@ -23,7 +24,7 @@
   <div class="login-forget">
     <div>
       <span (click)="showRecoveryPassword()">{{TEXTS.LOGIN_FORGET_LEGEND1}}</span>
-      <span>{{TEXTS.LOGIN_FORGET_LEGEND2}}</span>
+      <span (click)="goToSignIn()">{{TEXTS.LOGIN_FORGET_LEGEND2}}</span>
     </div>
   </div>
   <div class="login-actions">

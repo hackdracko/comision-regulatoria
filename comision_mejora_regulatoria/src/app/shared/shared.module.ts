@@ -5,6 +5,12 @@ import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { MaterialModule } from './material.module';
 import { MessageComponent } from '../common/message/message.component';
+import { ErrorsViewerComponent } from '../common/errors-viewer/errors-viewer.component';
+import { SessionService } from '../_services/session.service';
+import { AuthService } from '../_services/auth.service';
+import { MenuService } from '../_services/menu.service';
+import { FooterComponent } from '@layout/footer/footer.component';
+import { HeaderComponent } from '@layout/header/header.component';
 
 @NgModule({
    imports: [
@@ -15,14 +21,26 @@ import { MessageComponent } from '../common/message/message.component';
       CommonModule,
       MaterialModule
    ],
-   declarations: [],
+   declarations: [
+      ErrorsViewerComponent,
+      FooterComponent,
+      HeaderComponent
+   ],
    exports: [
       CommonModule,
       FormsModule,
       ReactiveFormsModule,
       HttpClientModule,
       RouterModule,
-      MaterialModule
-   ]
+      MaterialModule,
+      ErrorsViewerComponent,
+      FooterComponent,
+      HeaderComponent
+   ],
+   providers: [
+      AuthService,
+      SessionService,
+      MenuService
+    ]
 })
 export class SharedModule {}

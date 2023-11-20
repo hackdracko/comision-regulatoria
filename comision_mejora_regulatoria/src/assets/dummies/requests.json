@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "code": 200,
+    "data": [
+        {"id": 1, "folio": "000001", "numFormats": "1", "status": "Pendiente posteo", "area": "Supervisor", "person": "Jesus Arriaga Mendez"},
+        {"id": 2, "folio": "000002", "numFormats": "2", "status": "Pendiente posteo", "area": "Supervisor", "person": "Jesus Arriaga Mendez"},
+        {"id": 3, "folio": "000003", "numFormats": "3", "status": "Pendiente posteo", "area": "Supervisor", "person": "Hugo Lopez Aguilar"},
+        {"id": 4, "folio": "000004", "numFormats": "1", "status": "Pendiente posteo", "area": "Supervisor", "person": ""},
+        {"id": 5, "folio": "000005", "numFormats": "1", "status": "Pendiente posteo", "area": "Supervisor", "person": ""}
+    ]
+}

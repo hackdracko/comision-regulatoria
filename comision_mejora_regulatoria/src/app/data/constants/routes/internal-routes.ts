@@ -2,6 +2,13 @@ export const ROUTES_PATHS = {
 	AUTH: {
 		LOGIN: `login`,
 		REGISTER: `register`,
+		SIGNIN: `sign-in`,
+	},
+	MAIN: {
+		INDEX: `main`,
+	},
+	USER: {
+		INDEX: `user`,
 	},
 	SERVER: {
 		ERROR_404: `404`,
@@ -18,6 +25,16 @@ export const INTERNAL_PATHS = {
 	 */
 	AUTH_LOGIN: `${ROUTES_PATHS.AUTH.LOGIN}`,
 	AUTH_REGISTER: `${ROUTES_PATHS.AUTH.REGISTER}`,
+	AUTH_SIGNIN: `${ROUTES_PATHS.AUTH.SIGNIN}`,
+	/**
+	 * Main
+	 */
+	MAIN_INDEX: `${ROUTES_PATHS.MAIN.INDEX}`,
+
+	/**
+	 * Main
+	 */
+	USER_INDEX: `${ROUTES_PATHS.USER.INDEX}`,
 	
 	/**
 	 * Server
@@ -35,6 +52,18 @@ export const INTERNAL_ROUTES = {
 	 */
 	AUTH_LOGIN: `/${INTERNAL_PATHS.AUTH_LOGIN}/${INTERNAL_PATHS.AUTH_LOGIN}`,
 	AUTH_REGISTER: `/${INTERNAL_PATHS.AUTH_REGISTER}/${INTERNAL_PATHS.AUTH_REGISTER}`,
+	AUTH_SIGNIN: `/${INTERNAL_PATHS.AUTH_SIGNIN}/${INTERNAL_PATHS.AUTH_SIGNIN}`,
+
+	/**
+	 * Main
+	 */
+	MAIN_INDEX: `/${INTERNAL_PATHS.MAIN_INDEX}/${INTERNAL_PATHS.MAIN_INDEX}`,
+
+	/**
+	 * User
+	 */
+	USER_INDEX: `/${INTERNAL_PATHS.USER_INDEX}/${INTERNAL_PATHS.USER_INDEX}`,
+
 	/**
 	 * Server
 	 */

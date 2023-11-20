@@ -9,16 +9,12 @@ import { AppRoutingModule } from './app-routing.module';
 
 import { AppComponent } from './app.component';
 import { SkeletonComponent } from './layout/skeleton/skeleton.component';
-import { FooterComponent } from './layout/footer/footer.component';
-import { HeaderComponent } from './layout/header/header.component';
 import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
  declarations: [
    AppComponent,
-   SkeletonComponent,
-   FooterComponent,
-   HeaderComponent,
+   SkeletonComponent
  ],
  imports: [
    BrowserModule,

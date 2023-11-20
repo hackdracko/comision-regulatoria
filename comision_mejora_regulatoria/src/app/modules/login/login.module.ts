@@ -5,11 +5,13 @@ import { SharedModule } from '@shared/shared.module';
 import { LoginRoutingModule } from './login-routing.module';
 import { LoginComponent } from './page/login/login.component';
 import { DummyService } from 'src/app/_services/dummy.service';
+import { SignUpComponent } from './page/sign-up/sign-up.component';
 
 
 @NgModule({
   declarations: [
-    LoginComponent
+    LoginComponent,
+    SignUpComponent
   ],
   imports: [
     SharedModule,

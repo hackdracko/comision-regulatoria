@@ -1,0 +1,7 @@
+<div *ngIf="shouldShowErrors()">
+    <div class="error">
+        <span *ngFor="let error of listOfErrors()">
+        {{error}}
+        </span>
+    </div>
+</div>

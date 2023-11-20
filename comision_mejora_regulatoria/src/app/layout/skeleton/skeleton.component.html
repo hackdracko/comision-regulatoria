@@ -1,6 +1,26 @@
 <!-- Header -->
 <app-header></app-header>
 <!-- Page -->
-<router-outlet></router-outlet>
+<!-- <div [class]="isLogged ? 'content-logged' : 'content'">
+    <div class="side-nav" *ngIf="isLogged">
+        <div class="item" *ngFor="let data of menu" (click)="changeMenu(data.route)">
+            <span>{{data.menu}}</span>
+        </div>
+    </div>
+    <div class="content-data">
+        <router-outlet></router-outlet>
+    </div>
+</div>-->
+
+<mat-drawer-container class="example-container">
+    <mat-drawer mode="side" [opened]="isLogged">
+        <div class="item" *ngFor="let data of menu" (click)="changeMenu(data.route)">
+            <span>{{data.menu}}</span>
+        </div>
+    </mat-drawer>
+    <mat-drawer-content>
+        <router-outlet></router-outlet>
+    </mat-drawer-content>
+  </mat-drawer-container>
 <!-- Footer -->
 <app-footer></app-footer>

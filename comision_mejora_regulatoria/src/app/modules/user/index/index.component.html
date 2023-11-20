@@ -1,0 +1,34 @@
+<div class="container">
+    <div class="searcher">
+        <mat-form-field class="col-sm-4 col-md-4 col-lg-4">
+            <mat-label>{{TEXTS.FORM_ID_USER}}</mat-label>
+            <input matInput placeholder="{{TEXTS.FORM_ID_USER}}">
+        </mat-form-field>
+        <button mat-raised-button color="primary">{{TEXTS.FORM_SEARCH}}</button>
+    </div>
+    <div class="table-content">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">{{TEXTS.FORM_ID_USER}}</th>
+                <th scope="col">{{TEXTS.FULLNAME}}</th>
+                <th scope="col">{{TEXTS.PROFILES}}</th>
+                <th scope="col">{{TEXTS.STATUS}}</th>
+                <th scope="col">{{TEXTS.ACTIONS}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let user of users">
+                <th scope="row">{{user.username}}</th>
+                <td>{{user.name}}</td>
+                <td>{{user.profile}}</td>
+                <td>{{user.status}}</td>
+                <td>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="edit"></mat-icon>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete"></mat-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+    </div>
+</div>
