@@ -1,6 +1,5 @@
 <div class="container">
     <div class="searcher">
-        <button mat-raised-button color="primary" (click)="goTo('main/regulatory-agenda')">{{TEXTS.CREATE}}</button>
         <mat-form-field class="col-sm-4 col-md-4 col-lg-4">
             <mat-label>{{TEXTS.FORM_ID_USER}}</mat-label>
             <input matInput placeholder="{{TEXTS.FORM_ID_USER}}">
@@ -25,9 +24,19 @@
                 <td>{{request.numFormats}}</td>
                 <td>{{request.status}}</td>
                 <td>{{request.area}}</td>
-                <td>{{request.person}}</td>
                 <td>
-                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="edit"></mat-icon>
+                  <mat-form-field>
+                    <mat-label>Personas</mat-label>
+                    <mat-select matNativeControl required>
+                      <mat-option value="volvo">Jesus Arriaga Mendez</mat-option>
+                      <mat-option value="saab">Hugo Lopez Aguilar</mat-option>
+                      <mat-option value="mercedes">Mercedes</mat-option>
+                      <mat-option value="audi">Antonio Hernandez Hernandez</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </td>
+                <td>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="edit" (click)="goTo('main/regulatory-agenda')"></mat-icon>
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete"></mat-icon>
                 </td>
               </tr>

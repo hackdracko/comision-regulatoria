@@ -51,9 +51,9 @@ export class LoginComponent {
   }
 
   login() {
-    this._dummyService.getDummieOcr('login.json').then(res => {
+    this._dummyService.getDummieOcr('obtenerToken.json').then(res => {
       this._sessionService.setToken(res.token);
-      this._authService.isAuthenticated();
+      this._sessionService.setRole(res.role);
       this.errorMessage();
     });
   }
@@ -72,6 +72,7 @@ export class LoginComponent {
     const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
 
     dialogRef.afterClosed().subscribe(result => {
+      this._authService.isAuthenticated();
       this._router.navigateByUrl('/main');
     });
   }

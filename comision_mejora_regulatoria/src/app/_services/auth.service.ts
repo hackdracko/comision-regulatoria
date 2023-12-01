@@ -1,26 +1,29 @@
 import { SessionService } from './session.service';
-import { Injectable } from '@angular/core';
+import { EventEmitter, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 // import { environment } from './../../environments/environment';
 import { Router } from '@angular/router';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject } from 'rxjs';
 
-@Injectable()
+@Injectable({
+  providedIn: 'root'
+})
 export class AuthService {
   //private url = environment.HOSTNAME;
+  private isAuth = new BehaviorSubject<boolean>(false);
+  data$ = this.isAuth.asObservable();
 
   constructor(
     private _sessionService: SessionService,
     private _http: HttpClient,
     private _router: Router
-  ) { }
+  ) {
+    this.isAuthenticated();
+  }
 
-  private loggedIn = new BehaviorSubject<boolean>(false);
-  public readonly test: Observable<boolean> = this.loggedIn.asObservable();
-
-  isAuthenticated() {
+  isAuthenticated(readOnly: boolean = false) {
     if(this._sessionService.getToken() != null) {
-      this.loggedIn.next(true);
+      if (!readOnly) this.setAuth(true);
       return true;
     }
     return false;
@@ -28,11 +31,11 @@ export class AuthService {
 
   logout() {
     this._sessionService.clearSession();
-    this.loggedIn.next(false);
+    this.setAuth(false);
     this._router.navigate(['/login']);
   }
 
-  /* public auth(data: string) {
-    return this._http.post<any>(this.url + '/authentication/token', data).toPromise();
-  } */
+  setAuth(data: boolean) {
+    this.isAuth.next(data);
+  }
 }

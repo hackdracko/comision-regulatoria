@@ -6,6 +6,7 @@ import { SkeletonComponent } from '@layout/skeleton/skeleton.component';
 import { LoginModule } from '@modules/login/login.module';
 import { MainModule } from '@modules/main/main.module';
 import { UserModule } from '@modules/user/user.module';
+import { AuthGuard } from './_guard/auth.guard';
 
 const routes: Routes = [
  {
@@ -14,15 +15,17 @@ const routes: Routes = [
   children: [
     {
         path: INTERNAL_PATHS.MAIN_INDEX,
-        loadChildren: () => import('@modules/main/main.module').then((m): typeof MainModule => m.MainModule),
+        loadChildren: () => import('@modules/main/main.module').then(m => m.MainModule),
+        canActivate: [AuthGuard]
     },
     {
         path: INTERNAL_PATHS.AUTH_LOGIN,
-        loadChildren: () => import('@modules/login/login.module').then((m): typeof LoginModule => m.LoginModule),
+        loadChildren: () => import('@modules/login/login.module').then(m => m.LoginModule),
     },
     {
-      path: INTERNAL_PATHS.USER_INDEX,
-      loadChildren: () => import('@modules/user/user.module').then((m): typeof UserModule => m.UserModule),
+        path: INTERNAL_PATHS.USER_INDEX,
+        loadChildren: () => import('@modules/user/user.module').then(m => m.UserModule),
+        canActivate: [AuthGuard]
     },
     { path: '**', redirectTo: EMPTY_STRING, pathMatch: 'full' },
   ],

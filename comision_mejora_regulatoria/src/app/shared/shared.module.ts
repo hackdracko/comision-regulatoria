@@ -4,11 +4,8 @@ import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { RouterModule } from '@angular/router';
 import { HttpClientModule } from '@angular/common/http';
 import { MaterialModule } from './material.module';
-import { MessageComponent } from '../common/message/message.component';
 import { ErrorsViewerComponent } from '../common/errors-viewer/errors-viewer.component';
 import { SessionService } from '../_services/session.service';
-import { AuthService } from '../_services/auth.service';
-import { MenuService } from '../_services/menu.service';
 import { FooterComponent } from '@layout/footer/footer.component';
 import { HeaderComponent } from '@layout/header/header.component';
 
@@ -38,9 +35,7 @@ import { HeaderComponent } from '@layout/header/header.component';
       HeaderComponent
    ],
    providers: [
-      AuthService,
-      SessionService,
-      MenuService
+      SessionService
     ]
 })
 export class SharedModule {}

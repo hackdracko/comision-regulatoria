@@ -25,5 +25,14 @@ export class SessionService {
   setToken(token: string) {
     this.setSession('token', token);
   }
+
+  setRole(role: string) {
+    this.setSession('role', JSON.stringify(role));
+  }
+
+  getRole() {
+    const role = sessionStorage.getItem('role');
+    return role ? JSON.parse(role) : '';
+  }
   
 }

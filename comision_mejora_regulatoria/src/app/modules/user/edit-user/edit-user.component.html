@@ -1,0 +1,53 @@
+<div class="message">
+    <div mat-dialog-title class="title">{{data.title}}</div>
+    <div mat-dialog-content class="content">ID usuario: {{data.data.username}}</div>
+    <div>
+        <form [formGroup]="form">
+          <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+            <mat-label>{{TEXTS.FORM_NAME}}</mat-label>
+            <input matInput formControlName="name">
+            <mat-error><app-errors-viewer [control]="name"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+            <mat-label>{{TEXTS.FORM_LASTNAME}}</mat-label>
+            <input matInput formControlName="lastName">
+            <mat-error><app-errors-viewer [control]="lastName"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+            <mat-label>{{TEXTS.FORM_SECONDLASTNAME}}</mat-label>
+            <input matInput formControlName="secondLastName">
+            <mat-error><app-errors-viewer [control]="secondLastName"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+            <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
+            <input matInput formControlName="address">
+            <mat-error><app-errors-viewer [control]="address"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+            <mat-label>{{TEXTS.FORM_PHONE}}</mat-label>
+            <input matInput formControlName="phone">
+            <mat-error><app-errors-viewer [control]="phone"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+            <mat-label>{{TEXTS.PROFILES}}</mat-label>
+            <input matInput formControlName="profile">
+            <mat-error><app-errors-viewer [control]="profile"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+            <mat-label>{{TEXTS.STATUS}}</mat-label>
+            <input matInput formControlName="status">
+            <mat-error><app-errors-viewer [control]="status"></app-errors-viewer></mat-error>
+          </mat-form-field>
+        </form>
+      </div>
+    <div class="actions-recovery">
+        <button mat-raised-button *ngIf="data.cancel" color="primary" (click)="close()">{{data.cancel}}</button>
+        <button mat-raised-button *ngIf="data.accept" color="primary" (click)="edit()">{{data.accept}}</button>
+    </div>
+</div>

@@ -24,8 +24,8 @@
                 <td>{{user.profile}}</td>
                 <td>{{user.status}}</td>
                 <td>
-                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="edit"></mat-icon>
-                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete"></mat-icon>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="edit" (click)="editUser(user)"></mat-icon>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete" (click)="deleteUser(user)"></mat-icon>
                 </td>
               </tr>
             </tbody>

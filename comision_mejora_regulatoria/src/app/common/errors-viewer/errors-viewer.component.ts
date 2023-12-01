@@ -1,7 +1,9 @@
-import { Component, Input } from '@angular/core';
+import { Component, Injectable, Input } from '@angular/core';
 import { AbstractControlDirective, AbstractControl } from '@angular/forms';
 
-
+@Injectable({
+	providedIn: 'root'
+})
 @Component({
 	selector: 'app-errors-viewer',
 	templateUrl: './errors-viewer.component.html',

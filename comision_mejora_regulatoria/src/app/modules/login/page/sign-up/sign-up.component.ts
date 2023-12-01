@@ -3,6 +3,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
+import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
+import { CatalogsService } from 'src/app/_services/catalogs.service';
 import { DummyService } from 'src/app/_services/dummy.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 
@@ -14,15 +16,19 @@ import { MessageComponent } from 'src/app/common/message/message.component';
 export class SignUpComponent {
   public form: FormGroup;
   public TEXTS: any;
+  public subjects: CatalogsResponseModel | undefined;
+  public directions: CatalogsResponseModel | undefined;
 
   constructor(
     private _formBuilder: FormBuilder,
     private _dialog: MatDialog,
     private _router: Router,
-    private _dummyService: DummyService
+    private _dummyService: DummyService,
+    private _catalogsService: CatalogsService
   ) {
     this.TEXTS = TextConstants;
     this.initForm();
+    this.getCatalogs();
   }
 
   initForm() {
@@ -73,6 +79,13 @@ export class SignUpComponent {
 
   get showPassword() {
     return this.form.get('showPassword');
+  }
+
+  getCatalogs() {
+    this._catalogsService.getCatalogs().then(res => {
+      this.subjects = res?.data.find(f =>  f.catalogName === 'OBLIGATED_SUBJECT');
+      this.directions = res?.data.find(f =>  f.catalogName === 'DIRECTIONS');
+    });
   }
 
   signUp() {

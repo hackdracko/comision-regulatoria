@@ -1,5 +1,6 @@
 <mat-toolbar class="header">
     <mat-toolbar-row class="first">
+        <span class="logout" *ngIf="isAuth" (click)="logout()">Cerrar sesión</span>
         <img src="assets/img/header/logo.png"/>
     </mat-toolbar-row>
     <mat-toolbar-row class="second">

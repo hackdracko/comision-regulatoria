@@ -28,13 +28,21 @@
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_SUBJECT}}</mat-label>
-            <input matInput formControlName="subject" placeholder="{{TEXTS.FORM_SUBJECT}}">
+            <mat-select formControlName="subject">
+              <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
+                {{subject.name}}
+              </mat-option>
+            </mat-select>
             <mat-error><app-errors-viewer [control]="subject"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
             <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
-            <input matInput formControlName="address" placeholder="{{TEXTS.FORM_ADDRESS}}">
+            <mat-select formControlName="address">
+              <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
+                {{direction.name}}
+              </mat-option>
+            </mat-select>
             <mat-error><app-errors-viewer [control]="address"></app-errors-viewer></mat-error>
         </mat-form-field>
 

@@ -1,22 +1,21 @@
 import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable, asyncScheduler, subscribeOn } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
 })
 export class MenuService {
-  private _showMenuSubject = new BehaviorSubject<boolean>(false);
-
-  constructor() { }
-
-  // BehaviorSubject con un valor booleano inicial de false
-  private _booleanSubject = new BehaviorSubject<boolean>(false);
-
-  // Propiedad expuesta como observable para que los componentes se suscriban
-  boolean$ = this._booleanSubject.asObservable();
-
-  // Método para cambiar el valor booleano
-  setBooleanValue(value: boolean) {
-    this._booleanSubject.next(value);
-  }
+    // BehaviorSubject con un valor booleano inicial de false
+    public menu = new BehaviorSubject<boolean>(false);
+    $menuObservable = this.menu.asObservable();
+  
+    constructor() { }
+    
+    setMenu(data: boolean) {
+      this.menu.next(data);
+    }
+  
+    getMenu() {
+      return this.menu.value;
+    }
 }

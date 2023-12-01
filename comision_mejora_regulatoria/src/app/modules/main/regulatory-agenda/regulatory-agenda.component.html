@@ -1,64 +1,70 @@
 <div class="container">
     <div class="title">
-      <span>|</span>
-      <div class="description">
-        <span>{{TEXTS.SIGNUP_WELCOME}}</span>
-        <span>{{TEXTS.SIGNUP_LEGEND1}}</span>
-      </div>
+      <span>{{TEXTS.TITLE_REGULATORY}}</span>
     </div>
-    <div class="signup-form">
+    <div class="create-form">
       <form [formGroup]="form">
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
-            <mat-label>{{TEXTS.FORM_NAME}}</mat-label>
-            <input matInput formControlName="name" placeholder="{{TEXTS.FORM_NAME}}">
-            <mat-error><app-errors-viewer [control]="name"></app-errors-viewer></mat-error>
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>1.- {{TEXTS.FORM_SUBJECT}}</mat-label>
+          <mat-select formControlName="subject">
+            <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
+              {{subject.name}}
+            </mat-option>
+          </mat-select>
+          <mat-error><app-errors-viewer [control]="subject"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
-            <mat-label>{{TEXTS.FORM_LASTNAME}}</mat-label>
-            <input matInput formControlName="lastName" placeholder="{{TEXTS.FORM_LASTNAME}}">
-            <mat-error><app-errors-viewer [control]="lastName"></app-errors-viewer></mat-error>
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>2.- {{TEXTS.ADDRESS_OR_ADMINISTRATION}}</mat-label>
+          <mat-select formControlName="address">
+            <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
+              {{direction.name}}
+            </mat-option>
+          </mat-select>
+          <mat-error><app-errors-viewer [control]="address"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
-            <mat-label>{{TEXTS.FORM_SECONDLASTNAME}}</mat-label>
-            <input matInput formControlName="secondLastName" placeholder="{{TEXTS.FORM_SECONDLASTNAME}}">
-            <mat-error><app-errors-viewer [control]="secondLastName"></app-errors-viewer></mat-error>
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>3.- {{TEXTS.NAME_PROPOSAL}}</mat-label>
+          <input matInput formControlName="name">
+          <mat-error><app-errors-viewer [control]="name"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
-            <mat-label>{{TEXTS.FORM_SUBJECT}}</mat-label>
-            <input matInput formControlName="subject" placeholder="{{TEXTS.FORM_SUBJECT}}">
-            <mat-error><app-errors-viewer [control]="subject"></app-errors-viewer></mat-error>
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>4.- {{TEXTS.SUBJECT_REGULATION}}</mat-label>
+          <input matInput formControlName="subjectRegulation">
+          <mat-error><app-errors-viewer [control]="subjectRegulation"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
-            <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
-            <input matInput formControlName="address" placeholder="{{TEXTS.FORM_ADDRESS}}">
-            <mat-error><app-errors-viewer [control]="address"></app-errors-viewer></mat-error>
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>5.- {{TEXTS.PROBLEM_TO_RESOLVE}}</mat-label>
+          <input matInput formControlName="problem">
+          <mat-error><app-errors-viewer [control]="problem"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
-            <mat-label>{{TEXTS.FORM_PHONE}}</mat-label>
-            <input matInput formControlName="phone" placeholder="{{TEXTS.FORM_PHONE}}">
-            <mat-error><app-errors-viewer [control]="phone"></app-errors-viewer></mat-error>
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>6.- {{TEXTS.JUSTIFY_PROPOSAL}}</mat-label>
+          <textarea matInput rows="3" formControlName="justify"></textarea>
+          <mat-error><app-errors-viewer [control]="problem"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
-            <mat-label>{{TEXTS.FORM_EMAIL}}</mat-label>
-            <input matInput formControlName="username" placeholder="{{TEXTS.FORM_EMAIL}}">
-            <mat-error><app-errors-viewer [control]="username"></app-errors-viewer></mat-error>
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>7.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
+          <input matInput [matDatepicker]="picker" [min]="minDate" formControlName="presentationDate">
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker disabled="false"></mat-datepicker>
+          <!-- <input matInput formControlName="presentationDate" [matDatepicker]="picker" [min]="minDate">
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker disabled="false"></mat-datepicker> -->
+          <mat-error><app-errors-viewer [control]="presentationDate"></app-errors-viewer></mat-error>
         </mat-form-field>
-  
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
-            <mat-label>{{TEXTS.FORM_PASSWORD}}</mat-label>
-            <input matInput [type]="showPassword?.value ? 'text' : 'password'" formControlName="password" placeholder="{{TEXTS.FORM_PASSWORD}}">
-            <mat-error><app-errors-viewer [control]="password"></app-errors-viewer></mat-error>
-        </mat-form-field>
-        <mat-checkbox color="primary" formControlName="showPassword">{{TEXTS.LOGIN_FORM_SHOW_PASSWORD}}</mat-checkbox>
       </form>
     </div>
     <div class="actions">
-      <button mat-raised-button color="primary" [disabled]="!form.valid" (click)="signUp()">{{TEXTS.SIGNUP_REGISTER}}</button>
+      <!-- <button mat-raised-button color="primary" (click)="goTo('main/index')">{{TEXTS.ADD_FORMAT}}</button> -->
+      <!-- <button mat-raised-button color="primary" (click)="goTo('main/index')">{{TEXTS.ASSIGN}}</button> -->
+      <button mat-raised-button color="primary" (click)="goTo('main/index')">{{TEXTS.SAVE}}</button>
+      <button mat-raised-button color="primary" [disabled]="!form.valid" (click)="create()">{{TEXTS.CREATE}}</button>
     </div>
   </div>

@@ -1,26 +1,19 @@
 <!-- Header -->
-<app-header></app-header>
-<!-- Page -->
-<!-- <div [class]="isLogged ? 'content-logged' : 'content'">
-    <div class="side-nav" *ngIf="isLogged">
-        <div class="item" *ngFor="let data of menu" (click)="changeMenu(data.route)">
-            <span>{{data.menu}}</span>
-        </div>
-    </div>
-    <div class="content-data">
-        <router-outlet></router-outlet>
-    </div>
-</div>-->
+<app-header [(isAuth)]="isAuth"></app-header>
 
-<mat-drawer-container class="example-container">
-    <mat-drawer mode="side" [opened]="isLogged">
-        <div class="item" *ngFor="let data of menu" (click)="changeMenu(data.route)">
-            <span>{{data.menu}}</span>
+<!-- Page -->
+<mat-drawer-container class="sidenav" [style.height.%]="isAuth ? '81' : '70'">
+    <mat-drawer mode="side" [opened]="isAuth">
+        <div *ngFor="let data of menu">
+            <div *ngIf="data.role.includes(role?.name)" [ngClass]="!data.isActive ? 'item' : 'item-active'" (click)="changeMenu(data)">
+                <span>{{data.menu}}</span>
+                <!-- *ngIf="user.roles.includes('admin')" -->
+            </div>
         </div>
     </mat-drawer>
     <mat-drawer-content>
         <router-outlet></router-outlet>
     </mat-drawer-content>
-  </mat-drawer-container>
+</mat-drawer-container>
 <!-- Footer -->
-<app-footer></app-footer>
+<app-footer [(isAuth)]="isAuth"></app-footer>

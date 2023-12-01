@@ -1,21 +1,27 @@
 .container {
     padding-top: 20px;
     .title {
-      color: #911A40;
       display: flex;
       flex-direction: row;
-      .description {
-        display: flex;
-        flex-direction: column;
-      }
     }
-    .signup-form {
+    .create-form {
         padding-top: 20px;
         padding-left: 10%;
         padding-right: 10%;
         form {
             mat-form-field {
                 padding: 10px;
+            }
+            mat-radio-group {
+              display: flex;
+              flex-direction: column;
+              padding-left: 24px;
+              padding-bottom: 20px;
+              mat-label {
+                color: rgba(0, 0, 0, 0.6);
+                font-size: 13px;
+                font-weight: 400;
+              }
             }
         }
     }
@@ -24,9 +30,9 @@
         padding-right: 10%;
         padding-top: 20px;
         display: flex;
-        justify-content: center;
+        justify-content: space-evenly;
         button {
-          width: 100%;
+          width: 30%;
         }
       }
   }

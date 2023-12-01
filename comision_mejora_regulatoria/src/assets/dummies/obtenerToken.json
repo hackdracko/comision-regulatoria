@@ -1,0 +1,15 @@
+{
+    "token": "asdfghjklqwertyuio",
+    "username": "dlennin.or88@yahoo.com.mx",
+    "authorities": [],
+    "accountNonExpired": true,
+    "accountNonLocked": true,
+    "creden tialsNonExpired": true,
+    "enabled": true,
+    "idUser": "f062318e-f657-4e20-834f-a8c74a9add84",
+    "role": {
+        "id": "641cb95b-8d05-11ee-be5f-54bf6430f1d7",
+        "name": "ADMIN",
+        "description": null
+    }
+}

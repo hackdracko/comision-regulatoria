@@ -1,10 +1,10 @@
-<div class="headerContent">
+<div class="headerContent" [style.height.%]="isAuth ? '4' : '15'">
     
     <div class="textContent">
         © 2023 Gobierno de Puebla.
     </div>
 
-    <div class="textContent2">
+    <div *ngIf="!isAuth" class="textContent2">
 
         <img src="assets/img/footer/footer_left.png" alt="...">
         <img src="assets/img/footer/logo.png" alt="...">

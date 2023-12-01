@@ -1,0 +1,40 @@
+.message {
+    .title {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        background-color: #911A40;
+        color: white;
+        font-size: 20px;
+        padding: 10px 10px 10px 10px;
+    }
+    form {
+        mat-form-field {
+            padding: 10px;
+        }
+    }
+    .content {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: row;
+    }
+    .actions {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    .actions-recovery {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        button {
+            width: 50%;
+            margin: 10px;
+        }
+    }
+}
