@@ -10,6 +10,15 @@ export const ROUTES_PATHS = {
 	USER: {
 		INDEX: `user`,
 	},
+	REGULATORY: {
+		INDEX: `regulatory`,
+	},
+	SUPERVISOR: {
+		INDEX: `supervisor`,
+	},
+	ANALYST: {
+		INDEX: `analyst`,
+	},
 	SERVER: {
 		ERROR_404: `404`,
 		ERROR_400: `400`,
@@ -32,9 +41,24 @@ export const INTERNAL_PATHS = {
 	MAIN_INDEX: `${ROUTES_PATHS.MAIN.INDEX}`,
 
 	/**
-	 * Main
+	 * USER
 	 */
 	USER_INDEX: `${ROUTES_PATHS.USER.INDEX}`,
+
+	/**
+	 * REGULATORY
+	 */
+	REGULATORY_INDEX: `${ROUTES_PATHS.REGULATORY.INDEX}`,
+
+	/**
+	 * SUPERVISOR
+	 */
+	SUPERVISOR_INDEX: `${ROUTES_PATHS.SUPERVISOR.INDEX}`,
+
+	/**
+	 * ANALYST
+	 */
+	ANALYST_INDEX: `${ROUTES_PATHS.ANALYST.INDEX}`,
 	
 	/**
 	 * Server
@@ -63,6 +87,21 @@ export const INTERNAL_ROUTES = {
 	 * User
 	 */
 	USER_INDEX: `/${INTERNAL_PATHS.USER_INDEX}/${INTERNAL_PATHS.USER_INDEX}`,
+
+	/**
+	 * Regulatory
+	 */
+	REGULATORY_INDEX: `/${INTERNAL_PATHS.REGULATORY_INDEX}/${INTERNAL_PATHS.REGULATORY_INDEX}`,
+
+	/**
+	 * Supervisor
+	 */
+	SUPERVISOR_INDEX: `/${INTERNAL_PATHS.SUPERVISOR_INDEX}/${INTERNAL_PATHS.SUPERVISOR_INDEX}`,
+
+	/**
+	 * Analyst
+	 */
+	ANALYST_INDEX: `/${INTERNAL_PATHS.ANALYST_INDEX}/${INTERNAL_PATHS.ANALYST_INDEX}`,
 
 	/**
 	 * Server

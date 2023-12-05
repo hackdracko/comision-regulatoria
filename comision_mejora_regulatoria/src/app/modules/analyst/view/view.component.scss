@@ -1,0 +1,27 @@
+.container {
+    padding-top: 20px;
+    .title {
+      display: flex;
+      flex-direction: row;
+    }
+    .create-form {
+        padding-top: 20px;
+        padding-left: 10%;
+        padding-right: 10%;
+        form {
+            mat-form-field {
+                padding: 10px;
+            }
+        }
+    }
+    .actions {
+        padding-left: 10%;
+        padding-right: 10%;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-evenly;
+        button {
+          width: 30%;
+        }
+      }
+  }

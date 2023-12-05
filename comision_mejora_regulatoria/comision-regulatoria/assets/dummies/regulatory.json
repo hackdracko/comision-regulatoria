@@ -1,0 +1,11 @@
+{
+    "success": true,
+    "code": 200,
+    "data": [
+        {"id": 1, "folio": "000001", "date": "01/12/2023", "name": "Nombre propuesta 1", "type": "Nueva"},
+        {"id": 2, "folio": "000002", "date": "01/12/2023", "name": "Nombre propuesta 2", "type": "Nueva"},
+        {"id": 3, "folio": "000003", "date": "01/12/2023", "name": "Nombre propuesta 3", "type": "Modificada"},
+        {"id": 4, "folio": "000004", "date": "01/12/2023", "name": "Nombre propuesta 4", "type": "Modificada"},
+        {"id": 5, "folio": "000005", "date": "01/12/2023", "name": "Nombre propuesta 5", "type": "Modificada"}
+    ]
+}

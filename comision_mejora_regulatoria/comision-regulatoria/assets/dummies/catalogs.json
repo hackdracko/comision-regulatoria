@@ -1,0 +1,47 @@
+{
+    "success": true,
+    "message": "OK",
+    "code": "200",
+    "data": [
+        {
+            "catalogName": "DIRECTIONS",
+            "elements": [
+                {
+                    "id": "641cb95b-8d05-11ee-be5f-54bf6430f1d7",
+                    "name": "Secretaría de Administración",
+                    "description": "Secretaría de Administración"
+                },
+                {
+                    "id": "641d6325-8d05-11ee-be5f-54bf6430f1d7",
+                    "name": "Secretaría de Cultura",
+                    "description": "Secretaría de Cultura"
+                },
+                {
+                    "id": "641deb57-8d05-11ee-be5f-54bf6430f1d7",
+                    "name": "Secretaría de Desarrollo Rural",
+                    "description": "Secretaría de Desarrollo Rural"
+                }
+            ]
+        },
+        {
+            "catalogName": "OBLIGATED_SUBJECT",
+            "elements": [
+                {
+                    "id": "c4c3ef94-8d04-11ee-be5f-54bf6430f1d7",
+                    "name": "Secretaría de Administración",
+                    "description": "Secretaría de Administración"
+                },
+                {
+                    "id": "c4c48f50-8d04-11ee-be5f-54bf6430f1d7",
+                    "name": "Secretaría de Bienestar",
+                    "description": "Secretaría de Bienestar"
+                },
+                {
+                    "id": "c4c52bc4-8d04-11ee-be5f-54bf6430f1d7",
+                    "name": "Secretaría de Cultura",
+                    "description": "Secretaría de Cultura"
+                }
+            ]
+        }
+    ]
+}

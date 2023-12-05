@@ -1,0 +1,33 @@
+<div class="container">
+    <div class="searcher">
+        <mat-form-field class="col-sm-4 col-md-4 col-lg-4">
+            <mat-label>{{TEXTS.FORM_ID_USER}}</mat-label>
+            <input matInput placeholder="{{TEXTS.FORM_ID_USER}}">
+        </mat-form-field>
+        <button mat-raised-button color="primary">{{TEXTS.FORM_SEARCH}}</button>
+    </div>
+    <div class="table-content">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">{{TEXTS.FORM_FOLIO}}</th>
+                <th scope="col">{{TEXTS.DATE}}</th>
+                <th scope="col">{{TEXTS.NAME_PROPOSAL_SHORT}}</th>
+                <th scope="col">{{TEXTS.TYPE_PROPOSAL}}</th>
+                <th scope="col">{{TEXTS.ACTIONS}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let request of requests">
+                <th scope="row">{{request.folio}}</th>
+                <td>{{request.date}}</td>
+                <td>{{request.name}}</td>
+                <td>{{request.type}}</td>
+                <td>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('analyst/view/' + request.id)"></mat-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+    </div>
+</div>

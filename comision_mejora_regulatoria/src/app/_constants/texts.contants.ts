@@ -10,6 +10,7 @@ export const TextConstants = {
     SAVE: 'Guardar',
     ADDRESS_OR_ADMINISTRATION: 'Dirección o Unidad Administrativa responsable de la creación o modificación de la regulación.',
     NAME_PROPOSAL: 'Nombre preliminar de la propuesta regulatoria.',
+    NAME_PROPOSAL_SHORT: 'Nombre de la propuesta',
     SUBJECT_REGULATION: 'Materia sobre la que versará la regulación.',
     REGULATION: 'Regulación.',
     CREATION: 'Creación',
@@ -25,6 +26,8 @@ export const TextConstants = {
     CONFIRM_DELETE_USER: '¿Esta seguro que desea eliminar al usuario?',
     ERROR: 'Error',
     ERROR_MESSAGE: 'Ocurrio un error. Intentalo nuevamente',
+    DATE: 'Fecha',
+    TYPE_PROPOSAL: 'Tipo de propuesta',
 
     FORM_EMAIL: 'Dirección de correo electrónico',
     FORM_NAME: 'Nombre',

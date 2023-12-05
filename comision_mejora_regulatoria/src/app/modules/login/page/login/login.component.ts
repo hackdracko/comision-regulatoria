@@ -7,6 +7,7 @@ import { AuthService } from 'src/app/_services/auth.service';
 import { DummyService } from 'src/app/_services/dummy.service';
 import { SessionService } from 'src/app/_services/session.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
+import * as CryptoJS from 'crypto-js';
 
 @Component({
   selector: 'app-login',
@@ -51,11 +52,7 @@ export class LoginComponent {
   }
 
   login() {
-    this._dummyService.getDummieOcr('obtenerToken.json').then(res => {
-      this._sessionService.setToken(res.token);
-      this._sessionService.setRole(res.role);
-      this.errorMessage();
-    });
+    this.obfuscate();
   }
 
   errorMessage() {
@@ -73,7 +70,7 @@ export class LoginComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       this._authService.isAuthenticated();
-      this._router.navigateByUrl('/main');
+      this._router.navigateByUrl('/regulatory/index');
     });
   }
 
@@ -96,6 +93,46 @@ export class LoginComponent {
 
   goToSignIn() {
     this._router.navigateByUrl('/login/sign-up');
+  }
+
+  obfuscate() {
+    const iterationCount = 1000;
+    const keySize = 128 / 32;
+    const iv = 'F27D5C9927726BCEFE7510B1BDD3D137';
+    const salt =
+      '3FF2EC019C627B945225DEBAD71A01B6985FE84C95A70EB132882F88C0A59A55';
+    const passPhrase = 'qSgECNDOJZWVYDhA';
+    const key = CryptoJS.PBKDF2(
+      passPhrase,
+      CryptoJS.enc.Hex.parse(salt),
+      {
+        keySize: keySize,
+        iterations: iterationCount
+      }
+    );
+    const encryptedUser = CryptoJS.AES.encrypt(this.username?.value, key, {
+      iv: CryptoJS.enc.Hex.parse(iv)
+    });
+    const ciphertextUser = encryptedUser.ciphertext.toString(
+      CryptoJS.enc.Base64
+    );
+    const encryptedPass = CryptoJS.AES.encrypt(this.password?.value, key, {
+      iv: CryptoJS.enc.Hex.parse(iv)
+    });
+    const ciphertextPass = encryptedPass.ciphertext.toString(
+      CryptoJS.enc.Base64
+    );
+    const data = {
+      param1: ciphertextUser,
+      param2: ciphertextPass
+    };
+    console.log('Obfuscate');
+    console.log(data);
+    this._dummyService.getDummieOcr('obtenerToken.json').then(res => {
+      this._sessionService.setToken(res.token);
+      this._sessionService.setUser(res);
+      this.errorMessage();
+    });
   }
 
 }

@@ -4,7 +4,6 @@ import { RouterModule, Routes } from '@angular/router';
 import { EMPTY_STRING, INTERNAL_PATHS } from '@data/constants/routes';
 import { SkeletonComponent } from '@layout/skeleton/skeleton.component';
 import { LoginModule } from '@modules/login/login.module';
-import { MainModule } from '@modules/main/main.module';
 import { UserModule } from '@modules/user/user.module';
 import { AuthGuard } from './_guard/auth.guard';
 
@@ -14,17 +13,27 @@ const routes: Routes = [
   component: SkeletonComponent,
   children: [
     {
-        path: INTERNAL_PATHS.MAIN_INDEX,
-        loadChildren: () => import('@modules/main/main.module').then(m => m.MainModule),
-        canActivate: [AuthGuard]
-    },
-    {
         path: INTERNAL_PATHS.AUTH_LOGIN,
         loadChildren: () => import('@modules/login/login.module').then(m => m.LoginModule),
     },
     {
         path: INTERNAL_PATHS.USER_INDEX,
         loadChildren: () => import('@modules/user/user.module').then(m => m.UserModule),
+        canActivate: [AuthGuard]
+    },
+    {
+        path: INTERNAL_PATHS.REGULATORY_INDEX,
+        loadChildren: () => import('@modules/regulatory/regulatory.module').then(m => m.RegulatoryModule),
+        canActivate: [AuthGuard]
+    },
+    {
+        path: INTERNAL_PATHS.SUPERVISOR_INDEX,
+        loadChildren: () => import('@modules/supervisor/supervisor.module').then(m => m.SupervisorModule),
+        canActivate: [AuthGuard]
+    },
+    {
+        path: INTERNAL_PATHS.ANALYST_INDEX,
+        loadChildren: () => import('@modules/analyst/analyst.module').then(m => m.AnalystModule),
         canActivate: [AuthGuard]
     },
     { path: '**', redirectTo: EMPTY_STRING, pathMatch: 'full' },

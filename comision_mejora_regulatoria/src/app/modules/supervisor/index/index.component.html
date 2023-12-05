@@ -1,0 +1,46 @@
+<div class="container">
+    <div class="searcher">
+        <mat-form-field class="col-sm-4 col-md-4 col-lg-4">
+            <mat-label>{{TEXTS.FORM_ID_USER}}</mat-label>
+            <input matInput placeholder="{{TEXTS.FORM_ID_USER}}">
+        </mat-form-field>
+        <button mat-raised-button color="primary">{{TEXTS.FORM_SEARCH}}</button>
+    </div>
+    <div class="table-content">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">{{TEXTS.FORM_FOLIO}}</th>
+                <th scope="col">{{TEXTS.FORMATS}}</th>
+                <th scope="col">{{TEXTS.STATUS}}</th>
+                <th scope="col">{{TEXTS.AREA}}</th>
+                <th scope="col">{{TEXTS.PERSON}}</th>
+                <th scope="col">{{TEXTS.ACTIONS}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let request of requests">
+                <th scope="row">{{request.folio}}</th>
+                <td>{{request.numFormats}}</td>
+                <td>{{request.status}}</td>
+                <td>{{request.area}}</td>
+                <td>
+                  <mat-form-field>
+                    <mat-label>Personas</mat-label>
+                    <mat-select>
+                      <mat-option value="volvo">Jesus Arriaga Mendez</mat-option>
+                      <mat-option value="saab">Hugo Lopez Aguilar</mat-option>
+                      <mat-option value="mercedes">Mercedes</mat-option>
+                      <mat-option value="audi">Antonio Hernandez Hernandez</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </td>
+                <td>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('supervisor/view/' + request.id)"></mat-icon>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete"></mat-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+    </div>
+</div>

@@ -32,7 +32,7 @@ export class SkeletonComponent {
   authorization() {
     this._authService.data$.subscribe(res => {
       this.isAuth = res;
-      if(res) this.getMenu(); console.log('Building menu'); this.role = this._sessionService.getRole();
+      if(res) this.getMenu(); console.log('Building menu'); this.role = this._sessionService.getUser().role;
     });
   }
 
@@ -55,10 +55,11 @@ export class SkeletonComponent {
   getMenu() {
     this.menu = [
       {"id": 1, "menu": "Control Usuarios", "route": "/user/index", "isActive": false, "role": ["ADMIN"]},
-      {"id": 2, "menu": "Bandeja de solicitudes", "route": "/main/index", "isActive": false, "role": ["ADMIN", "SUPERVISOR"]},
-      {"id": 3, "menu": "Agenda regulatoria", "route": "/main/regulatory-agenda", "isActive": false, "role": ["ADMIN", "REGULATORY_AGENDA"]},
-      {"id": 4, "menu": "Comisionado", "route": "/main/regulatory-agenda", "isActive": false, "role": ["ADMIN", "SUPERVISOR"]},
-      {"id": 5, "menu": "Supervisor", "route": "/main/supervisor", "isActive": false, "role": ["ADMIN", "COMMISIONER"]}
+      {"id": 2, "menu": "Inicio", "route": "/regulatory/index", "isActive": false, "role": ["ADMIN", "REGULATORY_AGENDA"]},
+      {"id": 3, "menu": "Agenda regulatoria", "route": "/regulatory/create", "isActive": false, "role": ["ADMIN", "REGULATORY_AGENDA"]},
+      {"id": 4, "menu": "Bandeja de solicitudes Supervisor", "route": "/supervisor/index", "isActive": false, "role": ["ADMIN", "SUPERVISOR"]},
+      {"id": 5, "menu": "Bandeja de solicitudes Analista", "route": "/analyst/index", "isActive": false, "role": ["ADMIN", "ANALYST"]},
+      {"id": 6, "menu": "Comisionado", "route": "/main/regulatory-agenda", "isActive": false, "role": ["ADMIN", "COMMISIONER"]},
     ]
   }
 

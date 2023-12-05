@@ -1,0 +1,17 @@
+{
+    "success": true,
+    "code": 200,
+    "data":
+        {
+            "id": 1,
+            "folio": "000001",
+            "date": "01/12/2023",
+            "subject": "c4c52bc4-8d04-11ee-be5f-54bf6430f1d7",
+            "direction": "641deb57-8d05-11ee-be5f-54bf6430f1d7",
+            "name": "Nombre propuesta 1",
+            "subjectRegulation": "Materia 1",
+            "problem": "Problematica a Resolver",
+            "justify": "Justificacion del problema",
+            "presentationDate": "01/12/2023"
+        }
+}

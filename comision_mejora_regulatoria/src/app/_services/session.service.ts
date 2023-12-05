@@ -26,13 +26,12 @@ export class SessionService {
     this.setSession('token', token);
   }
 
-  setRole(role: string) {
-    this.setSession('role', JSON.stringify(role));
+  setUser(user: string) {
+    this.setSession('user', JSON.stringify(user));
   }
 
-  getRole() {
-    const role = sessionStorage.getItem('role');
-    return role ? JSON.parse(role) : '';
+  getUser() {
+    const user = sessionStorage.getItem('user');
+    return user ? JSON.parse(user) : '';
   }
-  
 }
