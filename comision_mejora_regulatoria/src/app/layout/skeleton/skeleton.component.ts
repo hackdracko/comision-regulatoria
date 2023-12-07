@@ -12,6 +12,7 @@ import { SessionService } from 'src/app/_services/session.service';
 })
 export class SkeletonComponent {
   isAuth: boolean;
+  public version: string;
   public role: any;
   public menu: any[] = [];
   
@@ -22,6 +23,8 @@ export class SkeletonComponent {
     private _router: Router
   ) {
     this.isAuth = false;
+    this.version = this._sessionService.version();
+    console.log('Version: ' + this.version);
     this.authorization();
     this.initMenuActive();
   }

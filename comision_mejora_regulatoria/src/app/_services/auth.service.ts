@@ -3,7 +3,8 @@ import { EventEmitter, Injectable } from '@angular/core';
 import { HttpClient, HttpParams } from '@angular/common/http';
 // import { environment } from './../../environments/environment';
 import { Router } from '@angular/router';
-import { BehaviorSubject } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
+import { environment } from '@env/environment.development';
 
 @Injectable({
   providedIn: 'root'
@@ -16,7 +17,7 @@ export class AuthService {
   constructor(
     private _sessionService: SessionService,
     private _http: HttpClient,
-    private _router: Router
+    private _router: Router,
   ) {
     this.isAuthenticated();
   }
@@ -30,12 +31,28 @@ export class AuthService {
   }
 
   logout() {
-    this._sessionService.clearSession();
-    this.setAuth(false);
-    this._router.navigate(['/login']);
+    let dataUsername = this._sessionService.getUser().username;
+    if(dataUsername) {
+      let data = {"email": dataUsername}
+      const url = environment.apiUrl + 'users/logout';
+      this._http.post<any>(url, data).subscribe(res => {
+        this._sessionService.clearSession();
+        this.setAuth(false);
+        this._router.navigate(['/login']);
+      });
+    } else {
+      this._sessionService.clearSession();
+      this.setAuth(false);
+      this._router.navigate(['/login']);
+    }
   }
 
   setAuth(data: boolean) {
     this.isAuth.next(data);
+  }
+
+  getToken(data: any): Observable<any> {
+    const url = environment.apiUrl + 'obtenerToken';
+    return this._http.post<any>(url, data, {observe: 'response'});
   }
 }

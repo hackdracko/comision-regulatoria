@@ -5,7 +5,7 @@ import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
 import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
-import { DummyService } from 'src/app/_services/dummy.service';
+import { UsersService } from 'src/app/_services/users.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 
 @Component({
@@ -23,7 +23,7 @@ export class SignUpComponent {
     private _formBuilder: FormBuilder,
     private _dialog: MatDialog,
     private _router: Router,
-    private _dummyService: DummyService,
+    private _usersService: UsersService,
     private _catalogsService: CatalogsService
   ) {
     this.TEXTS = TextConstants;
@@ -33,20 +33,20 @@ export class SignUpComponent {
 
   initForm() {
     this.form = this._formBuilder.group({
-      username: ['', [Validators.required, Validators.email]],
+      email: ['', [Validators.required, Validators.email]],
       name: ['', [Validators.required, Validators.minLength(3)]],
       lastName: ['', [Validators.required, Validators.minLength(3)]],
       secondLastName: ['', [Validators.required, Validators.minLength(3)]],
-      subject: ['', [Validators.required, Validators.minLength(3)]],
-      address: ['', [Validators.required, Validators.minLength(3)]],
-      phone: ['', [Validators.required, Validators.minLength(3)]],
+      idObligatedSubject: ['', [Validators.required, Validators.minLength(3)]],
+      idDirection: ['', [Validators.required, Validators.minLength(3)]],
+      telephone: ['', [Validators.required, Validators.minLength(3)]],
       password: ['', [Validators.required, Validators.minLength(5)]],
       showPassword: [''],
     });
   }
 
-  get username() {
-    return this.form.get('username');
+  get email() {
+    return this.form.get('email');
   }
 
   get name() {
@@ -61,16 +61,16 @@ export class SignUpComponent {
     return this.form.get('secondLastName');
   }
 
-  get subject() {
-    return this.form.get('subject');
+  get idObligatedSubject() {
+    return this.form.get('idObligatedSubject');
   }
 
-  get address() {
-    return this.form.get('address');
+  get idDirection() {
+    return this.form.get('idDirection');
   }
 
-  get phone() {
-    return this.form.get('phone');
+  get telephone() {
+    return this.form.get('telephone');
   }
   
   get password() {
@@ -89,8 +89,12 @@ export class SignUpComponent {
   }
 
   signUp() {
-    this._dummyService.getDummieOcr('login.json').then(res => {
-      this.showMessage();
+    this.form.value.idObligatedSubject = this.form.value.idObligatedSubject.id;
+    this.form.value.idDirection = this.form.value.idDirection.id;
+    this._usersService.create(this.form.value).then(res => {
+      if(res.success) {
+        this.showMessage();
+      }
     });
   }
 

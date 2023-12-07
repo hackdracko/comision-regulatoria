@@ -1,6 +1,6 @@
 <div class="message">
     <div mat-dialog-title class="title">{{data.title}}</div>
-    <div mat-dialog-content class="content">ID usuario: {{data.data.username}}</div>
+    <div mat-dialog-content class="content">ID usuario: {{dataUser?.email}}</div>
     <div>
         <form [formGroup]="form">
           <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
@@ -21,33 +21,54 @@
             <mat-error><app-errors-viewer [control]="secondLastName"></app-errors-viewer></mat-error>
           </mat-form-field>
 
-          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+          <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
+            <mat-label>{{TEXTS.FORM_SUBJECT}}</mat-label>
+            <mat-select formControlName="idObligatedSubject" [compareWith]="compareValues">
+              <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
+                {{subject.name}}
+              </mat-option>
+            </mat-select>
+            <mat-error><app-errors-viewer [control]="idObligatedSubject"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
-            <input matInput formControlName="address">
-            <mat-error><app-errors-viewer [control]="address"></app-errors-viewer></mat-error>
-          </mat-form-field>
+            <mat-select formControlName="idDirection" [compareWith]="compareValues">
+              <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
+                {{direction.name}}
+              </mat-option>
+            </mat-select>
+            <mat-error><app-errors-viewer [control]="idDirection"></app-errors-viewer></mat-error>
+        </mat-form-field>
 
           <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
             <mat-label>{{TEXTS.FORM_PHONE}}</mat-label>
-            <input matInput formControlName="phone">
-            <mat-error><app-errors-viewer [control]="phone"></app-errors-viewer></mat-error>
+            <input matInput formControlName="telephone">
+            <mat-error><app-errors-viewer [control]="telephone"></app-errors-viewer></mat-error>
           </mat-form-field>
 
           <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
             <mat-label>{{TEXTS.PROFILES}}</mat-label>
-            <input matInput formControlName="profile">
-            <mat-error><app-errors-viewer [control]="profile"></app-errors-viewer></mat-error>
+            <mat-select formControlName="idRole" [compareWith]="compareValues">
+              <mat-option *ngFor="let rol of roles?.elements" [value]="rol">
+                {{rol.description}}
+              </mat-option>
+            </mat-select>
+            <mat-error><app-errors-viewer [control]="idRole"></app-errors-viewer></mat-error>
           </mat-form-field>
 
           <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
             <mat-label>{{TEXTS.STATUS}}</mat-label>
-            <input matInput formControlName="status">
-            <mat-error><app-errors-viewer [control]="status"></app-errors-viewer></mat-error>
+            <mat-select formControlName="enabled" [compareWith]="compareValuesEnabled">
+              <mat-option [value]="true">Activo</mat-option>
+              <mat-option [value]="false">Inactivo</mat-option>
+            </mat-select>
+            <mat-error><app-errors-viewer [control]="idRole"></app-errors-viewer></mat-error>
           </mat-form-field>
         </form>
       </div>
     <div class="actions-recovery">
         <button mat-raised-button *ngIf="data.cancel" color="primary" (click)="close()">{{data.cancel}}</button>
-        <button mat-raised-button *ngIf="data.accept" color="primary" (click)="edit()">{{data.accept}}</button>
+        <button mat-raised-button *ngIf="data.accept" [disabled]="!form.valid" color="primary" (click)="edit()">{{data.accept}}</button>
     </div>
 </div>

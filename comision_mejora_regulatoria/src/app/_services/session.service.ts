@@ -6,6 +6,10 @@ export class SessionService {
   constructor(
   ) { }
 
+  version() {
+    return '0.0.3';
+  }
+
   getSession(name: string) {
     return sessionStorage.getItem(name);
   }

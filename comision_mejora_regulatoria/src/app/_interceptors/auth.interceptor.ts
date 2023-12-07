@@ -49,7 +49,11 @@ export class AuthInterceptor implements HttpInterceptor {
         error: _error => {
           switch (_error.status) {
             case 401:
-                this._auth.logout();
+                if(_error.url.includes('public')) {
+                  this.errorMessage(_error);
+                } else {
+                  this._auth.logout();
+                }
               break;
             default:
               this.errorMessage(_error);
@@ -68,13 +72,15 @@ export class AuthInterceptor implements HttpInterceptor {
   }
 
   errorMessage(error: any) {
+    const errorFromService = error?.error?.message;
+    const contentMessage = errorFromService ? `${errorFromService}` : `${TextConstants.ERROR_MESSAGE} ${error.url}`;
     const dialogConfig = new MatDialogConfig();
     dialogConfig.width = '400px';
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
       title: `${TextConstants.ERROR} ${error.status}`,
-      content: `${TextConstants.ERROR_MESSAGE} ${error.url}`,
+      content: contentMessage,
       cancel: '',
       accept: TextConstants.MESSAGE_ACCEPT
     }

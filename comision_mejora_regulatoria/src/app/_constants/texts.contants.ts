@@ -67,4 +67,11 @@ export const TextConstants = {
     SIGNUP_REGISTER: 'Registrar',
     SIGNUP_REGISTER_SUCCESS: 'REGISTRO EXITOSO',
     SIGNUP_SUCCESS: 'El registro se ha realizado exitosamente, se autorizará en un periodo máximo de 24 horas.',
+
+    PUBLIC_OPINION: 'Consulta Pública',
+    PUBLIC_SECTOR: 'Seleccione el sector al usted que pertenece',
+    PUBLIC_AGE: 'Rango de edad',
+    PUBLIC_DEPENDENCY: 'Indique a qué Dependencia o Entidad pertenece la Agenda Regulatoria a la cual emitirá su opinión',
+    PUBLIC_REGULATION_IMPACT: '¿Alguna regulación propuesta en la Agenda Regulatoria impacta en su vida diaria?',
+    PUBLIC_COMMENTS: 'En el apartado siguiente, podrá escribir de manera precisa sus opiniones, comentarios y sugerencias respecto a las propuestas regulatorias presentadas en la Agenda Regulatoria.'
 }

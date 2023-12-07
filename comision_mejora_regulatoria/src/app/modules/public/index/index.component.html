@@ -1,0 +1,64 @@
+<div class="container">
+    <h1>Agenda Regulatoria</h1>
+    <section class="info">
+        <div>La Agenda Regulatoria es la propuesta de regulaciones que los Sujetos Obligados pretenden expedir, con el
+            objeto de:</div>
+
+        <div> mayores beneficios que costos y el máximo beneficio social</div>
+        <div>2.Determinar objetivos claros, concretos y bien definidos</div>
+        <div>3.Generar coherencia y armonización de las disposiciones que integran el marco regulatorio nacional y local
+        </div>
+        <div>4.Procurar el reconocimiento de asimetrías en el cumplimiento regulatorio</div>
+        <div>5.Así mismo, la Agenda Regulatoria garantiza mayor transparencia en el proceso de elaboración de las
+            Regulaciones, promoviendo la participación ciudadana a través de la consulta pública que permite conocer las
+            opiniones de los ciudadanos respecto a regulaciones que se pretendan crear o modificar en un periodo
+            determinado.</div>
+    </section>
+    <section>
+        <mat-accordion>
+            <mat-expansion-panel *ngFor="let request of requests">
+                <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        {{request?.presentationDate}}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                        {{request?.nameRegulatoryProposal}}
+                    </mat-panel-description>
+                </mat-expansion-panel-header>
+                <mat-card>
+                    <mat-card-content>
+                        <div class="content-card">
+                            <div class="col-sm-12 col-md-6 col-lg-6">
+                                <span class="title">{{TEXTS.FORM_SUBJECT}}</span>
+                                <span class="content">{{request?.obligatedSubject?.name}}</span>
+                            </div>
+                            <div class="col-sm-12 col-md-6 col-lg-6">
+                                <span class="title">{{TEXTS.ADDRESS_OR_ADMINISTRATION}}</span>
+                                <span class="content">{{request?.direction?.name}}</span>
+                            </div>
+                        </div>
+                        <div class="content-card">
+                            <div class="col-sm-12 col-md-6 col-lg-6">
+                                <span class="title">{{TEXTS.SUBJECT_REGULATION}}</span>
+                                <span class="content">{{request?.regulationMatter}}</span>
+                            </div>
+                            <div class="col-sm-12 col-md-6 col-lg-6">
+                                <span class="title">{{TEXTS.PROBLEM_TO_RESOLVE}}</span>
+                                <span class="content">{{request?.problem}}</span>
+                            </div>
+                        </div>
+                        <div class="content-card">
+                            <div class="col-sm-12 col-md-6 col-lg-6">
+                                <span class="title">{{TEXTS.JUSTIFY_PROPOSAL}}</span>
+                                <span class="content">{{request?.justificationProposal}}</span>
+                            </div>
+                        </div>
+                    </mat-card-content>
+                    <mat-card-actions align="end">
+                        <button mat-raised-button color="primary" class="btn-public" (click)="save(request)">Consulta Pública</button>
+                    </mat-card-actions>
+                </mat-card>
+            </mat-expansion-panel>
+        </mat-accordion>
+    </section>
+</div>

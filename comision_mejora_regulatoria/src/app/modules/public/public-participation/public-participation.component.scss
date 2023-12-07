@@ -1,0 +1,52 @@
+.message {
+    .title {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        background-color: #911A40;
+        color: white;
+        font-size: 20px;
+        padding: 10px 10px 10px 10px;
+    }
+    form {
+        mat-form-field {
+            padding: 10px;
+        }
+    }
+    .title-public {
+        padding-left: 25px;
+        span {
+            color: rgba(0, 0, 0, 0.6);
+            font-family: Roboto, sans-serif;
+            font-size: 14px;
+            font-weight: 400;
+            letter-spacing: 0.03125em;
+        }
+    }
+    .content {
+        display: flex;
+        flex-direction: row;
+        padding-top: 20px;
+        padding-bottom: 20px;
+        color: #911A40;
+        font-weight: 800;
+    }
+    .actions {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+    .actions-recovery {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+        button {
+            width: 50%;
+            margin: 10px;
+        }
+    }
+}

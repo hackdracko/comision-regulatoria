@@ -36,6 +36,10 @@ const routes: Routes = [
         loadChildren: () => import('@modules/analyst/analyst.module').then(m => m.AnalystModule),
         canActivate: [AuthGuard]
     },
+    {
+        path: INTERNAL_PATHS.PUBLIC_INDEX,
+        loadChildren: () => import('@modules/public/public.module').then(m => m.PublicModule)
+    },
     { path: '**', redirectTo: EMPTY_STRING, pathMatch: 'full' },
   ],
  },

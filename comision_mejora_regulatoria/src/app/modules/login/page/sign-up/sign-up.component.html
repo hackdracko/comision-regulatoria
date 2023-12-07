@@ -28,34 +28,34 @@
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_SUBJECT}}</mat-label>
-            <mat-select formControlName="subject">
+            <mat-select formControlName="idObligatedSubject">
               <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
                 {{subject.name}}
               </mat-option>
             </mat-select>
-            <mat-error><app-errors-viewer [control]="subject"></app-errors-viewer></mat-error>
+            <mat-error><app-errors-viewer [control]="idObligatedSubject"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
             <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
-            <mat-select formControlName="address">
+            <mat-select formControlName="idDirection">
               <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
                 {{direction.name}}
               </mat-option>
             </mat-select>
-            <mat-error><app-errors-viewer [control]="address"></app-errors-viewer></mat-error>
+            <mat-error><app-errors-viewer [control]="idDirection"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
             <mat-label>{{TEXTS.FORM_PHONE}}</mat-label>
-            <input matInput formControlName="phone" placeholder="{{TEXTS.FORM_PHONE}}">
-            <mat-error><app-errors-viewer [control]="phone"></app-errors-viewer></mat-error>
+            <input matInput formControlName="telephone" placeholder="{{TEXTS.FORM_PHONE}}">
+            <mat-error><app-errors-viewer [control]="telephone"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_EMAIL}}</mat-label>
-            <input matInput formControlName="username" placeholder="{{TEXTS.FORM_EMAIL}}">
-            <mat-error><app-errors-viewer [control]="username"></app-errors-viewer></mat-error>
+            <input matInput formControlName="email" placeholder="{{TEXTS.FORM_EMAIL}}">
+            <mat-error><app-errors-viewer [control]="email"></app-errors-viewer></mat-error>
         </mat-form-field>
   
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">

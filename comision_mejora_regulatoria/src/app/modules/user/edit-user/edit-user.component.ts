@@ -1,12 +1,13 @@
 import { NgIf } from '@angular/common';
 import { Component, Inject } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { MatButtonModule } from '@angular/material/button';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialog, MatDialogConfig } from '@angular/material/dialog';
-import { MaterialModule } from '@shared/material.module';
 import { SharedModule } from '@shared/shared.module';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { DummyService } from 'src/app/_services/dummy.service';
+import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
+import { UsersResponseModel } from 'src/app/_models/users-response.model';
+import { CatalogsService } from 'src/app/_services/catalogs.service';
+import { UsersService } from 'src/app/_services/users.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 
 @Component({
@@ -22,29 +23,51 @@ import { MessageComponent } from 'src/app/common/message/message.component';
 export class EditUser {
   public form: FormGroup;
   public TEXTS: any;
+  public dataUser: UsersResponseModel  | undefined;
+  public subjects: CatalogsResponseModel | undefined;
+  public directions: CatalogsResponseModel | undefined;
+  public roles: CatalogsResponseModel | undefined;
 
   constructor(
     private _formBuilder: FormBuilder,
     private _dialog: MatDialog,
-    private _dummyService: DummyService,
+    private _usersService: UsersService,
+    private _catalogsService: CatalogsService,
     public dialogRef: MatDialogRef<EditUser>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
+    this.dataUser = data.data;
     console.log(data);
     this.TEXTS = TextConstants;
     this.initForm();
+    this.getCatalogs();
   }
 
   initForm() {
     this.form = this._formBuilder.group({
-      name: ['', [Validators.required], Validators.minLength(3)],
-      lastName: ['', [Validators.required], Validators.minLength(3)],
-      secondLastName: ['', [Validators.required], Validators.minLength(3)],
-      address: ['', [Validators.required], Validators.minLength(3)],
-      phone: ['', [Validators.required], Validators.minLength(3)],
-      profile: ['', [Validators.required], Validators.minLength(3)],
-      status: ['', [Validators.required], Validators.minLength(3)],
+      name: ['', [Validators.required, Validators.minLength(3)]],
+      lastName: ['', [Validators.required, Validators.minLength(3)]],
+      secondLastName: ['', [Validators.required, Validators.minLength(3)]],
+      idObligatedSubject: ['', [Validators.required, Validators.minLength(3)]],
+      idDirection: ['', [Validators.required, Validators.minLength(3)]],
+      telephone: ['', [Validators.required, Validators.minLength(3)]],
+      idRole: ['', [Validators.required, Validators.minLength(3)]],
+      enabled: ['', [Validators.required]],
     });
+  }
+
+  fillForm() {
+    this.name?.setValue(this.dataUser?.name);
+    this.lastName?.setValue(this.dataUser?.lastName);
+    this.secondLastName?.setValue(this.dataUser?.secondLastName);
+    this.telephone?.setValue(this.dataUser?.telephone);
+    let filterSubject = this.subjects?.elements.find(f => f.id === this.dataUser?.idObligatedSubject);
+    this.idObligatedSubject?.setValue(filterSubject);
+    let filterDirection = this.directions?.elements.find(f => f.id === this.dataUser?.idDirection);
+    this.idDirection?.setValue(filterDirection);
+    let filterRol = this.roles?.elements.find(f => f.id === this.dataUser?.role?.id);
+    this.idRole?.setValue(filterRol);
+    this.enabled?.setValue(this.dataUser?.enabled);
   }
 
   get name() {
@@ -59,20 +82,24 @@ export class EditUser {
     return this.form.get('secondLastName');
   }
 
-  get address() {
-    return this.form.get('address');
+  get idObligatedSubject() {
+    return this.form.get('idObligatedSubject');
   }
 
-  get phone() {
-    return this.form.get('phone');
+  get idDirection() {
+    return this.form.get('idDirection');
   }
 
-  get profile() {
-    return this.form.get('profile');
+  get telephone() {
+    return this.form.get('telephone');
   }
 
-  get status() {
-    return this.form.get('status');
+  get idRole() {
+    return this.form.get('idRole');
+  }
+
+  get enabled() {
+    return this.form.get('enabled');
   }
 
   next(): void {
@@ -84,9 +111,21 @@ export class EditUser {
   }
 
   edit(): void {
-    this._dummyService.getDummieOcr('recovery.json').then(res => {
+    this.form.value.id = this.dataUser?.id;
+    this.form.value.idObligatedSubject = this.form.value.idObligatedSubject.id;
+    this.form.value.idDirection = this.form.value.idDirection.id;
+    this.form.value.idRole = this.form.value.idRole.id;
+    this._usersService.update(this.form.value).then(res => {
       this.successMessage();
     });
+  }
+
+  getCatalogs() {
+    this._catalogsService.getCatalogs().then(res => {
+      this.subjects = res?.data.find(f =>  f.catalogName === 'OBLIGATED_SUBJECT');
+      this.directions = res?.data.find(f =>  f.catalogName === 'DIRECTIONS');
+      this.roles = res?.data.find(f =>  f.catalogName === 'ROLES');
+    }).then(() => this.fillForm() );
   }
 
   successMessage() {
@@ -103,8 +142,16 @@ export class EditUser {
     const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
 
     dialogRef.afterClosed().subscribe(result => {
-      this.dialogRef.close();
+      this.next();
     });
+  }
+
+  compareValues(option: any, value: any) {
+    return option === value;
+  }
+
+  compareValuesEnabled(option: any, value: any) {
+    return option === value;
   }
 
 }

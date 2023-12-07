@@ -55,23 +55,18 @@ export class LoginComponent {
     this.obfuscate();
   }
 
-  errorMessage() {
+  errorMessage(message: string) {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.width = '400px';
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
       title: TextConstants.MESSAGE_LOGIN_TITLE,
-      content: TextConstants.MESSAGE_LOGIN_CONTENT,
+      content: message,
       cancel: '',
       accept: TextConstants.MESSAGE_ACCEPT
     }
     const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
-
-    dialogRef.afterClosed().subscribe(result => {
-      this._authService.isAuthenticated();
-      this._router.navigateByUrl('/regulatory/index');
-    });
   }
 
   showRecoveryPassword() {
@@ -128,11 +123,20 @@ export class LoginComponent {
     };
     console.log('Obfuscate');
     console.log(data);
-    this._dummyService.getDummieOcr('obtenerToken.json').then(res => {
-      this._sessionService.setToken(res.token);
-      this._sessionService.setUser(res);
-      this.errorMessage();
-    });
+    this._authService.getToken(data).subscribe(res => {
+      let token = res.headers.get('X-Auth-Token');
+      this._sessionService.setToken(token);
+      this._sessionService.setUser(res.body);
+      this._authService.isAuthenticated();
+      this._router.navigateByUrl('/regulatory/index');
+    }, ((error: any) => {
+      this.errorMessage(error.error.message);
+    }));
+    // this._dummyService.getDummieOcr('obtenerToken.json').then(res => {
+    //   this._sessionService.setToken(res.token);
+    //   this._sessionService.setUser(res);
+    //   this.errorMessage();
+    // });
   }
 
 }

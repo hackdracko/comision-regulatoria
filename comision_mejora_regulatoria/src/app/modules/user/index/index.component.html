@@ -19,10 +19,10 @@
             </thead>
             <tbody>
               <tr *ngFor="let user of users">
-                <th scope="row">{{user.username}}</th>
+                <th scope="row">{{user.email}}</th>
                 <td>{{user.name}}</td>
-                <td>{{user.profile}}</td>
-                <td>{{user.status}}</td>
+                <td>{{user.role?.description}}</td>
+                <td>{{user.enabled ? "Activo" : "Inactivo"}}</td>
                 <td>
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="edit" (click)="editUser(user)"></mat-icon>
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete" (click)="deleteUser(user)"></mat-icon>

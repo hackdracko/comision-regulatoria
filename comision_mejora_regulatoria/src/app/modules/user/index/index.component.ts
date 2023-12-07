@@ -1,9 +1,9 @@
 import { Component } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { DummyService } from 'src/app/_services/dummy.service';
 import { EditUser } from '../edit-user/edit-user.component';
 import { MessageComponent } from 'src/app/common/message/message.component';
+import { UsersService } from 'src/app/_services/users.service';
 
 @Component({
   selector: 'app-index',
@@ -14,7 +14,7 @@ export class IndexComponent {
   public TEXTS: any;
   public users : any = [];
 
-  constructor(private _dummyService: DummyService,
+  constructor(private _usersService: UsersService,
     private _dialog: MatDialog) {
     this.TEXTS = TextConstants;
   }
@@ -24,8 +24,8 @@ export class IndexComponent {
   }
 
   getUsers() {
-    this._dummyService.getDummieOcr('users.json').then(res => {
-      this.users = res.data;
+    this._usersService.get().then(res => {
+      this.users = res?.data;
     });
   }
 
@@ -42,6 +42,9 @@ export class IndexComponent {
     const dialogRef = this._dialog.open(EditUser, dialogConfig);
 
     dialogRef.afterClosed().subscribe(result => {
+      if(result) {
+        this.getUsers();
+      }
     });
   }
   

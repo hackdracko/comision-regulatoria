@@ -1,0 +1,58 @@
+<div class="message">
+    <div mat-dialog-title class="title">{{data.title}}</div>
+    <div mat-dialog-content class="content">{{data.data.nameRegulatoryProposal}}</div>
+    <div>
+        <form [formGroup]="form">
+          <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+            <mat-label>{{TEXTS.PUBLIC_SECTOR}}</mat-label>
+            <mat-select formControlName="idSector" [compareWith]="compareValues">
+                <mat-option *ngFor="let sector of sectors?.elements" [value]="sector">
+                  {{sector.name}}
+                </mat-option>
+              </mat-select>
+              <mat-error><app-errors-viewer [control]="idSector"></app-errors-viewer></mat-error>
+          </mat-form-field>
+          <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+            <mat-label>{{TEXTS.PUBLIC_AGE}}</mat-label>
+            <mat-select formControlName="idAgeRange" [compareWith]="compareValues">
+                <mat-option *ngFor="let ageRange of ageRanges?.elements" [value]="ageRange">
+                  {{ageRange.name}}
+                </mat-option>
+              </mat-select>
+              <mat-error><app-errors-viewer [control]="idAgeRange"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+            <mat-label>{{TEXTS.PUBLIC_DEPENDENCY}}</mat-label>
+            <mat-select formControlName="idEntity" [compareWith]="compareValues">
+                <mat-option *ngFor="let entity of entities?.elements" [value]="entity">
+                  {{entity.name}}
+                </mat-option>
+              </mat-select>
+              <mat-error><app-errors-viewer [control]="idEntity"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+            <mat-label>{{TEXTS.PUBLIC_REGULATION_IMPACT}}</mat-label>
+            <mat-select formControlName="idOptions" [compareWith]="compareValues">
+                <mat-option *ngFor="let option of options?.elements" [value]="option">
+                  {{option.name}}
+                </mat-option>
+              </mat-select>
+              <mat-error><app-errors-viewer [control]="idOptions"></app-errors-viewer></mat-error>
+          </mat-form-field>
+          <div class="title-public">
+            <span>{{TEXTS.PUBLIC_COMMENTS}}</span>
+          </div>
+          <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+            <!-- <mat-label>{{TEXTS.PUBLIC_COMMENTS}}</mat-label> -->
+            <textarea matInput rows="3" formControlName="comments"></textarea>
+            <mat-error><app-errors-viewer [control]="comments"></app-errors-viewer></mat-error>
+          </mat-form-field>
+        </form>
+      </div>
+    <div class="actions-recovery">
+        <button mat-raised-button *ngIf="data.cancel" color="primary" (click)="close()">{{data.cancel}}</button>
+        <button mat-raised-button *ngIf="data.accept" [disabled]="!form.valid" color="primary" (click)="save()">{{data.accept}}</button>
+    </div>
+</div>

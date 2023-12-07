@@ -9,4 +9,5 @@ export class FooterComponent {
   @Input() isAuth!: boolean;
   @Output() isAuthChange = new EventEmitter<boolean>();
 
+  @Input() version: string = '';
 }

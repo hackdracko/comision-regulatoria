@@ -1,0 +1,27 @@
+import { HttpClient } from '@angular/common/http';
+import { Injectable } from '@angular/core';
+import { environment } from '@env/environment.development';
+import { ResponseModel } from '../_models/response.model';
+import { UsersResponseModel } from '../_models/users-response.model';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class UsersService {
+  constructor(private _http: HttpClient) { }
+
+  get() {
+    const url = environment.apiUrl + 'users/getAll';
+    return this._http.get<ResponseModel<UsersResponseModel>>(url).toPromise();
+  }
+
+  create(data: any) {
+    const url = environment.apiUrl + 'users/create';
+    return this._http.post<any>(url, data).toPromise();
+  }
+
+  update(data: any) {
+    const url = environment.apiUrl + 'users/updateUser';
+    return this._http.put<any>(url, data).toPromise();
+  }
+}

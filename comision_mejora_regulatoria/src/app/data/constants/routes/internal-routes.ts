@@ -19,6 +19,9 @@ export const ROUTES_PATHS = {
 	ANALYST: {
 		INDEX: `analyst`,
 	},
+	PUBLIC: {
+		INDEX: `public`,
+	},
 	SERVER: {
 		ERROR_404: `404`,
 		ERROR_400: `400`,
@@ -59,6 +62,11 @@ export const INTERNAL_PATHS = {
 	 * ANALYST
 	 */
 	ANALYST_INDEX: `${ROUTES_PATHS.ANALYST.INDEX}`,
+
+	/**
+	 * PUBLIC
+	 */
+	PUBLIC_INDEX: `${ROUTES_PATHS.PUBLIC.INDEX}`,
 	
 	/**
 	 * Server
@@ -102,6 +110,11 @@ export const INTERNAL_ROUTES = {
 	 * Analyst
 	 */
 	ANALYST_INDEX: `/${INTERNAL_PATHS.ANALYST_INDEX}/${INTERNAL_PATHS.ANALYST_INDEX}`,
+
+	/**
+	 * Public
+	 */
+	PUBLIC_INDEX: `/${INTERNAL_PATHS.PUBLIC_INDEX}/${INTERNAL_PATHS.PUBLIC_INDEX}`,
 
 	/**
 	 * Server
