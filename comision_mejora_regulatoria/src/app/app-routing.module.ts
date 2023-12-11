@@ -40,10 +40,10 @@ const routes: Routes = [
         path: INTERNAL_PATHS.PUBLIC_INDEX,
         loadChildren: () => import('@modules/public/public.module').then(m => m.PublicModule)
     },
-    { path: '**', redirectTo: EMPTY_STRING, pathMatch: 'full' },
+    { path: '**', redirectTo: INTERNAL_PATHS.PUBLIC_INDEX, pathMatch: 'full' },
   ],
  },
- { path: '**', redirectTo: EMPTY_STRING, pathMatch: 'full' },
+ { path: '**', redirectTo: INTERNAL_PATHS.PUBLIC_INDEX, pathMatch: 'full' },
 ];
 
 @NgModule({

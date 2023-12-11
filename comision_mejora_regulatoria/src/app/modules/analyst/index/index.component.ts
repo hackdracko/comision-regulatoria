@@ -1,7 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { DummyService } from 'src/app/_services/dummy.service';
+import { RequestByRolResponseModel } from 'src/app/_models/request-by-rol.response.model';
+import { AgendaService } from 'src/app/_services/agenda.service';
+import { SessionService } from 'src/app/_services/session.service';
 
 @Component({
   selector: 'app-index',
@@ -10,9 +12,11 @@ import { DummyService } from 'src/app/_services/dummy.service';
 })
 export class IndexComponent {
   public TEXTS: any;
-  public requests: any = [];
+  public requests : RequestByRolResponseModel[] | undefined;
 
-  constructor(private _dummyService: DummyService,
+  constructor(
+    private _sessionService: SessionService,
+    private _agendaService: AgendaService,
     private _router: Router) {
     this.TEXTS = TextConstants;
   }
@@ -22,8 +26,10 @@ export class IndexComponent {
   }
 
   getRequests() {
-    this._dummyService.getDummieOcr('regulatory.json').then(res => {
-      this.requests = res.data;
+    this._agendaService.getRequestByRole(this._sessionService.getUser().idUser).then(res => {
+      if(res?.success) {
+        this.requests = res.data;
+      }
     });
   }
 

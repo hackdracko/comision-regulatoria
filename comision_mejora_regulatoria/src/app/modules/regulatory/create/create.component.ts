@@ -3,7 +3,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { DummyService } from 'src/app/_services/dummy.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 import * as moment from 'moment';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
@@ -31,7 +30,6 @@ export class CreateComponent {
     private _dialog: MatDialog,
     private _router: Router,
     private _catalogsService: CatalogsService,
-    private _dummyService: DummyService,
     private _agendaService: AgendaService,
     private _sessionService: SessionService,
     private _activatedRoute: ActivatedRoute
@@ -43,7 +41,7 @@ export class CreateComponent {
     let idRegulatory =this._activatedRoute.snapshot.paramMap.get('id');
     if(idRegulatory) {
       this.showActions = false;
-      this.getRegulatoryById(idRegulatory);
+      this.getRequesDetails(idRegulatory);
     }
   }
 
@@ -115,21 +113,34 @@ export class CreateComponent {
     });
   }
 
-  getRegulatoryById(id: string) {
-    this._dummyService.getDummieOcr('regulatoryexist.json').then(res => {
-      this.nameRegulatoryProposal?.setValue(res.data.name);
-      this.regulationMatter?.setValue(res.data.subjectRegulation);
-      this.problem?.setValue(res.data.problem);
-      this.justificationProposal?.setValue(res.data.justify);
-      this.idObligatedSubject?.setValue(res.data.subject);
-      this.idDirection?.setValue(res.data.direction);
-
-      this.nameRegulatoryProposal?.disable();
-      this.regulationMatter?.disable();
-      this.problem?.disable();
-      this.justificationProposal?.disable();
-      this.idObligatedSubject?.disable();
-      this.idDirection?.disable();
+  getRequesDetails(id: string) {
+    this._agendaService.getRequesDetails(id, this._sessionService.getUser().idUser).then(res => {
+      if (res?.success) {
+        this.showExencion = res?.data?.hasCosts;
+        this.idObligatedSubject?.setValue(res?.data?.obligatedSubject.id);
+        this.idDirection?.setValue(res?.data?.direction.id);
+        this.nameRegulatoryProposal?.setValue(res?.data?.nameRegulatoryProposal);
+        this.regulationMatter?.setValue(res?.data?.regulationMatter);
+        this.problem?.setValue(res?.data?.problem);
+        this.justificationProposal?.setValue(res?.data?.justificationProposal);
+        let presentationDate = res?.data?.presentationDate;
+        let dateConvert = new Date();
+        try {
+          dateConvert = new Date(presentationDate);
+        } catch{
+          dateConvert = dateConvert;
+        }
+        this.presentationDate?.setValue(dateConvert);
+        this.showActions = res?.data?.isComplete ? false : true;
+        if (!this.showActions) {
+          this.idObligatedSubject?.disable();
+          this.idDirection?.disable();
+          this.nameRegulatoryProposal?.disable();
+          this.regulationMatter?.disable();
+          this.problem?.disable();
+          this.justificationProposal?.disable(); 
+        }
+      }
 
     });
   }

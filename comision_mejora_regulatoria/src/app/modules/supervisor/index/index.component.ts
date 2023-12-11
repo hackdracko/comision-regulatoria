@@ -1,7 +1,15 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { DummyService } from 'src/app/_services/dummy.service';
+import { AnalystsResponseModel } from 'src/app/_models/analysts-response.model';
+import { AssignAnalystRequestModel } from 'src/app/_models/assign-analyst-request.model';
+import { PostingRequestModel } from 'src/app/_models/posting-request.model';
+import { RequestByRolResponseModel } from 'src/app/_models/request-by-rol.response.model';
+import { AgendaService } from 'src/app/_services/agenda.service';
+import { SessionService } from 'src/app/_services/session.service';
+import { UsersService } from 'src/app/_services/users.service';
+import { MessageComponent } from 'src/app/common/message/message.component';
 
 @Component({
   selector: 'app-index',
@@ -10,20 +18,28 @@ import { DummyService } from 'src/app/_services/dummy.service';
 })
 export class IndexComponent {
   public TEXTS: any;
-  public requests : any = [];
+  public requests : RequestByRolResponseModel[] | undefined;
+  public analysts: AnalystsResponseModel[] | undefined;
 
-  constructor(private _dummyService: DummyService,
+  constructor(
+    private _sessionService: SessionService,
+    private _agendaService: AgendaService,
+    private _usersService: UsersService,
+    private _dialog: MatDialog,
     private _router: Router) {
     this.TEXTS = TextConstants;
   }
 
   ngOnInit(): void {
     this.getRequests();
+    this.getAnalysts();
   }
 
   getRequests() {
-    this._dummyService.getDummieOcr('requests.json').then(res => {
-      this.requests = res.data;
+    this._agendaService.getRequestByRole(this._sessionService.getUser().idUser).then(res => {
+      if(res?.success) {
+        this.requests = res.data;
+      }
     });
   }
 
@@ -31,7 +47,117 @@ export class IndexComponent {
     this._router.navigateByUrl(path);
   }
 
-  assignAnalyst($value: any) {
-    debugger
+  posting(request: RequestByRolResponseModel) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Posteo Publico',
+      content: `Estas seguro de postear esta solicitud. ${request.nameRegulatoryProposal}`,
+      cancel: TextConstants.MESSAGE_CANCEL,
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        const postingRequest: PostingRequestModel = {
+          idAuthor: this._sessionService.getUser().idUser,
+          idRequest: request.idRequest
+        }
+        this._agendaService.postingRequest(postingRequest).then(res => {
+          if(res?.success) {
+            this.getRequests();
+          }
+        });
+      }
+    });
+  }
+
+  remove(request: RequestByRolResponseModel) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Eliminar solicitud',
+      content: `Estas seguro de eliminar esta solicitud. ${request.nameRegulatoryProposal}`,
+      cancel: TextConstants.MESSAGE_CANCEL,
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        const postingRequest: PostingRequestModel = {
+          idAuthor: this._sessionService.getUser().idUser,
+          idRequest: request.idRequest
+        }
+        this._agendaService.removeRequest(postingRequest).then(res => {
+          if(res?.success) {
+            this.getRequests();
+          }
+        });
+      }
+    });
+  }
+
+  getAnalysts() {
+    this._usersService.getAnalysts().then(res => {
+      if(res?.success) {
+        this.analysts = res?.data;
+      }
+    });
+  }
+
+  assignAnalyst($value: any, request: RequestByRolResponseModel) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Asignacion de analista',
+      content: `Estas seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName}`,
+      cancel: TextConstants.MESSAGE_CANCEL,
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        const assignAnalystRequest: AssignAnalystRequestModel = {
+          idRequest: request.idRequest,
+          idUser: $value.value.id
+        }
+        this._agendaService.assignAnalyst(assignAnalystRequest).then(resAssign => {
+          if(resAssign?.success){
+            this.assignedAnalyst();
+          }
+        });
+      } else {
+        this.getRequests();
+      }
+    });
+  }
+
+  assignedAnalyst() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Asignacion de analista',
+      content: `La socitud fue asignada correctamente.`,
+      cancel: '',
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        this.getRequests();
+      }
+    });
   }
 }

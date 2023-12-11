@@ -1,8 +1,13 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment.development';
-import { AgendaPublicResponseModel } from '../_models/agenda-public.response';
+import { AgendaPublicResponseModel } from '../_models/agenda-public.response.model';
 import { ResponseModel } from '../_models/response.model';
+import { RequestByRolResponseModel } from '../_models/request-by-rol.response.model';
+import { PostingRequestModel } from '../_models/posting-request.model';
+import { AssignAnalystRequestModel } from '../_models/assign-analyst-request.model';
+import { RequestDetailResponseModel } from '../_models/requests-detail.response.model';
+import { CostsARequestModel } from '../_models/costs-ar-request.model';
 
 @Injectable({
   providedIn: 'root'
@@ -19,5 +24,40 @@ export class AgendaService {
   getPublic() {
     const url = environment.apiUrl + 'request/getAllPosting';
     return this._http.get<ResponseModel<AgendaPublicResponseModel[]>>(url, {responseType: 'json'}).toPromise();
+  }
+
+  getRequestByRole(id: string) {
+    const url = environment.apiUrl + 'request/getRequestByRole';
+    let params = new HttpParams();
+    params = params.append('id', id);
+    return this._http.get<ResponseModel<RequestByRolResponseModel[]>>(url, {params: params, responseType: 'json'}).toPromise();
+  }
+
+  postingRequest(data: PostingRequestModel) {
+    const url = environment.apiUrl + 'request/posting';
+    return this._http.put<ResponseModel<null>>(url, data).toPromise();
+  }
+
+  removeRequest(data: PostingRequestModel) {
+    const url = environment.apiUrl + 'request/logicalRemoveAR';
+    return this._http.put<ResponseModel<null>>(url, data).toPromise();
+  }
+
+  assignAnalyst(data: AssignAnalystRequestModel) {
+    const url = environment.apiUrl + 'request/assignUserToAR';
+    return this._http.put<ResponseModel<null>>(url, data).toPromise();
+  }
+
+  getRequesDetails(id: string, auth: string) {
+    const url = environment.apiUrl + 'request/detailRequest';
+    let params = new HttpParams();
+    params = params.append('id', id);
+    params = params.append('auth', auth);
+    return this._http.get<ResponseModel<RequestDetailResponseModel>>(url, {params: params, responseType: 'json'}).toPromise();
+  }
+
+  costsAR(data: CostsARequestModel) {
+    const url = environment.apiUrl + 'request/costsAR';
+    return this._http.put<ResponseModel<null>>(url, data).toPromise();
   }
 }

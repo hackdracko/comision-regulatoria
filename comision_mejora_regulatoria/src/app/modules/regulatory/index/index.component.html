@@ -13,18 +13,18 @@
                 <th scope="col">{{TEXTS.FORM_FOLIO}}</th>
                 <th scope="col">{{TEXTS.DATE}}</th>
                 <th scope="col">{{TEXTS.NAME_PROPOSAL_SHORT}}</th>
-                <th scope="col">{{TEXTS.TYPE_PROPOSAL}}</th>
+                <th scope="col">{{TEXTS.STATUS}}</th>
                 <th scope="col">{{TEXTS.ACTIONS}}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let request of requests">
-                <th scope="row">{{request.folio}}</th>
-                <td>{{request.date}}</td>
-                <td>{{request.name}}</td>
-                <td>{{request.type}}</td>
+                <th scope="row">{{request.folioStr}}</th>
+                <td>{{request.creationDate}}</td>
+                <td>{{request.nameRegulatoryProposal}}</td>
+                <td>{{request.requestStatus.description}}</td>
                 <td>
-                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('regulatory/view/' + request.id)"></mat-icon>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="{{request.requestStatus.name === 'REQUIRES_FORMATTING' ? 'info' : 'search'}}" (click)="goTo('regulatory/view/' + request.idRequest)"></mat-icon>
                 </td>
               </tr>
             </tbody>

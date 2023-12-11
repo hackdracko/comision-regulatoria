@@ -6,34 +6,34 @@
       <form [formGroup]="form">
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>1.- {{TEXTS.FORM_SUBJECT}}</mat-label>
-          <mat-select formControlName="subject" [compareWith]="compareValues">
+          <mat-select formControlName="idObligatedSubject" [compareWith]="compareValues">
             <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
               {{subject.name}}
             </mat-option>
           </mat-select>
-          <mat-error><app-errors-viewer [control]="subject"></app-errors-viewer></mat-error>
+          <mat-error><app-errors-viewer [control]="idObligatedSubject"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>2.- {{TEXTS.ADDRESS_OR_ADMINISTRATION}}</mat-label>
-          <mat-select formControlName="direction" [compareWith]="compareValues">
+          <mat-select formControlName="idDirection" [compareWith]="compareValues">
             <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
               {{direction.name}}
             </mat-option>
           </mat-select>
-          <mat-error><app-errors-viewer [control]="direction"></app-errors-viewer></mat-error>
+          <mat-error><app-errors-viewer [control]="idDirection"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>3.- {{TEXTS.NAME_PROPOSAL}}</mat-label>
-          <input matInput formControlName="name">
-          <mat-error><app-errors-viewer [control]="name"></app-errors-viewer></mat-error>
+          <input matInput formControlName="nameRegulatoryProposal">
+          <mat-error><app-errors-viewer [control]="nameRegulatoryProposal"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>4.- {{TEXTS.SUBJECT_REGULATION}}</mat-label>
-          <input matInput formControlName="subjectRegulation">
-          <mat-error><app-errors-viewer [control]="subjectRegulation"></app-errors-viewer></mat-error>
+          <input matInput formControlName="regulationMatter">
+          <mat-error><app-errors-viewer [control]="regulationMatter"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
@@ -44,8 +44,8 @@
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>6.- {{TEXTS.JUSTIFY_PROPOSAL}}</mat-label>
-          <textarea matInput rows="3" formControlName="justify"></textarea>
-          <mat-error><app-errors-viewer [control]="problem"></app-errors-viewer></mat-error>
+          <textarea matInput rows="3" formControlName="justificationProposal"></textarea>
+          <mat-error><app-errors-viewer [control]="justificationProposal"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">

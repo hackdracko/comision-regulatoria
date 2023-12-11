@@ -3,11 +3,11 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { DummyService } from 'src/app/_services/dummy.service';
-import { MessageComponent } from 'src/app/common/message/message.component';
 import * as moment from 'moment';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
 import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
+import { AgendaService } from 'src/app/_services/agenda.service';
+import { SessionService } from 'src/app/_services/session.service';
 
 @Component({
   selector: 'app-view',
@@ -27,8 +27,9 @@ export class ViewComponent {
     private _formBuilder: FormBuilder,
     private _dialog: MatDialog,
     private _router: Router,
+    private _sessionService: SessionService,
     private _catalogsService: CatalogsService,
-    private _dummyService: DummyService,
+    private _agendaService: AgendaService,
     private _activatedRoute: ActivatedRoute
   ) {
     this.TEXTS = TextConstants;
@@ -38,45 +39,45 @@ export class ViewComponent {
     let idRegulatory =this._activatedRoute.snapshot.paramMap.get('id');
     if(idRegulatory) {
       this.showActions = false;
-      this.getRegulatoryById(idRegulatory);
+      this.getRequesDetails(idRegulatory);
     }
   }
 
   initForm() {
     this.form = this._formBuilder.group({
-      subject: ['', [Validators.required, Validators.minLength(3)]],
-      direction: ['', [Validators.required, Validators.minLength(3)]],
-      name: ['', [Validators.required, Validators.minLength(3)]],
-      subjectRegulation: ['', [Validators.required, Validators.minLength(3)]],
+      idObligatedSubject: ['', [Validators.required, Validators.minLength(3)]],
+      idDirection: ['', [Validators.required, Validators.minLength(3)]],
+      nameRegulatoryProposal: ['', [Validators.required, Validators.minLength(3)]],
+      regulationMatter: ['', [Validators.required, Validators.minLength(3)]],
       problem: ['', [Validators.required, Validators.minLength(3)]],
-      justify: ['', [Validators.required, Validators.minLength(3)]],
+      justificationProposal: ['', [Validators.required, Validators.minLength(3)]],
       presentationDate: ['', [Validators.required, Validators.minLength(3)]],
     });
     this.presentationDate?.disable();
   }
 
-  get subject() {
-    return this.form.get('subject');
+  get idObligatedSubject() {
+    return this.form.get('idObligatedSubject');
   }
 
-  get direction() {
-    return this.form.get('direction');
+  get idDirection() {
+    return this.form.get('idDirection');
   }
 
-  get name() {
-    return this.form.get('name');
+  get nameRegulatoryProposal() {
+    return this.form.get('nameRegulatoryProposal');
   }
 
-  get subjectRegulation() {
-    return this.form.get('subjectRegulation');
+  get regulationMatter() {
+    return this.form.get('regulationMatter');
   }
 
   get problem() {
     return this.form.get('problem');
   }
 
-  get justify() {
-    return this.form.get('justify');
+  get justificationProposal() {
+    return this.form.get('justificationProposal');
   }
 
   get presentationDate() {
@@ -99,21 +100,31 @@ export class ViewComponent {
     this.goTo('regulatory/index');
   }
 
-  getRegulatoryById(id: string) {
-    this._dummyService.getDummieOcr('regulatoryexist.json').then(res => {
-      this.name?.setValue(res.data.name);
-      this.subjectRegulation?.setValue(res.data.subjectRegulation);
-      this.problem?.setValue(res.data.problem);
-      this.justify?.setValue(res.data.justify);
-      this.subject?.setValue(res.data.subject);
-      this.direction?.setValue(res.data.direction);
-
-      this.name?.disable();
-      this.subjectRegulation?.disable();
-      this.problem?.disable();
-      this.justify?.disable();
-      this.subject?.disable();
-      this.direction?.disable();
+  getRequesDetails(id: string) {
+    this._agendaService.getRequesDetails(id, this._sessionService.getUser().idUser).then(res => {
+      if (res?.success) {
+        this.idObligatedSubject?.setValue(res?.data?.obligatedSubject.id);
+        this.idDirection?.setValue(res?.data?.direction.id);
+        this.nameRegulatoryProposal?.setValue(res?.data?.nameRegulatoryProposal);
+        this.regulationMatter?.setValue(res?.data?.regulationMatter);
+        this.problem?.setValue(res?.data?.problem);
+        this.justificationProposal?.setValue(res?.data?.justificationProposal);
+        let presentationDate = res.data.presentationDate;
+        let dateConvert = new Date();
+        try {
+          dateConvert = new Date(presentationDate);
+        } catch{
+          dateConvert = dateConvert;
+        }
+        this.presentationDate?.setValue(dateConvert);
+  
+        this.idObligatedSubject?.disable();
+        this.idDirection?.disable();
+        this.nameRegulatoryProposal?.disable();
+        this.regulationMatter?.disable();
+        this.problem?.disable();
+        this.justificationProposal?.disable();
+      }
 
     });
   }

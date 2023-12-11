@@ -3,6 +3,7 @@ import { Injectable } from '@angular/core';
 import { environment } from '@env/environment.development';
 import { ResponseModel } from '../_models/response.model';
 import { UsersResponseModel } from '../_models/users-response.model';
+import { AnalystsResponseModel } from '../_models/analysts-response.model';
 
 @Injectable({
   providedIn: 'root'
@@ -23,5 +24,10 @@ export class UsersService {
   update(data: any) {
     const url = environment.apiUrl + 'users/updateUser';
     return this._http.put<any>(url, data).toPromise();
+  }
+
+  getAnalysts() {
+    const url = environment.apiUrl + 'users/getAllProfileAnalyst';
+    return this._http.get<ResponseModel<AnalystsResponseModel[]>>(url, {responseType: 'json'}).toPromise();
   }
 }

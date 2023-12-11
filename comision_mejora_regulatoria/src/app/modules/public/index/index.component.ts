@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { AgendaPublicResponseModel } from 'src/app/_models/agenda-public.response';
+import { AgendaPublicResponseModel } from 'src/app/_models/agenda-public.response.model';
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
 import { PublicParticipationComponent } from '../public-participation/public-participation.component';

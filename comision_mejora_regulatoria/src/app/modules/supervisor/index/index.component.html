@@ -11,33 +11,34 @@
             <thead>
               <tr>
                 <th scope="col">{{TEXTS.FORM_FOLIO}}</th>
-                <th scope="col">{{TEXTS.FORMATS}}</th>
+                <th scope="col">{{TEXTS.DATE}}</th>
+                <th scope="col">{{TEXTS.NAME_PROPOSAL_SHORT}}</th>
                 <th scope="col">{{TEXTS.STATUS}}</th>
-                <th scope="col">{{TEXTS.AREA}}</th>
                 <th scope="col">{{TEXTS.PERSON}}</th>
                 <th scope="col">{{TEXTS.ACTIONS}}</th>
               </tr>
             </thead>
             <tbody>
               <tr *ngFor="let request of requests">
-                <th scope="row">{{request.folio}}</th>
-                <td>{{request.numFormats}}</td>
-                <td>{{request.status}}</td>
-                <td>{{request.area}}</td>
+                <th scope="row">{{request?.folioStr}}</th>
+                <td>{{request?.creationDate}}</td>
+                <td>{{request?.nameRegulatoryProposal}}</td>
+                <td>{{request?.requestStatus?.description}}</td>
                 <td>
                   <mat-form-field>
-                    <mat-label>Personas</mat-label>
-                    <mat-select>
-                      <mat-option value="volvo">Jesus Arriaga Mendez</mat-option>
-                      <mat-option value="saab">Hugo Lopez Aguilar</mat-option>
-                      <mat-option value="mercedes">Mercedes</mat-option>
-                      <mat-option value="audi">Antonio Hernandez Hernandez</mat-option>
+                    <mat-label>Seleccione un analista</mat-label>
+                    <mat-select (selectionChange)="assignAnalyst($event, request)">
+                      <mat-option *ngFor="let analyst of analysts" [value]="analyst">
+                        {{analyst.name}} {{analyst.lastName}} {{analyst.secondLastName}}
+                      </mat-option>
                     </mat-select>
                   </mat-form-field>
                 </td>
                 <td>
-                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('supervisor/view/' + request.id)"></mat-icon>
-                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete"></mat-icon>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('supervisor/view/' + request.idRequest)"></mat-icon>
+                    <mat-icon *ngIf="request.publicInterfacePosting" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_up" (click)="posting(request)"></mat-icon>
+                    <mat-icon *ngIf="!request.publicInterfacePosting" aria-hidden="false" aria-label="icon" fontIcon="language"></mat-icon>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete" (click)="remove(request)"></mat-icon>
                 </td>
               </tr>
             </tbody>
