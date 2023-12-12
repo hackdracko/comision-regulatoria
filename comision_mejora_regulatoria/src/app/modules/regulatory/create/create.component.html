@@ -50,13 +50,10 @@
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>7.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
-          <input matInput [matDatepicker]="picker" [min]="minDate" formControlName="presentationDate">
+          <input matInput [matDatepicker]="picker" [matDatepickerFilter]="filterMonths" [min]="minDate" formControlName="presentationDate">
           <mat-hint>MM/DD/YYYY</mat-hint>
           <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
           <mat-datepicker #picker disabled="false"></mat-datepicker>
-          <!-- <input matInput formControlName="presentationDate" [matDatepicker]="picker" [min]="minDate">
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker disabled="false"></mat-datepicker> -->
           <mat-error><app-errors-viewer [control]="presentationDate"></app-errors-viewer></mat-error>
         </mat-form-field>
       </form>
@@ -64,6 +61,6 @@
     </div>
     <div *ngIf="showActions" class="actions">
       <button mat-raised-button color="primary" (click)="save(false)">{{TEXTS.SAVE}}</button>
-      <button mat-raised-button color="primary" [disabled]="!form.valid" (click)="save(true)">{{TEXTS.CREATE}}</button>
+      <button mat-raised-button color="primary" [disabled]="!form.valid || !presentationDate?.value" (click)="save(true)">{{TEXTS.CREATE}}</button>
     </div>
   </div>

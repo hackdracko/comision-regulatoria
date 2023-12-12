@@ -31,6 +31,15 @@
           width: 100%;
           display: flex;
           flex-direction: column;
+          mat-form-field {
+            padding-bottom: 10px;
+          }
+          .intructions-password {
+            display: flex;
+            flex-direction: column;
+            padding-left: 20px;
+            color: #911A40;
+          }
         }
       }
     .actions {

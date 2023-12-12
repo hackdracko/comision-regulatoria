@@ -4,4 +4,10 @@
         display: flex;
         justify-content: flex-end;
     }
+    .actions {
+        display: flex;
+        .pending {
+            color: yellowgreen;
+        }
+    }
 }

@@ -128,7 +128,25 @@ export class LoginComponent {
       this._sessionService.setToken(token);
       this._sessionService.setUser(res.body);
       this._authService.isAuthenticated();
-      this._router.navigateByUrl('/regulatory/index');
+      let route = '';
+      switch (res.body.role.name) {
+        case 'ADMIN':
+          route = '/user/index';
+          break;
+        case 'REGULATORY_AGENDA':
+          route = '/regulatory/index';
+          break;
+        case 'SUPERVISOR':
+          route = '/supervisor/index';
+          break;
+        case 'ANALYST':
+          route = '/analyst/index';
+          break;
+        default:
+          route = '/regulatory/index';
+          break;
+      }
+      this._router.navigateByUrl(route);
     }, ((error: any) => {
       this.errorMessage(error.error.message);
     }));

@@ -25,20 +25,15 @@
                 <td>{{request?.nameRegulatoryProposal}}</td>
                 <td>{{request?.requestStatus?.description}}</td>
                 <td>
-                  <mat-form-field>
-                    <mat-label>Seleccione un analista</mat-label>
-                    <mat-select (selectionChange)="assignAnalyst($event, request)">
-                      <mat-option *ngFor="let analyst of analysts" [value]="analyst">
-                        {{analyst.name}} {{analyst.lastName}} {{analyst.secondLastName}}
-                      </mat-option>
-                    </mat-select>
-                  </mat-form-field>
+                  <app-assign-analyst [idRequest]="request.idRequest" [analysts]="analysts" [request]="request" (reloadRequests)="reloadRequests($event)"></app-assign-analyst>
                 </td>
                 <td>
+                  <div class="actions">
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('supervisor/view/' + request.idRequest)"></mat-icon>
-                    <mat-icon *ngIf="request.publicInterfacePosting" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_up" (click)="posting(request)"></mat-icon>
-                    <mat-icon *ngIf="!request.publicInterfacePosting" aria-hidden="false" aria-label="icon" fontIcon="language"></mat-icon>
+                    <mat-icon *ngIf="!request.publicInterfacePosting" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_up" (click)="posting(request)"></mat-icon>
+                    <mat-icon *ngIf="request.publicInterfacePosting" class="posted" aria-hidden="false" aria-label="icon" fontIcon="language"></mat-icon>
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete" (click)="remove(request)"></mat-icon>
+                  </div>
                 </td>
               </tr>
             </tbody>

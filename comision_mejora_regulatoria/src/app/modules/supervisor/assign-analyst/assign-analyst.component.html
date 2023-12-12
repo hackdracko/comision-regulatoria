@@ -1,0 +1,10 @@
+<div>
+    <mat-form-field>
+        <mat-label>Seleccione un analista</mat-label>
+        <mat-select [compareWith]="compareValues" [(ngModel)]="request" (selectionChange)="assignAnalyst($event)">
+            <mat-option *ngFor="let analyst of analysts" [value]="analyst">
+                {{analyst.name}} {{analyst.lastName}} {{analyst.secondLastName}}
+            </mat-option>
+        </mat-select>
+    </mat-form-field>
+</div>

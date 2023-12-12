@@ -5,7 +5,7 @@ export interface RequestByRolResponseModel {
   creationDate: string
   isComplete: boolean
   requestStatus: RequestStatus
-  user: any
+  user: User
   direction: Direction
   obligatedSubject: ObligatedSubject
   nameRegulatoryProposal: string
@@ -32,4 +32,11 @@ export interface ObligatedSubject {
   id: string
   name: string
   description: string
+}
+
+export interface User {
+  id: string
+  name: string
+  lastName: string
+  secondLastName: string
 }

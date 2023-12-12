@@ -8,3 +8,15 @@
         }
     }
 }
+
+::ng-deep .mdc-text-field--filled.mdc-text-field--disabled .mdc-floating-label, .mdc-text-field--filled.mdc-text-field--disabled .mdc-floating-label--float-above {
+    color: #A8123E !important;
+}
+
+::ng-deep .mat-mdc-select-disabled {
+    color: #666666 !important;
+}
+
+::ng-deep .mdc-text-field--filled.mdc-text-field--disabled .mdc-text-field__input {
+    color: #666666 !important;
+}

@@ -4,4 +4,11 @@
         display: flex;
         justify-content: flex-end;
     }
+
+    .actions {
+        display: flex;
+        .posted {
+            color: green;
+        }
+    }
 }

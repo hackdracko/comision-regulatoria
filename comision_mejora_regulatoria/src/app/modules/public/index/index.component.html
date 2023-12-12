@@ -19,7 +19,7 @@
             <mat-expansion-panel *ngFor="let request of requests">
                 <mat-expansion-panel-header>
                     <mat-panel-title>
-                        {{request?.presentationDate}}
+                        {{request?.obligatedSubject?.name}}
                     </mat-panel-title>
                     <mat-panel-description>
                         {{request?.nameRegulatoryProposal}}

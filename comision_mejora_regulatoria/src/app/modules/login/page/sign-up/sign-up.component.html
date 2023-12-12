@@ -60,10 +60,19 @@
   
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_PASSWORD}}</mat-label>
-            <input matInput [type]="showPassword?.value ? 'text' : 'password'" formControlName="password" placeholder="{{TEXTS.FORM_PASSWORD}}">
+            <input matInput [type]="showPassword?.value ? 'text' : 'password'" formControlName="password" placeholder="{{TEXTS.FORM_PASSWORD}}" pattern="^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d\s]).{8,15}$">
             <mat-error><app-errors-viewer [control]="password"></app-errors-viewer></mat-error>
         </mat-form-field>
         <mat-checkbox color="primary" formControlName="showPassword">{{TEXTS.LOGIN_FORM_SHOW_PASSWORD}}</mat-checkbox>
+        <div class="intructions-password">
+          <small>Caracteristicas de la contraseña</small>
+          <small>- Minimo 8 caracteres Maximo 15</small>
+          <small>- Al menos una letra mayúscula</small>
+          <small>- Al menos una letra minuscula</small>
+          <small>- Al menos un dígito</small>
+          <small>- No espacios en blanco</small>
+          <small>- Al menos 1 caracter especial</small>
+        </div>
       </form>
     </div>
     <div class="actions">

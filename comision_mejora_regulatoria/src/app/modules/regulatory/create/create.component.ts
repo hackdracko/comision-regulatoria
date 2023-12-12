@@ -24,6 +24,7 @@ export class CreateComponent {
   public directions: CatalogsResponseModel | undefined;
   public showActions: boolean = true;
   public showExencion: boolean = false;
+  private _idRequest: string | undefined;
 
   constructor(
     private _formBuilder: FormBuilder,
@@ -38,10 +39,10 @@ export class CreateComponent {
     this.initForm();
     this.minDate = moment(new Date()).format('YYYY-MM-DD');
     this.getCatalogs();
-    let idRegulatory =this._activatedRoute.snapshot.paramMap.get('id');
-    if(idRegulatory) {
+    this._idRequest = this._activatedRoute.snapshot.paramMap.get('id')!;
+    if(this._idRequest) {
       this.showActions = false;
-      this.getRequesDetails(idRegulatory);
+      this.getRequesDetails(this._idRequest);
     }
   }
 
@@ -99,10 +100,12 @@ export class CreateComponent {
 
   save(isComplete: boolean) {
     this.presentationDate?.enable();
+    if(this._idRequest)  this.form.value.idRequest = this._idRequest;
     this.form.value.idObligatedSubject = this.form.value.idObligatedSubject.id;
     this.form.value.idDirection = this.form.value.idDirection.id;
     this.form.value.idAuthor = this._sessionService.getUser().idUser;
     this.form.value.isComplete = isComplete;
+    //this.form.value.idRequest = '123';
     let date = this.form.value.presentationDate ? (moment(this.form.value.presentationDate)).format('YYYY-MM-DD') : '';
     this.form.value.presentationDate = date;
     console.log(this.form.value);
@@ -117,8 +120,8 @@ export class CreateComponent {
     this._agendaService.getRequesDetails(id, this._sessionService.getUser().idUser).then(res => {
       if (res?.success) {
         this.showExencion = res?.data?.hasCosts;
-        this.idObligatedSubject?.setValue(res?.data?.obligatedSubject.id);
-        this.idDirection?.setValue(res?.data?.direction.id);
+        this.idObligatedSubject?.setValue(res?.data?.obligatedSubject);
+        this.idDirection?.setValue(res?.data?.direction);
         this.nameRegulatoryProposal?.setValue(res?.data?.nameRegulatoryProposal);
         this.regulationMatter?.setValue(res?.data?.regulationMatter);
         this.problem?.setValue(res?.data?.problem);
@@ -146,6 +149,11 @@ export class CreateComponent {
   }
 
   compareValues(option: any, value: any) {
-    return option.id === value;
+    return option.id === value.id;
   }
+
+  filterMonths = (m: Date | null): boolean => {
+    const month = (m || new Date()).getMonth();
+    return month !== 5 && month !== 6 && month !== 7 && month !== 8 && month !== 9 && month !== 10;
+  };
 }

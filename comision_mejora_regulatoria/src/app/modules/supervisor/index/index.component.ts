@@ -160,4 +160,10 @@ export class IndexComponent {
       }
     });
   }
+
+  reloadRequests(value: boolean) {
+    if(value) {
+      this.getRequests();
+    }
+  }
 }
