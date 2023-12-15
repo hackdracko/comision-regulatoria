@@ -35,8 +35,8 @@ export class AssignAnalystComponent {
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
-      title: 'Asignacion de analista',
-      content: `Estas seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName}`,
+      title: 'Asignación de analista',
+      content: `Estás seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName}`,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.MESSAGE_ACCEPT
     }
@@ -65,7 +65,7 @@ export class AssignAnalystComponent {
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
-      title: 'Asignacion de analista',
+      title: 'Asignación de analista',
       content: `La solicitud fue asignada correctamente.`,
       cancel: '',
       accept: TextConstants.MESSAGE_ACCEPT

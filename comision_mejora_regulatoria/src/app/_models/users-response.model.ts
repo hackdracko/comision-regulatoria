@@ -6,6 +6,7 @@ export interface UsersResponseModel {
     idObligatedSubject?: string
     idDirection?: string
     telephone: string
+    cellphone: string
     email: string
     password: any
     role?: Role

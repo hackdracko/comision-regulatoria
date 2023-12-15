@@ -36,7 +36,7 @@
             <mat-error><app-errors-viewer [control]="idObligatedSubject"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
             <mat-select formControlName="idDirection">
               <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
@@ -48,8 +48,14 @@
 
         <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
             <mat-label>{{TEXTS.FORM_PHONE}}</mat-label>
-            <input matInput formControlName="telephone" placeholder="{{TEXTS.FORM_PHONE}}">
+            <input matInput formControlName="telephone" placeholder="{{TEXTS.FORM_PHONE}}" numbersOnly maxlength="10">
             <mat-error><app-errors-viewer [control]="telephone"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-6 col-lg-6">
+          <mat-label>{{TEXTS.FORM_CELLPHONE}}</mat-label>
+          <input matInput formControlName="cellphone" placeholder="{{TEXTS.FORM_CELLPHONE}}" numbersOnly maxlength="10">
+          <mat-error><app-errors-viewer [control]="cellphone"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">

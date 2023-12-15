@@ -50,7 +50,8 @@ export class EditUser {
       secondLastName: ['', [Validators.required, Validators.minLength(3)]],
       idObligatedSubject: ['', [Validators.required, Validators.minLength(3)]],
       idDirection: ['', [Validators.required, Validators.minLength(3)]],
-      telephone: ['', [Validators.required, Validators.minLength(3)]],
+      telephone: ['', [Validators.required, Validators.minLength(8)]],
+      cellphone: ['', [Validators.required, Validators.minLength(8)]],
       idRole: ['', [Validators.required, Validators.minLength(3)]],
       enabled: ['', [Validators.required]],
     });
@@ -61,6 +62,7 @@ export class EditUser {
     this.lastName?.setValue(this.dataUser?.lastName);
     this.secondLastName?.setValue(this.dataUser?.secondLastName);
     this.telephone?.setValue(this.dataUser?.telephone);
+    this.cellphone?.setValue(this.dataUser?.cellphone);
     let filterSubject = this.subjects?.elements.find(f => f.id === this.dataUser?.idObligatedSubject);
     this.idObligatedSubject?.setValue(filterSubject);
     let filterDirection = this.directions?.elements.find(f => f.id === this.dataUser?.idDirection);
@@ -92,6 +94,10 @@ export class EditUser {
 
   get telephone() {
     return this.form.get('telephone');
+  }
+
+  get cellphone() {
+    return this.form.get('cellphone');
   }
 
   get idRole() {

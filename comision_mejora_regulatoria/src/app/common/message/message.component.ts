@@ -6,7 +6,8 @@ import { MatDialogRef, MAT_DIALOG_DATA, MatDialog, MatDialogConfig } from '@angu
 import { MaterialModule } from '@shared/material.module';
 import { SharedModule } from '@shared/shared.module';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { DummyService } from 'src/app/_services/dummy.service';
+import { UpdatePasswordRequestModel } from 'src/app/_models/update-password.request.model';
+import { UsersService } from 'src/app/_services/users.service';
 
 @Component({
   selector: 'app-message',
@@ -25,7 +26,7 @@ export class MessageComponent {
   constructor(
     private _formBuilder: FormBuilder,
     private _dialog: MatDialog,
-    private _dummyService: DummyService,
+    private _usersService: UsersService,
     public dialogRef: MatDialogRef<MessageComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
@@ -62,7 +63,11 @@ export class MessageComponent {
   }
 
   recovery(): void {
-    this._dummyService.getDummieOcr('recovery.json').then(res => {
+    let data: UpdatePasswordRequestModel = {
+      email: this.username?.value,
+      password: this.password?.value
+    }
+    this._usersService.updatePassword(data).then(res => {
       this.recoveryMessage();
     });
   }

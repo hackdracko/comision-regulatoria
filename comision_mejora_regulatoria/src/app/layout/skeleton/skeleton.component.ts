@@ -58,11 +58,11 @@ export class SkeletonComponent {
   getMenu() {
     this.menu = [
       {"id": 1, "menu": "Control Usuarios", "route": "/user/index", "isActive": false, "role": ["ADMIN"]},
-      {"id": 2, "menu": "Inicio", "route": "/regulatory/index", "isActive": false, "role": ["ADMIN", "REGULATORY_AGENDA"]},
-      {"id": 3, "menu": "Agenda regulatoria", "route": "/regulatory/create", "isActive": false, "role": ["ADMIN", "REGULATORY_AGENDA"]},
-      {"id": 4, "menu": "Bandeja de solicitudes Supervisor", "route": "/supervisor/index", "isActive": false, "role": ["ADMIN", "SUPERVISOR"]},
-      {"id": 5, "menu": "Bandeja de solicitudes Analista", "route": "/analyst/index", "isActive": false, "role": ["ADMIN", "ANALYST"]},
-      {"id": 6, "menu": "Comisionado", "route": "/main/regulatory-agenda", "isActive": false, "role": ["ADMIN", "COMMISIONER"]},
+      {"id": 2, "menu": "Inicio", "route": "/regulatory/index", "isActive": false, "role": ["REGULATORY_AGENDA"]},
+      {"id": 3, "menu": "Agenda regulatoria", "route": "/regulatory/create", "isActive": false, "role": ["REGULATORY_AGENDA"]},
+      {"id": 4, "menu": "Bandeja de solicitudes Supervisor", "route": "/supervisor/index", "isActive": false, "role": ["SUPERVISOR"]},
+      {"id": 5, "menu": "Bandeja de solicitudes Analista", "route": "/analyst/index", "isActive": false, "role": ["ANALYST"]},
+      //{"id": 6, "menu": "Comisionado", "route": "/main/regulatory-agenda", "isActive": false, "role": ["ADMIN", "COMMISIONER"]},
     ]
   }
 

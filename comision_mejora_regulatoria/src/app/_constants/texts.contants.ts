@@ -28,6 +28,9 @@ export const TextConstants = {
     ERROR_MESSAGE: 'Ocurrio un error. Intentalo nuevamente',
     DATE: 'Fecha',
     TYPE_PROPOSAL: 'Tipo de propuesta',
+    AGE_RANGE: 'Rango de edad',
+    COMMENT: 'Comentario',
+    COMMENT_SHORT: 'Comentar',
 
     FORM_EMAIL: 'Dirección de correo electrónico',
     FORM_NAME: 'Nombre',
@@ -36,6 +39,7 @@ export const TextConstants = {
     FORM_SUBJECT: 'Sujeto obligado',
     FORM_ADDRESS: 'Dirección o unidad',
     FORM_PHONE: 'Teléfono',
+    FORM_CELLPHONE: 'Celular',
     FORM_PASSWORD: 'Contraseña',
     FORM_FOLIO: 'Folio',
     FORM_SEARCH: 'Buscar',
@@ -47,20 +51,21 @@ export const TextConstants = {
     LOGIN_FORM_PASSWORD: 'Contraseña',
     LOGIN_FORM_SHOW_PASSWORD: 'Mostrar contraseña',
     LOGIN_FORGET_LEGEND1: '¿Olvidaste tu contraseña?',
-    LOGIN_FORGET_LEGEND2: '¿Aun no estas registrado?',
+    LOGIN_FORGET_LEGEND2: '¿Aún no estás registrado?',
     LOGIN_LOG: 'Iniciar sesión',
 
     MESSAGE_ACCEPT: 'Aceptar',
     MESSAGE_CANCEL: 'Cancelar',
+    MESSAGE_CLOSE: 'Cerrar',
     MESSAGE_LOGIN_TITLE: 'Inicio de sesión',
     MESSAGE_LOGIN_CONTENT: 'Credenciales incorrectas',
     MESSAGE_LOGIN_ACCEPT: 'Aceptar',
 
-    MESSAGE_RECOVERY_TITLE: 'REESTABLECER CONTRASEÑA',
+    MESSAGE_RECOVERY_TITLE: 'RESTABLECER CONTRASEÑA',
     MESSAGE_RECOVERY_CONTENT: 'Ingrese la dirección de correo electrónico de su cuenta y su nueva contraseña. Recibirá una notificación a esta dirección cuando se haya activado su contraseña.',
     MESSAGE_RECOVERY_NEW_PASSWORD: 'Nueva Contraseña',
-    MESSAGE_RECOVERY_PASSWORD: 'Reestablecer contraseña',
-    MESSAGE_RECOVERY_SUCCESS: 'La solicitud se ha enviado con éxito, se autorizará en un periodo máximo de 24 horas.',
+    MESSAGE_RECOVERY_PASSWORD: 'Restablecer contraseña',
+    MESSAGE_RECOVERY_SUCCESS: 'Se actualizo la contraseña correctamente.',
 
     SIGNUP_WELCOME: 'Crea un cuenta',
     SIGNUP_LEGEND1: 'Registra tus datos',
@@ -73,5 +78,6 @@ export const TextConstants = {
     PUBLIC_AGE: 'Rango de edad',
     PUBLIC_DEPENDENCY: 'Indique a qué Dependencia o Entidad pertenece la Agenda Regulatoria a la cual emitirá su opinión',
     PUBLIC_REGULATION_IMPACT: '¿Alguna regulación propuesta en la Agenda Regulatoria impacta en su vida diaria?',
-    PUBLIC_COMMENTS: 'En el apartado siguiente, podrá escribir de manera precisa sus opiniones, comentarios y sugerencias respecto a las propuestas regulatorias presentadas en la Agenda Regulatoria.'
+    PUBLIC_COMMENTS: 'En el apartado siguiente, podrá escribir de manera precisa sus opiniones, comentarios y sugerencias respecto a las propuestas regulatorias presentadas en la Agenda Regulatoria.',
+    PUBLIC_OPINIONS: 'Comentarios Consulta Pública',
 }

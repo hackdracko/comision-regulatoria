@@ -43,8 +43,14 @@
 
           <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
             <mat-label>{{TEXTS.FORM_PHONE}}</mat-label>
-            <input matInput formControlName="telephone">
+            <input matInput formControlName="telephone" numbersOnly maxlength="10">
             <mat-error><app-errors-viewer [control]="telephone"></app-errors-viewer></mat-error>
+          </mat-form-field>
+
+          <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">
+            <mat-label>{{TEXTS.FORM_CELLPHONE}}</mat-label>
+            <input matInput formControlName="cellphone" numbersOnly maxlength="10">
+            <mat-error><app-errors-viewer [control]="cellphone"></app-errors-viewer></mat-error>
           </mat-form-field>
 
           <mat-form-field class="col-sm-12 col-md-6 col-lg-6" floatLabel="always">

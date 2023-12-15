@@ -1,8 +1,8 @@
 <div class="container">
     <div class="searcher">
         <mat-form-field class="col-sm-4 col-md-4 col-lg-4">
-            <mat-label>{{TEXTS.FORM_ID_USER}}</mat-label>
-            <input matInput placeholder="{{TEXTS.FORM_ID_USER}}">
+            <mat-label>{{TEXTS.FORM_SEARCH}}</mat-label>
+            <input matInput placeholder="{{TEXTS.FORM_SEARCH}}">
         </mat-form-field>
         <button mat-raised-button color="primary">{{TEXTS.FORM_SEARCH}}</button>
     </div>
@@ -30,10 +30,14 @@
                 <td>
                   <div class="actions">
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('supervisor/view/' + request.idRequest)"></mat-icon>
-                    <mat-icon *ngIf="!request.publicInterfacePosting" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_up" (click)="posting(request)"></mat-icon>
-                    <mat-icon *ngIf="request.publicInterfacePosting" class="posted" aria-hidden="false" aria-label="icon" fontIcon="language"></mat-icon>
+                    <mat-icon *ngIf="!request.publicInterfacePosting" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_up" (click)="posting(true, request)"></mat-icon>
+                    <mat-icon *ngIf="request.publicInterfacePosting" class="posted" aria-hidden="false" aria-label="icon" fontIcon="language" (click)="posting(false, request)"></mat-icon>
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete" (click)="remove(request)"></mat-icon>
                   </div>
+                  <mat-chip *ngIf="request?.opinions! > 0" class="opinions" (click)="showOpinions(request.idRequest)">
+                    <!-- <mat-icon aria-hidden="false" aria-label="icon" fontIcon="info"></mat-icon> -->
+                    <small>{{request?.opinions}}</small>
+                  </mat-chip>
                 </td>
               </tr>
             </tbody>

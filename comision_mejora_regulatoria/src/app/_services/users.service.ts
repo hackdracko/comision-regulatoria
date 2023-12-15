@@ -4,6 +4,7 @@ import { environment } from '@env/environment.development';
 import { ResponseModel } from '../_models/response.model';
 import { UsersResponseModel } from '../_models/users-response.model';
 import { AnalystsResponseModel } from '../_models/analysts-response.model';
+import { UpdatePasswordRequestModel } from '../_models/update-password.request.model';
 
 @Injectable({
   providedIn: 'root'
@@ -29,5 +30,10 @@ export class UsersService {
   getAnalysts() {
     const url = environment.apiUrl + 'users/getAllProfileAnalyst';
     return this._http.get<ResponseModel<AnalystsResponseModel[]>>(url, {responseType: 'json'}).toPromise();
+  }
+
+  updatePassword(data: UpdatePasswordRequestModel) {
+    const url = environment.apiUrl + 'users/updatePassword';
+    return this._http.put<any>(url, data).toPromise();
   }
 }

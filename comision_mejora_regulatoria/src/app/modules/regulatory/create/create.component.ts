@@ -119,7 +119,7 @@ export class CreateComponent {
   getRequesDetails(id: string) {
     this._agendaService.getRequesDetails(id, this._sessionService.getUser().idUser).then(res => {
       if (res?.success) {
-        this.showExencion = res?.data?.hasCosts;
+        this.showExencion = res?.data?.hasCosts ? false : true;
         this.idObligatedSubject?.setValue(res?.data?.obligatedSubject);
         this.idDirection?.setValue(res?.data?.direction);
         this.nameRegulatoryProposal?.setValue(res?.data?.nameRegulatoryProposal);

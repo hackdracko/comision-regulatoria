@@ -14,6 +14,7 @@ export interface RequestByRolResponseModel {
   justificationProposal: string
   presentationDate: string
   publicInterfacePosting: boolean
+  opinions: number
 }
 
 export interface RequestStatus {

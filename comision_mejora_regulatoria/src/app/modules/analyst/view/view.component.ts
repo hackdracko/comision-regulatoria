@@ -9,6 +9,7 @@ import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
 import { SessionService } from 'src/app/_services/session.service';
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { CostsARequestModel } from 'src/app/_models/costs-ar-request.model';
+import { MessageComponent } from 'src/app/common/message/message.component';
 
 @Component({
   selector: 'app-view',
@@ -110,7 +111,7 @@ export class ViewComponent {
       hasCosts: this.form.value.hasCosts
     }
     this._agendaService.costsAR(data).then(res => {
-      this.goTo('analyst/index');
+      this.successMessage();
     });
   }
 
@@ -145,5 +146,24 @@ export class ViewComponent {
 
   compareValues(option: any, value: any) {
     return option.id === value;
+  }
+
+  successMessage() {
+    const contentMessage = `La solicitud ha sido enviada al enlace para su revisión`;
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: `Estatus solicitud`,
+      content: contentMessage,
+      cancel: '',
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(result => {
+      this.goTo('analyst/index');
+    });
   }
 }

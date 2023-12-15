@@ -33,8 +33,8 @@ export class LoginComponent {
 
   initForm() {
     this.form = this._formBuilder.group({
-      username: ['admin@gobpuebla.com', [Validators.required, Validators.email]],
-      password: ['go$bp%ue(bl@', [Validators.required, Validators.minLength(5)]],
+      username: ['', [Validators.required, Validators.email]],
+      password: ['', [Validators.required, Validators.minLength(5)]],
       showPassword: [''],
     });
   }

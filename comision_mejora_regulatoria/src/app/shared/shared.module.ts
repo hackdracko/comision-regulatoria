@@ -8,6 +8,7 @@ import { ErrorsViewerComponent } from '../common/errors-viewer/errors-viewer.com
 import { SessionService } from '../_services/session.service';
 import { FooterComponent } from '@layout/footer/footer.component';
 import { HeaderComponent } from '@layout/header/header.component';
+import { NumbersOnlyDirective } from '../_directives/numbers-only.directive';
 
 @NgModule({
    imports: [
@@ -21,7 +22,8 @@ import { HeaderComponent } from '@layout/header/header.component';
    declarations: [
       ErrorsViewerComponent,
       FooterComponent,
-      HeaderComponent
+      HeaderComponent,
+      NumbersOnlyDirective
    ],
    exports: [
       CommonModule,
@@ -32,7 +34,8 @@ import { HeaderComponent } from '@layout/header/header.component';
       MaterialModule,
       ErrorsViewerComponent,
       FooterComponent,
-      HeaderComponent
+      HeaderComponent,
+      NumbersOnlyDirective
    ],
    providers: [
       SessionService

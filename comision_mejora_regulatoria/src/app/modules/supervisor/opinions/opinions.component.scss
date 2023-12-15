@@ -1,0 +1,45 @@
+.message {
+    .title {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        background-color: #911A40;
+        color: white;
+        font-size: 20px;
+        padding: 10px 10px 10px 10px;
+    }
+    .content {
+        padding-top: 20px;
+        padding-bottom: 10px;
+        display: flex;
+        flex-direction: column;
+        .content-accordion {
+            padding-bottom: 10px;
+            .content-card {
+                display: flex;
+                flex-direction: column;
+                div {
+                    display: flex;
+                    flex-direction: column;
+                    .title {
+                        padding: 10px;
+                        background-color: #911a40;
+                        color: white;
+                        font-size: 12px;
+                    }
+                    .content {
+                        padding: 10px;
+                        font-size: 14px;
+                    }
+                }
+            }
+        }
+    }
+    .actions {
+        padding-top: 20px;
+        padding-bottom: 20px;
+        display: flex;
+        flex-direction: row;
+        justify-content: space-around;
+    }
+}

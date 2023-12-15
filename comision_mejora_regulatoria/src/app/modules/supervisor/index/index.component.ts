@@ -10,6 +10,7 @@ import { AgendaService } from 'src/app/_services/agenda.service';
 import { SessionService } from 'src/app/_services/session.service';
 import { UsersService } from 'src/app/_services/users.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
+import { OpinionsComponent } from '../opinions/opinions.component';
 
 @Component({
   selector: 'app-index',
@@ -47,14 +48,15 @@ export class IndexComponent {
     this._router.navigateByUrl(path);
   }
 
-  posting(request: RequestByRolResponseModel) {
+  posting(flag: boolean, request: RequestByRolResponseModel) {
+    const message = flag ? `Estás seguro de publicar. ${request.nameRegulatoryProposal}` : `Estás seguro de retirar la publicación. ${request.nameRegulatoryProposal}`;
     const dialogConfig = new MatDialogConfig();
     dialogConfig.width = '400px';
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
-      title: 'Posteo Publico',
-      content: `Estas seguro de postear esta solicitud. ${request.nameRegulatoryProposal}`,
+      title: 'Publicación Agenda Regulatoria',
+      content: message,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.MESSAGE_ACCEPT
     }
@@ -82,7 +84,7 @@ export class IndexComponent {
     dialogConfig.data = {
       type: 'message',
       title: 'Eliminar solicitud',
-      content: `Estas seguro de eliminar esta solicitud. ${request.nameRegulatoryProposal}`,
+      content: `Estás seguro de eliminar esta solicitud. ${request.nameRegulatoryProposal}`,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.MESSAGE_ACCEPT
     }
@@ -117,7 +119,7 @@ export class IndexComponent {
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
-      title: 'Asignacion de analista',
+      title: 'Asignación de analista',
       content: `Estas seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName}`,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.MESSAGE_ACCEPT
@@ -147,7 +149,7 @@ export class IndexComponent {
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
-      title: 'Asignacion de analista',
+      title: 'Asignación de analista',
       content: `La socitud fue asignada correctamente.`,
       cancel: '',
       accept: TextConstants.MESSAGE_ACCEPT
@@ -165,5 +167,18 @@ export class IndexComponent {
     if(value) {
       this.getRequests();
     }
+  }
+
+  showOpinions(idRequest: string) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '800px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      data: idRequest
+    }
+    const dialogRef = this._dialog.open(OpinionsComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(result => {
+    });
   }
 }

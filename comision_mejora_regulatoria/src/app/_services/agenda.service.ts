@@ -8,6 +8,7 @@ import { PostingRequestModel } from '../_models/posting-request.model';
 import { AssignAnalystRequestModel } from '../_models/assign-analyst-request.model';
 import { RequestDetailResponseModel } from '../_models/requests-detail.response.model';
 import { CostsARequestModel } from '../_models/costs-ar-request.model';
+import { OpinionsByRolResponseModel } from '../_models/opinions-by-rol.response.model';
 
 @Injectable({
   providedIn: 'root'
@@ -59,5 +60,13 @@ export class AgendaService {
   costsAR(data: CostsARequestModel) {
     const url = environment.apiUrl + 'request/costsAR';
     return this._http.put<ResponseModel<null>>(url, data).toPromise();
+  }
+
+  getOpinionsByRequests(id: string, idAuthor: string) {
+    const url = environment.apiUrl + 'request/opinionsByRequest';
+    let params = new HttpParams();
+    params = params.append('id', id);
+    params = params.append('auth', idAuthor);
+    return this._http.get<ResponseModel<OpinionsByRolResponseModel[]>>(url, {params: params, responseType: 'json'}).toPromise();
   }
 }

@@ -1,0 +1,40 @@
+<div class="message">
+    <div mat-dialog-title class="title">{{TEXTS.PUBLIC_OPINIONS}}</div>
+    <div mat-dialog-content class="content">
+        <div class="content-accordion" *ngFor="let opinion of opinions">
+            <mat-accordion class="col-12">
+                <mat-expansion-panel>
+                    <mat-expansion-panel-header>
+                    <mat-panel-title>
+                        {{opinion.sector}}
+                    </mat-panel-title>
+                    <mat-panel-description>
+                        {{opinion.entity}}
+                    </mat-panel-description>
+                    </mat-expansion-panel-header>
+                    <mat-card>
+                        <mat-card-content>
+                            <div class="content-card">
+                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                    <span class="title">{{TEXTS.AGE_RANGE}}</span>
+                                    <span class="content">{{opinion.ageRange}}</span>
+                                </div>
+                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                    <span class="title">{{TEXTS.PUBLIC_REGULATION_IMPACT}}</span>
+                                    <span class="content">{{opinion.option}}</span>
+                                </div>
+                                <div class="col-sm-12 col-md-12 col-lg-12">
+                                    <span class="title">{{TEXTS.COMMENT}}</span>
+                                    <span class="content">{{opinion.comment}}</span>
+                                </div>
+                            </div>
+                        </mat-card-content>
+                    </mat-card>
+                </mat-expansion-panel>
+            </mat-accordion>
+        </div>
+    </div>
+    <div class="actions">
+        <button mat-raised-button color="primary" (click)="close()">{{TEXTS.MESSAGE_CLOSE}}</button>
+    </div>
+</div>

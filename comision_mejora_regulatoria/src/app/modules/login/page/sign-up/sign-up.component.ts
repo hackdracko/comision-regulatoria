@@ -39,7 +39,8 @@ export class SignUpComponent {
       secondLastName: ['', [Validators.required, Validators.minLength(3)]],
       idObligatedSubject: ['', [Validators.required, Validators.minLength(3)]],
       idDirection: ['', [Validators.required, Validators.minLength(3)]],
-      telephone: ['', [Validators.required, Validators.minLength(3)]],
+      telephone: ['', [Validators.required, Validators.minLength(8)]],
+      cellphone: ['', [Validators.required, Validators.minLength(8)]],
       password: ['', [Validators.required, Validators.minLength(5)]],
       showPassword: [''],
     });
@@ -71,6 +72,10 @@ export class SignUpComponent {
 
   get telephone() {
     return this.form.get('telephone');
+  }
+
+  get cellphone() {
+    return this.form.get('cellphone');
   }
   
   get password() {

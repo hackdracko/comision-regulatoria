@@ -37,7 +37,7 @@ export class IndexComponent {
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       data: data,
-      title: TextConstants.PUBLIC_OPINION,
+      title: TextConstants.COMMENT,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.SAVE,
     }
