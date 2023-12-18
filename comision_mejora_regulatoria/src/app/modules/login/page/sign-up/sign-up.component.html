@@ -28,7 +28,7 @@
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_SUBJECT}}</mat-label>
-            <mat-select formControlName="idObligatedSubject">
+            <mat-select formControlName="idObligatedSubject" (selectionChange)="setIdDirection()">
               <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
                 {{subject.name}}
               </mat-option>
@@ -39,7 +39,7 @@
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
             <mat-select formControlName="idDirection">
-              <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
+              <mat-option *ngFor="let direction of directions" [value]="direction">
                 {{direction.name}}
               </mat-option>
             </mat-select>
@@ -71,10 +71,11 @@
         </mat-form-field>
         <mat-checkbox color="primary" formControlName="showPassword">{{TEXTS.LOGIN_FORM_SHOW_PASSWORD}}</mat-checkbox>
         <div class="intructions-password">
-          <small>Caracteristicas de la contraseña</small>
-          <small>- Minimo 8 caracteres Maximo 15</small>
+          <small>Características de la contraseña</small>
+          <small>- Mínimo 8 caracteres</small>
+          <small>- Máximo 15</small>
           <small>- Al menos una letra mayúscula</small>
-          <small>- Al menos una letra minuscula</small>
+          <small>- Al menos una letra minúscula</small>
           <small>- Al menos un dígito</small>
           <small>- No espacios en blanco</small>
           <small>- Al menos 1 caracter especial</small>

@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
+import { CatalogsElementsResponseModel, CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
 import { UsersService } from 'src/app/_services/users.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
@@ -17,7 +17,7 @@ export class SignUpComponent {
   public form: FormGroup;
   public TEXTS: any;
   public subjects: CatalogsResponseModel | undefined;
-  public directions: CatalogsResponseModel | undefined;
+  public directions: CatalogsElementsResponseModel[] | undefined;
 
   constructor(
     private _formBuilder: FormBuilder,
@@ -44,6 +44,7 @@ export class SignUpComponent {
       password: ['', [Validators.required, Validators.minLength(5)]],
       showPassword: [''],
     });
+    this.idDirection?.disable();
   }
 
   get email() {
@@ -89,7 +90,6 @@ export class SignUpComponent {
   getCatalogs() {
     this._catalogsService.getCatalogs().then(res => {
       this.subjects = res?.data.find(f =>  f.catalogName === 'OBLIGATED_SUBJECT');
-      this.directions = res?.data.find(f =>  f.catalogName === 'DIRECTIONS');
     });
   }
 
@@ -118,6 +118,16 @@ export class SignUpComponent {
 
     dialogRef.afterClosed().subscribe(result => {
       this._router.navigateByUrl('/login');
+    });
+  }
+
+  setIdDirection() {
+    let idObligated = this.idObligatedSubject?.value;
+    this._catalogsService.getCatalogDirections(idObligated.id).then(res => {
+      if(res?.success) {
+        this.idDirection?.enable();
+        this.directions = res.data;
+      }
     });
   }
 

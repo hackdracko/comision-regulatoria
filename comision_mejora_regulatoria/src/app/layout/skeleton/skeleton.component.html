@@ -6,9 +6,15 @@
     <mat-drawer mode="side" [opened]="isAuth">
         <div *ngFor="let data of menu">
             <div *ngIf="data.role.includes(role?.name)" [ngClass]="!data.isActive ? 'item' : 'item-active'" (click)="changeMenu(data)">
-                <span>{{data.menu}}</span>
+                <span class="selector"></span>
+                <div class="item-menu">
+                    <span>{{data.menu}}</span>
+                </div>
                 <!-- *ngIf="user.roles.includes('admin')" -->
             </div>
+        </div>
+        <div class="logo">
+            <img src="assets/img/footer/logo.png" alt="...">
         </div>
     </mat-drawer>
     <mat-drawer-content>

@@ -4,11 +4,11 @@
     margin-bottom: auto;
 
     .textContent{
+        display: flex;
+        justify-content: center;
         height: 15%;
         background-color: #A8123E;
         color: white;
-        text-align: center !important;
-        padding-top: 8px;
     }
 
     .textContent2{

@@ -1,4 +1,4 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { environment } from '@env/environment.development';
 import { ResponseModel } from '../_models/response.model';
@@ -25,6 +25,14 @@ export class UsersService {
   update(data: any) {
     const url = environment.apiUrl + 'users/updateUser';
     return this._http.put<any>(url, data).toPromise();
+  }
+
+  delete(id: string, idAuthor: string) {
+    const url = environment.apiUrl + 'users/remove';
+    let params = new HttpParams();
+    params = params.append('id', id);
+    params = params.append('auth', idAuthor);
+    return this._http.delete<any>(url, {params: params, responseType: 'json'}).toPromise();
   }
 
   getAnalysts() {

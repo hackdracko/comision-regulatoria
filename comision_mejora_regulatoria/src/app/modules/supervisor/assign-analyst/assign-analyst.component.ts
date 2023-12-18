@@ -36,7 +36,7 @@ export class AssignAnalystComponent {
     dialogConfig.data = {
       type: 'message',
       title: 'Asignación de analista',
-      content: `Estás seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName}`,
+      content: `¿Estás seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName}?`,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.MESSAGE_ACCEPT
     }

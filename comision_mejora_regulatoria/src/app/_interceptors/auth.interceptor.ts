@@ -8,6 +8,7 @@ import { AuthService } from '../_services/auth.service';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { TextConstants } from '../_constants/texts.contants';
 import { MessageComponent } from '../common/message/message.component';
+import { LoaderService } from '../_services/loader.service';
 
 @Injectable({
   providedIn: 'root'
@@ -19,12 +20,14 @@ export class AuthInterceptor implements HttpInterceptor {
   constructor(
     private _session: SessionService,
     private _auth: AuthService,
+    private _loader: LoaderService,
     private _dialog: MatDialog
   ) {
     this._token = '';
   }
 
   intercept(req: HttpRequest<any>, next: HttpHandler) {
+    this._loader.setLoader(true);
     const started = Date.now();
     let ok: string;
     this._token = this._session.getToken() || [];
@@ -67,6 +70,7 @@ export class AuthInterceptor implements HttpInterceptor {
         const msg = `${req.method} "${req.urlWithParams}"
            ${ok} in ${elapsed} ms.`;
         console.log(msg);
+        this._loader.setLoader(false);
       })
     );
   }

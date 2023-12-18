@@ -23,7 +23,7 @@ export const TextConstants = {
     TITLE_REGULATORY: 'Comisión de Mejora Regulatoria del Estado de Puebla "Agenda Regulatoria"',
     EDIT_USER: 'EDITAR USUARIO',
     DELETE_USER: 'Eliminar usuario',
-    CONFIRM_DELETE_USER: '¿Esta seguro que desea eliminar al usuario?',
+    CONFIRM_DELETE_USER: 'Esta seguro que desea eliminar al usuario',
     ERROR: 'Error',
     ERROR_MESSAGE: 'Ocurrio un error. Intentalo nuevamente',
     DATE: 'Fecha',
@@ -65,7 +65,7 @@ export const TextConstants = {
     MESSAGE_RECOVERY_CONTENT: 'Ingrese la dirección de correo electrónico de su cuenta y su nueva contraseña. Recibirá una notificación a esta dirección cuando se haya activado su contraseña.',
     MESSAGE_RECOVERY_NEW_PASSWORD: 'Nueva Contraseña',
     MESSAGE_RECOVERY_PASSWORD: 'Restablecer contraseña',
-    MESSAGE_RECOVERY_SUCCESS: 'Se actualizo la contraseña correctamente.',
+    MESSAGE_RECOVERY_SUCCESS: 'Se actualizó la contraseña correctamente.',
 
     SIGNUP_WELCOME: 'Crea un cuenta',
     SIGNUP_LEGEND1: 'Registra tus datos',

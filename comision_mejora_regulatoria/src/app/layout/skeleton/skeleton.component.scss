@@ -1,36 +1,51 @@
 .sidenav {
     width: 100%;
     mat-drawer {
-        background-color: #636569;
+        background-color: #2E3236;
         padding-top: 10px;
         padding-bottom: 10px;
-        padding-left: 10px;
-        padding-right: 10px;
         overflow-y: auto;
         .item {
             width: 100%;
             height: 50px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
             cursor: pointer;
-            span {
-                color: white;
+            .item-menu {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                height: 100%;
+                span {
+                    color: white;
+                }
             }
         }
         .item-active {
             width: 100%;
             height: 50px;
+            background-color: #a6a6a6;
             display: flex;
-            justify-content: center;
-            align-items: center;
-            text-align: center;
             cursor: pointer;
-            span {
-                padding: 15px 0 15px 0;
-                background-color: #a6a6a6;
-                color: white;
+            .selector{
+                width: 5px;
+                background-color:#A8123E;
+            }
+            .item-menu {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                width: 100%;
+                span {
+                    color: white;
+                }
+            }
+        }
+        .logo {
+            position: absolute;
+            bottom: 0;
+            padding-bottom: 10px;
+            img {
+                width: 100px;
+                height: 150px
             }
         }
     }

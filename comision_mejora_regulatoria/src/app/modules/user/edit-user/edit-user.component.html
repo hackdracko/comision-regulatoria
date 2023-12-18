@@ -23,7 +23,7 @@
 
           <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_SUBJECT}}</mat-label>
-            <mat-select formControlName="idObligatedSubject" [compareWith]="compareValues">
+            <mat-select formControlName="idObligatedSubject" (selectionChange)="setIdDirection()" [compareWith]="compareValues">
               <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
                 {{subject.name}}
               </mat-option>
@@ -34,7 +34,7 @@
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12">
             <mat-label>{{TEXTS.FORM_ADDRESS}}</mat-label>
             <mat-select formControlName="idDirection" [compareWith]="compareValues">
-              <mat-option *ngFor="let direction of directions?.elements" [value]="direction">
+              <mat-option *ngFor="let direction of directions" [value]="direction">
                 {{direction.name}}
               </mat-option>
             </mat-select>

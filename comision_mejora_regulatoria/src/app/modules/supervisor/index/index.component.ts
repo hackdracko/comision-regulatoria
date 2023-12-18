@@ -49,7 +49,7 @@ export class IndexComponent {
   }
 
   posting(flag: boolean, request: RequestByRolResponseModel) {
-    const message = flag ? `Estás seguro de publicar. ${request.nameRegulatoryProposal}` : `Estás seguro de retirar la publicación. ${request.nameRegulatoryProposal}`;
+    const message = flag ? `¿Estás seguro de publicar. ${request.nameRegulatoryProposal}?` : `¿Estás seguro de retirar la publicación. ${request.nameRegulatoryProposal}?`;
     const dialogConfig = new MatDialogConfig();
     dialogConfig.width = '400px';
     dialogConfig.disableClose = true;
@@ -84,7 +84,7 @@ export class IndexComponent {
     dialogConfig.data = {
       type: 'message',
       title: 'Eliminar solicitud',
-      content: `Estás seguro de eliminar esta solicitud. ${request.nameRegulatoryProposal}`,
+      content: `¿Estás seguro de eliminar esta solicitud. ${request.nameRegulatoryProposal}?`,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.MESSAGE_ACCEPT
     }
@@ -120,7 +120,7 @@ export class IndexComponent {
     dialogConfig.data = {
       type: 'message',
       title: 'Asignación de analista',
-      content: `Estas seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName}`,
+      content: `¿Estás seguro de asignar esta solicitud a ${$value.value.name} ${$value.value.lastName} ${$value.value.secondLastName} ?`,
       cancel: TextConstants.MESSAGE_CANCEL,
       accept: TextConstants.MESSAGE_ACCEPT
     }

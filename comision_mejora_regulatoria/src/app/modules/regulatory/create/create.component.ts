@@ -6,7 +6,7 @@ import { TextConstants } from 'src/app/_constants/texts.contants';
 import { MessageComponent } from 'src/app/common/message/message.component';
 import * as moment from 'moment';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
-import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
+import { CatalogsElementsResponseModel, CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { SessionService } from 'src/app/_services/session.service';
 
@@ -21,10 +21,11 @@ export class CreateComponent {
   public TEXTS: any;
   public minDate: any;
   public subjects: CatalogsResponseModel | undefined;
-  public directions: CatalogsResponseModel | undefined;
+  public directions: CatalogsElementsResponseModel[] | undefined;
   public showActions: boolean = true;
   public showExencion: boolean = false;
   private _idRequest: string | undefined;
+  private _currentDirection: CatalogsElementsResponseModel | undefined;
 
   constructor(
     private _formBuilder: FormBuilder,
@@ -90,7 +91,6 @@ export class CreateComponent {
   getCatalogs() {
     this._catalogsService.getCatalogs().then(res => {
       this.subjects = res?.data.find(f =>  f.catalogName === 'OBLIGATED_SUBJECT');
-      this.directions = res?.data.find(f =>  f.catalogName === 'DIRECTIONS');
     });
   }
 
@@ -105,7 +105,6 @@ export class CreateComponent {
     this.form.value.idDirection = this.form.value.idDirection.id;
     this.form.value.idAuthor = this._sessionService.getUser().idUser;
     this.form.value.isComplete = isComplete;
-    //this.form.value.idRequest = '123';
     let date = this.form.value.presentationDate ? (moment(this.form.value.presentationDate)).format('YYYY-MM-DD') : '';
     this.form.value.presentationDate = date;
     console.log(this.form.value);
@@ -119,8 +118,9 @@ export class CreateComponent {
   getRequesDetails(id: string) {
     this._agendaService.getRequesDetails(id, this._sessionService.getUser().idUser).then(res => {
       if (res?.success) {
-        this.showExencion = res?.data?.hasCosts ? false : true;
+        this.showExencion = res?.data?.hasCosts ? false : false;
         this.idObligatedSubject?.setValue(res?.data?.obligatedSubject);
+        this._currentDirection = res?.data?.direction;
         this.idDirection?.setValue(res?.data?.direction);
         this.nameRegulatoryProposal?.setValue(res?.data?.nameRegulatoryProposal);
         this.regulationMatter?.setValue(res?.data?.regulationMatter);
@@ -145,7 +145,7 @@ export class CreateComponent {
         }
       }
 
-    });
+    }).then(() => this.viewIdDirection() );
   }
 
   compareValues(option: any, value: any) {
@@ -156,4 +156,28 @@ export class CreateComponent {
     const month = (m || new Date()).getMonth();
     return month !== 5 && month !== 6 && month !== 7 && month !== 8 && month !== 9 && month !== 10;
   };
+
+  setIdDirection() {
+    let idObligated = this.idObligatedSubject?.value;
+    this._catalogsService.getCatalogDirections(idObligated.id).then(res => {
+      if(res?.success) {
+        this.idDirection?.enable();
+        this.directions = res.data;
+      }
+    });
+  }
+
+  viewIdDirection() {
+    let idObligated = this.idObligatedSubject?.value;
+    if(idObligated) {
+      this._catalogsService.getCatalogDirections(idObligated.id).then(res => {
+        if(res?.success) {
+          this.directions = res.data;
+        }
+      }).then(() => {
+          let filterDirection = this.directions?.find(f => f.id === this._currentDirection?.id);
+          this.idDirection?.setValue(filterDirection);
+      });
+    }
+  }
 }

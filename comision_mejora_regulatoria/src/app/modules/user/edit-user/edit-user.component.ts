@@ -4,7 +4,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MatDialogRef, MAT_DIALOG_DATA, MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { SharedModule } from '@shared/shared.module';
 import { TextConstants } from 'src/app/_constants/texts.contants';
-import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
+import { CatalogsElementsResponseModel, CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
 import { UsersResponseModel } from 'src/app/_models/users-response.model';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
 import { UsersService } from 'src/app/_services/users.service';
@@ -25,8 +25,9 @@ export class EditUser {
   public TEXTS: any;
   public dataUser: UsersResponseModel  | undefined;
   public subjects: CatalogsResponseModel | undefined;
-  public directions: CatalogsResponseModel | undefined;
+  public directions: CatalogsElementsResponseModel[] | undefined;
   public roles: CatalogsResponseModel | undefined;
+  private _flagDirection: boolean = true;
 
   constructor(
     private _formBuilder: FormBuilder,
@@ -65,8 +66,6 @@ export class EditUser {
     this.cellphone?.setValue(this.dataUser?.cellphone);
     let filterSubject = this.subjects?.elements.find(f => f.id === this.dataUser?.idObligatedSubject);
     this.idObligatedSubject?.setValue(filterSubject);
-    let filterDirection = this.directions?.elements.find(f => f.id === this.dataUser?.idDirection);
-    this.idDirection?.setValue(filterDirection);
     let filterRol = this.roles?.elements.find(f => f.id === this.dataUser?.role?.id);
     this.idRole?.setValue(filterRol);
     this.enabled?.setValue(this.dataUser?.enabled);
@@ -129,9 +128,8 @@ export class EditUser {
   getCatalogs() {
     this._catalogsService.getCatalogs().then(res => {
       this.subjects = res?.data.find(f =>  f.catalogName === 'OBLIGATED_SUBJECT');
-      this.directions = res?.data.find(f =>  f.catalogName === 'DIRECTIONS');
       this.roles = res?.data.find(f =>  f.catalogName === 'ROLES');
-    }).then(() => this.fillForm() );
+    }).then(() => this.fillForm() ).then(() => this.setIdDirection());
   }
 
   successMessage() {
@@ -140,7 +138,7 @@ export class EditUser {
     dialogConfig.disableClose = true;
     dialogConfig.data = {
       type: 'message',
-      title: 'Edicion Usuario',
+      title: 'Edición Usuario',
       content: 'Usuario editado correctamente',
       cancel: '',
       accept: TextConstants.MESSAGE_ACCEPT
@@ -159,5 +157,23 @@ export class EditUser {
   compareValuesEnabled(option: any, value: any) {
     return option === value;
   }
+
+  setIdDirection() {
+    let idObligated = this.idObligatedSubject?.value;
+    if(idObligated) {
+      this._catalogsService.getCatalogDirections(idObligated.id).then(res => {
+        if(res?.success) {
+          this.directions = res.data;
+        }
+      }).then(() => {
+        if(this._flagDirection) {
+          let filterDirection = this.directions?.find(f => f.id === this.dataUser?.idDirection);
+          this.idDirection?.setValue(filterDirection);
+          this._flagDirection = false;
+        }
+      });
+    }
+  }
+
 
 }

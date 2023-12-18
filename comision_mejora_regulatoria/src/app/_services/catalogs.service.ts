@@ -1,6 +1,6 @@
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
-import { CatalogsResponseModel } from '../_models/catalogs-response.model';
+import { CatalogsElementsResponseModel, CatalogsResponseModel } from '../_models/catalogs-response.model';
 import { ResponseModel } from '../_models/response.model';
 import { environment } from '@env/environment.development';
 
@@ -19,5 +19,12 @@ export class CatalogsService {
   getPublicOpinion() {
     const url = environment.apiUrl + 'catalogs/toPublicOpinion';
     return this._http.get<ResponseModel<CatalogsResponseModel[]>>(url, {responseType: 'json'}).toPromise();
+  }
+
+  getCatalogDirections(id: string) {
+    const url = environment.apiUrl + 'catalogs/directionsBySO';
+    let params = new HttpParams();
+    params = params.append('id', id);
+    return this._http.get<ResponseModel<CatalogsElementsResponseModel[]>>(url, {params: params, responseType: 'json'}).toPromise();
   }
 }
