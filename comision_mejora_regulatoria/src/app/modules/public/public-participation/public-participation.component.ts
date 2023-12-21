@@ -110,7 +110,7 @@ export class PublicParticipationComponent {
     dialogConfig.data = {
       type: 'message',
       title: this.data.title,
-      content: 'Se guardo la consulta correctamente',
+      content: ` El comentario a la propuesta ${this.data.data.nameRegulatoryProposal} se generó correctamente`,
       cancel: '',
       accept: TextConstants.MESSAGE_ACCEPT
     }

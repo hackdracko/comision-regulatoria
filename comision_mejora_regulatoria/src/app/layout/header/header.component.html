@@ -1,7 +1,16 @@
 <mat-toolbar class="header">
     <mat-toolbar-row class="first">
-        <span class="logout" *ngIf="isAuth" (click)="logout()">Cerrar sesión</span>
-        <img src="assets/img/header/logo.png"/>
+        <div class="logo col-sm-12 col-md-8 col-lg-8">
+            <img src="assets/img/header/logo.png"/>
+        </div>
+        <div *ngIf="isAuth" class="data-user col-sm-12 col-md-4 col-lg-4">
+            <span class="logout" (click)="logout()">Cerrar sesión</span>
+            <div>
+                <span>{{dataUser?.role?.description}}</span>
+                <span>{{dataUser?.name}} {{dataUser?.lastName}} {{dataUser?.secondLastName}}</span>
+                <span>{{getDate(dataUser?.serverDate)}}</span>
+            </div>
+        </div>
     </mat-toolbar-row>
     <mat-toolbar-row class="second">
     </mat-toolbar-row>
