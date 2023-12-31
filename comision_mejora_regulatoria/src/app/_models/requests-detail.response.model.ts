@@ -9,6 +9,8 @@ export interface RequestDetailResponseModel {
   presentationDate: string
   isComplete: boolean
   hasCosts: boolean
+  exemptionFormatData?: ExemptionFormatData
+  requestStatus?: RequestStatus
 }
 
 export interface Direction {
@@ -18,6 +20,40 @@ export interface Direction {
 }
 
 export interface ObligatedSubject {
+  id: string
+  name: string
+  description: string
+}
+
+export interface ExemptionFormatData {
+  idRequest: any
+  nameRegulatoryProposal: string
+  nameObligatedSubject: string
+  receptionDate: string
+  shippingDate: string
+  typeRegulation: any
+  otherTypeRegulation: any
+  hasHistory: any
+  reductionPublicConsultation: any
+  nameAntecedentRegulation: any
+  justifyReductionRequest: any
+  legalBasisAr: any
+  linkAr: any
+  phone: string
+  cellphone: string
+  email: string
+  explainBrieflyAr: any
+  justifyReasonsNoCosts: any
+  createsNewObligations: any
+  modifyCreateProcedures: any
+  reducesRestrictsBenefits: any
+  establishesModifiesMethodologies: any
+  attachElectronicVersions: any
+  idAuthor: any
+  observations: any
+}
+
+export interface RequestStatus {
   id: string
   name: string
   description: string

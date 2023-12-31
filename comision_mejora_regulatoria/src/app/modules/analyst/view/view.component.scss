@@ -4,16 +4,12 @@
       display: flex;
       flex-direction: row;
     }
-    .create-form {
-        padding-top: 20px;
-        padding-left: 10%;
-        padding-right: 10%;
-        form {
-            mat-form-field {
-                padding: 10px;
-            }
-        }
-    }
+  .has-costs {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+  }
     .actions {
         padding-left: 10%;
         padding-right: 10%;

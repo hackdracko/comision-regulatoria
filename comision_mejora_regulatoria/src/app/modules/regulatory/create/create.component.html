@@ -1,66 +1,8 @@
 <div class="container">
-    <div class="title">
-      <span>{{TEXTS.TITLE_REGULATORY}}</span>
-    </div>
-    <div class="create-form">
-      <form [formGroup]="form">
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>1.- {{TEXTS.FORM_SUBJECT}}</mat-label>
-          <mat-select formControlName="idObligatedSubject" (selectionChange)="setIdDirection()" [compareWith]="compareValues">
-            <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
-              {{subject.name}}
-            </mat-option>
-          </mat-select>
-          <mat-error><app-errors-viewer [control]="idObligatedSubject"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>2.- {{TEXTS.ADDRESS_OR_ADMINISTRATION}}</mat-label>
-          <mat-select formControlName="idDirection" [compareWith]="compareValues">
-            <mat-option *ngFor="let direction of directions" [value]="direction">
-              {{direction.name}}
-            </mat-option>
-          </mat-select>
-          <mat-error><app-errors-viewer [control]="idDirection"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>3.- {{TEXTS.NAME_PROPOSAL}}</mat-label>
-          <input matInput formControlName="nameRegulatoryProposal">
-          <mat-error><app-errors-viewer [control]="nameRegulatoryProposal"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>4.- {{TEXTS.SUBJECT_REGULATION}}</mat-label>
-          <input matInput formControlName="regulationMatter">
-          <mat-error><app-errors-viewer [control]="regulationMatter"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>5.- {{TEXTS.PROBLEM_TO_RESOLVE}}</mat-label>
-          <input matInput formControlName="problem">
-          <mat-error><app-errors-viewer [control]="problem"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>6.- {{TEXTS.JUSTIFY_PROPOSAL}}</mat-label>
-          <textarea matInput rows="3" formControlName="justificationProposal"></textarea>
-          <mat-error><app-errors-viewer [control]="justificationProposal"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>7.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
-          <input matInput [matDatepicker]="picker" [matDatepickerFilter]="filterMonths" [min]="minDate" formControlName="presentationDate">
-          <mat-hint>MM/DD/YYYY</mat-hint>
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker disabled="false"></mat-datepicker>
-          <mat-error><app-errors-viewer [control]="presentationDate"></app-errors-viewer></mat-error>
-        </mat-form-field>
-      </form>
-      <app-excencion *ngIf="showExencion"></app-excencion>
-    </div>
-    <div *ngIf="showActions" class="actions">
-      <button mat-raised-button color="primary" [disabled]="form.valid" (click)="save(false)">{{TEXTS.SAVE}}</button>
-      <button mat-raised-button color="primary" [disabled]="!form.valid || !presentationDate?.value" (click)="save(true)">{{TEXTS.CREATE}}</button>
-    </div>
+  <app-form-agenda (formEvent)="getEventForm($event)" (dataRequest)="getDataRequest($event)"></app-form-agenda>
+  <app-excencion *ngIf="showExencion" [dataRequest]="dataRequest"></app-excencion>
+  <div *ngIf="showActions" class="actions">
+    <button mat-raised-button color="primary" [disabled]="form?.valid" (click)="save(false)">{{TEXTS.SAVE}}</button>
+    <button mat-raised-button color="primary" [disabled]="!form?.valid" (click)="save(true)">{{TEXTS.CREATE}}</button>
   </div>
+</div>

@@ -6,12 +6,14 @@ import { SupervisorRoutingModule } from './supervisor-routing.module';
 import { DummyService } from 'src/app/_services/dummy.service';
 import { ViewComponent } from './view/view.component';
 import { AssignAnalystComponent } from './assign-analyst/assign-analyst.component';
+import { ExcencionComponent } from './excencion/excencion.component';
 
 @NgModule({
   declarations: [
     IndexComponent,
     ViewComponent,
-    AssignAnalystComponent
+    AssignAnalystComponent,
+    ExcencionComponent
   ],
   imports: [
     SharedModule,

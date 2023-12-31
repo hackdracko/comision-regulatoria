@@ -9,6 +9,7 @@ import { SessionService } from '../_services/session.service';
 import { FooterComponent } from '@layout/footer/footer.component';
 import { HeaderComponent } from '@layout/header/header.component';
 import { NumbersOnlyDirective } from '../_directives/numbers-only.directive';
+import { FormAgendaComponent } from '../common/form-agenda/form-agenda.component';
 
 @NgModule({
    imports: [
@@ -23,7 +24,8 @@ import { NumbersOnlyDirective } from '../_directives/numbers-only.directive';
       ErrorsViewerComponent,
       FooterComponent,
       HeaderComponent,
-      NumbersOnlyDirective
+      NumbersOnlyDirective,
+      FormAgendaComponent
    ],
    exports: [
       CommonModule,
@@ -35,7 +37,8 @@ import { NumbersOnlyDirective } from '../_directives/numbers-only.directive';
       ErrorsViewerComponent,
       FooterComponent,
       HeaderComponent,
-      NumbersOnlyDirective
+      NumbersOnlyDirective,
+      FormAgendaComponent
    ],
    providers: [
       SessionService

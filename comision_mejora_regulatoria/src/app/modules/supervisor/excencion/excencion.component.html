@@ -1,0 +1,149 @@
+<div class="excencion">
+    <h1>{{TEXTS.EXENCION_FORMAT}}</h1>
+    <div *ngIf="hasObservations" class="col-sm-12 col-md-12 col-lg-12 observations">
+        <div>
+            <button mat-fab color="warn" aria-label="Example icon button with a home icon">
+                <mat-icon>info</mat-icon>
+            </button>
+        </div>
+        <span class="title-observations">*Observaciones</span>
+        <span class="content">{{dataRequest?.exemptionFormatData?.observations}}</span>
+    </div>
+    <mat-tab-group>
+        <mat-tab label="Información general">
+            <form [formGroup]="form">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.NAME_PROPOSAL_SHORT}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.nameRegulatoryProposal}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.DEPENDENCY}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.nameObligatedSubject}}</span>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.RECEPTION_DATE}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.receptionDate}}</span>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.SEND_DATE}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.shippingDate}}</span>
+                </div>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.TYPE_REGULATION}}</mat-label>
+                    <mat-select formControlName="idTypeRegulation" [compareWith]="compareValues">
+                      <mat-option *ngFor="let subject of typeRegulations?.elements" [value]="subject">
+                        {{subject.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idTypeRegulation"></app-errors-viewer></mat-error>
+                  </mat-form-field>
+            
+                <mat-form-field *ngIf="idTypeRegulation?.value?.name === 'Otro'" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.OTHER_TYPE_REGULATION}}</mat-label>
+                    <input matInput formControlName="otherTypeRegulation">
+                    <mat-error><app-errors-viewer [control]="otherTypeRegulation"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="hasHistory">
+                    <mat-label>¿{{TEXTS.HAS_HISTORY}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+
+                <mat-form-field *ngIf="hasHistory?.value" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.NAME_HISTORY}}</mat-label>
+                    <input matInput formControlName="nameAntecedentRegulation">
+                    <mat-error><app-errors-viewer [control]="nameAntecedentRegulation"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="reductionPublicConsultation">
+                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+
+                <mat-form-field *ngIf="reductionPublicConsultation?.value" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.JUSTIFY_REDUCTION}}</mat-label>
+                    <input matInput formControlName="justifyReductionRequest">
+                    <mat-error><app-errors-viewer [control]="justifyReductionRequest"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.LEGAL_BASIS}}</mat-label>
+                    <input matInput formControlName="legalBasisAr">
+                    <mat-error><app-errors-viewer [control]="legalBasisAr"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+        <mat-tab label="Datos de contacto">
+            <form [formGroup]="form">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.NAME}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.linkAr}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.FORM_PHONE}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.phone}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.FORM_CELLPHONE}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.cellphone}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.EMAIL}}</span>
+                    <span class="content">{{dataRequest?.exemptionFormatData?.email}}</span>
+                </div>
+            </form>
+        </mat-tab>
+        <mat-tab label="DEFINICIÓN DEL PROBLEMA Y OBJETIVOS GENERALES DE LA REGULACIÓN">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.EXPLAIN_BRIEF_FLY_AR}}</mat-label>
+                    <input matInput formControlName="explainBrieflyAr">
+                    <mat-error><app-errors-viewer [control]="explainBrieflyAr"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+        <mat-tab label="IDENTIFICACIÓN DE LAS POSIBLES ALTERNATIVAS A LA REGULACIÓN">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.JUSTIFY_REASONS_NO_COSTS}}</mat-label>
+                    <input matInput formControlName="justifyReasonsNoCosts">
+                    <mat-error><app-errors-viewer [control]="justifyReasonsNoCosts"></app-errors-viewer></mat-error>
+                </mat-form-field>
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="createsNewObligations">
+                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="modifyCreateProcedures">
+                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="reducesRestrictsBenefits">
+                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="establishesModifiesMethodologies">
+                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+            </form>
+        </mat-tab>
+        <mat-tab label="Anexos">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ATTACH_ELECTRONIC_VERSIONS}}</mat-label>
+                    <input matInput formControlName="attachElectronicVersions">
+                    <mat-error><app-errors-viewer [control]="attachElectronicVersions"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+    </mat-tab-group>
+</div>

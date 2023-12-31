@@ -26,8 +26,8 @@
                 <td>
                   <div class="actions">
                     <!-- <mat-icon aria-hidden="false" aria-label="icon" fontIcon="{{request.requestStatus.name === 'REQUIRES_FORMATTING' ? 'info' : 'search'}}" (click)="goTo('regulatory/view/' + request.idRequest)"></mat-icon> -->
-                    <mat-icon class="pending" *ngIf="request.requestStatus.name === 'REQUIRES_FORMATTING'" aria-hidden="false" aria-label="icon" fontIcon="info" (click)="goTo('regulatory/view/' + request.idRequest)"></mat-icon>
-                    <mat-icon *ngIf="request.requestStatus.name !== 'REQUIRES_FORMATTING'" aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('regulatory/view/' + request.idRequest)"></mat-icon>
+                    <mat-icon class="pending" *ngIf="request.requestStatus.name === 'FORMAT_WITH_OBSERVATIONS' || request.requestStatus.name === 'REQUIRES_FORMATTING'" aria-hidden="false" aria-label="icon" fontIcon="info" (click)="goTo('regulatory/view/' + request.idRequest)"></mat-icon>
+                    <mat-icon *ngIf="request.requestStatus.name !== 'FORMAT_WITH_OBSERVATIONS' && request.requestStatus.name !== 'REQUIRES_FORMATTING'" aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('regulatory/view/' + request.idRequest)"></mat-icon>
                   </div>
                 </td>
               </tr>

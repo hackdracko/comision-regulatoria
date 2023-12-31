@@ -69,4 +69,14 @@ export class AgendaService {
     params = params.append('auth', idAuthor);
     return this._http.get<ResponseModel<OpinionsByRolResponseModel[]>>(url, {params: params, responseType: 'json'}).toPromise();
   }
+
+  saveExencionFormat(data: any) {
+    const url = environment.apiUrl + 'request/saveExemptionFormat';
+    return this._http.post<any>(url, data).toPromise();
+  }
+
+  evaluateInformation(data: any) {
+    const url = environment.apiUrl + 'request/evaluateInformation';
+    return this._http.post<any>(url, data).toPromise();
+  }
 }

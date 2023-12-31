@@ -1,72 +1,16 @@
 <div class="container">
-    <div class="title">
-      <span>{{TEXTS.TITLE_REGULATORY}}</span>
-    </div>
-    <div class="create-form">
-      <form [formGroup]="form">
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>1.- {{TEXTS.FORM_SUBJECT}}</mat-label>
-          <mat-select formControlName="idObligatedSubject" (selectionChange)="setIdDirection()" [compareWith]="compareValues">
-            <mat-option *ngFor="let subject of subjects?.elements" [value]="subject">
-              {{subject.name}}
-            </mat-option>
-          </mat-select>
-          <mat-error><app-errors-viewer [control]="idObligatedSubject"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>2.- {{TEXTS.ADDRESS_OR_ADMINISTRATION}}</mat-label>
-          <mat-select formControlName="idDirection" [compareWith]="compareValues">
-            <mat-option *ngFor="let direction of directions" [value]="direction">
-              {{direction.name}}
-            </mat-option>
-          </mat-select>
-          <mat-error><app-errors-viewer [control]="idDirection"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>3.- {{TEXTS.NAME_PROPOSAL}}</mat-label>
-          <input matInput formControlName="nameRegulatoryProposal">
-          <mat-error><app-errors-viewer [control]="nameRegulatoryProposal"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>4.- {{TEXTS.SUBJECT_REGULATION}}</mat-label>
-          <input matInput formControlName="regulationMatter">
-          <mat-error><app-errors-viewer [control]="regulationMatter"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>5.- {{TEXTS.PROBLEM_TO_RESOLVE}}</mat-label>
-          <input matInput formControlName="problem">
-          <mat-error><app-errors-viewer [control]="problem"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>6.- {{TEXTS.JUSTIFY_PROPOSAL}}</mat-label>
-          <textarea matInput rows="3" formControlName="justificationProposal"></textarea>
-          <mat-error><app-errors-viewer [control]="justificationProposal"></app-errors-viewer></mat-error>
-        </mat-form-field>
-
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>7.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
-          <input matInput [matDatepicker]="picker" [min]="minDate" formControlName="presentationDate">
-          <mat-hint>MM/DD/YYYY</mat-hint>
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker disabled="false"></mat-datepicker>
-          <!-- <input matInput formControlName="presentationDate" [matDatepicker]="picker" [min]="minDate">
-          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker disabled="false"></mat-datepicker> -->
-          <mat-error><app-errors-viewer [control]="presentationDate"></app-errors-viewer></mat-error>
-        </mat-form-field>
-        <mat-radio-group aria-label="Select an option" color="primary" formControlName="hasCosts">
-          <mat-label>¿Tiene costos  de cumplimiento?</mat-label>
-          <mat-radio-button [value]="true">Si</mat-radio-button>
-          <mat-radio-button [value]="false">No</mat-radio-button>
+    <app-form-agenda (formEvent)="getEventForm($event)" (dataRequest)="getDataRequest($event)"></app-form-agenda>
+    <div *ngIf="dataRequest?.requestStatus?.name === 'ATTENTION_RULING'">
+      <div class="has-costs">
+        <label>¿Tiene costos de cumplimiento?</label>
+        <mat-radio-group color="primary" aria-label="¿Tiene costos de cumplimiento?" [(ngModel)]="hasCosts">
+          <mat-radio-button value="1">Si</mat-radio-button>
+          <mat-radio-button value="2">No</mat-radio-button>
         </mat-radio-group>
-      </form>
+      </div>
+      <div class="actions" *ngIf="showActions">
+        <button mat-raised-button color="primary" [disabled]="hasCosts == 0" (click)="create()">{{TEXTS.SAVE}}</button>
+      </div>
     </div>
-    <div class="actions">
-      <button mat-raised-button color="primary" [disabled]="!hasCosts?.valid" (click)="create()">{{TEXTS.SAVE}}</button>
-    </div>
+    <app-excencion *ngIf="dataRequest?.exemptionFormatData"></app-excencion>
   </div>

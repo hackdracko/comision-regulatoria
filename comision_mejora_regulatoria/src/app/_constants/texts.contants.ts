@@ -1,5 +1,6 @@
 export const TextConstants = {
     FULLNAME: 'Nombre completo',
+    NAME: 'Nombre',
     PROFILES: 'Perfil(es)',
     STATUS: 'Estatus',
     ACTIONS: 'Acciones',
@@ -31,6 +32,21 @@ export const TextConstants = {
     AGE_RANGE: 'Rango de edad',
     COMMENT: 'Comentario',
     COMMENT_SHORT: 'Comentar',
+    DEPENDENCY: 'Dependencia',
+    RECEPTION_DATE: 'Fecha de recepción',
+    SEND_DATE: 'Fecha de envío',
+    TYPE_REGULATION: 'Tipo de regulación',
+    OTHER_TYPE_REGULATION: 'Otro tipo de regulación',
+    HAS_HISTORY: 'Tiene antecedente',
+    NAME_HISTORY: 'Nombre de la regulación antecedente',
+    REDUCTION_PUBLIC: 'Reducción de consulta pública',
+    JUSTIFY_REDUCTION: 'Justifique la solicitud de reducción de Consulta Pública',
+    LEGAL_BASIS: 'Fundamento jurídico de la propuesta regulatoria',
+    LINK_AR: 'Enlace de mejora regulatoria',
+    EMAIL: 'Email',
+    EXPLAIN_BRIEF_FLY_AR: 'Explique brevemente en qué consiste la regulación propuesta así como sus objetivos generales.',
+    JUSTIFY_REASONS_NO_COSTS: 'Justifique las razones por las que considera que la regulación propuesta no genera costos de cumplimiento para los particulares, independientemente de los beneficios que ésta genera.',
+    ATTACH_ELECTRONIC_VERSIONS: 'Anexe las versiones electrónicas de los documentos consultados o elaborados para diseñar la regulación.',
 
     FORM_EMAIL: 'Dirección de correo electrónico',
     FORM_NAME: 'Nombre',
@@ -80,4 +96,6 @@ export const TextConstants = {
     PUBLIC_REGULATION_IMPACT: '¿Alguna regulación propuesta en la Agenda Regulatoria impacta en su vida diaria?',
     PUBLIC_COMMENTS: 'En el apartado siguiente, podrá escribir de manera precisa sus opiniones, comentarios y sugerencias respecto a las propuestas regulatorias presentadas en la Agenda Regulatoria.',
     PUBLIC_OPINIONS: 'Comentarios Consulta Pública',
+
+    EXENCION_FORMAT: 'Formato Exención'
 }

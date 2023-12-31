@@ -4,7 +4,6 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
 import { AuthService } from 'src/app/_services/auth.service';
-import { DummyService } from 'src/app/_services/dummy.service';
 import { SessionService } from 'src/app/_services/session.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 import * as CryptoJS from 'crypto-js';
@@ -24,9 +23,9 @@ export class LoginComponent {
     private _authService: AuthService,
     private _formBuilder: FormBuilder,
     private _dialog: MatDialog,
-    private _router: Router,
-    private _dummyService: DummyService
+    private _router: Router
   ) {
+    this._sessionService.clearSession();
     this.TEXTS = TextConstants;
     this.initForm();
   }
@@ -150,11 +149,6 @@ export class LoginComponent {
     }, ((error: any) => {
       this.errorMessage(error.error.message);
     }));
-    // this._dummyService.getDummieOcr('obtenerToken.json').then(res => {
-    //   this._sessionService.setToken(res.token);
-    //   this._sessionService.setUser(res);
-    //   this.errorMessage();
-    // });
   }
 
 }

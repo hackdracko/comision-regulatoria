@@ -1,0 +1,48 @@
+<div class="container">
+    <div class="title">
+      <span>{{TEXTS.TITLE_REGULATORY}}</span>
+    </div>
+    <div class="create-form">
+      <form [formGroup]="form">
+        <div *ngIf="subject" class="col-sm-12 col-md-12 col-lg-12">
+          <span class="title">{{TEXTS.FORM_SUBJECT}}:</span>  <span class="content">{{subject.name}} </span>
+        </div>
+        <div *ngIf="direction" class="col-sm-12 col-md-12 col-lg-12">
+          <span class="title">{{TEXTS.ADDRESS_OR_ADMINISTRATION}}: </span> <span class="content">{{direction.name}}</span>
+        </div>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>1.- {{TEXTS.NAME_PROPOSAL}}</mat-label>
+          <input matInput formControlName="nameRegulatoryProposal">
+          <mat-error><app-errors-viewer [control]="nameRegulatoryProposal"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>2.- {{TEXTS.SUBJECT_REGULATION}}</mat-label>
+          <input matInput formControlName="regulationMatter">
+          <mat-error><app-errors-viewer [control]="regulationMatter"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>3.- {{TEXTS.PROBLEM_TO_RESOLVE}}</mat-label>
+          <input matInput formControlName="problem">
+          <mat-error><app-errors-viewer [control]="problem"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>4.- {{TEXTS.JUSTIFY_PROPOSAL}}</mat-label>
+          <textarea matInput rows="3" formControlName="justificationProposal"></textarea>
+          <mat-error><app-errors-viewer [control]="justificationProposal"></app-errors-viewer></mat-error>
+        </mat-form-field>
+
+        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>5.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
+          <input matInput [matDatepicker]="picker" [matDatepickerFilter]="filterMonths" [min]="minDate" formControlName="presentationDate">
+          <mat-hint>MM/DD/YYYY</mat-hint>
+          <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+          <mat-datepicker #picker disabled="false"></mat-datepicker>
+          <mat-error><app-errors-viewer [control]="presentationDate"></app-errors-viewer></mat-error>
+        </mat-form-field>
+      </form>
+    </div>
+  </div>

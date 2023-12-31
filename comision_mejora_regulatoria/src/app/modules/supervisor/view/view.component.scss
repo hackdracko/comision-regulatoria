@@ -23,6 +23,17 @@
                 font-weight: 400;
               }
             }
+            div {
+              .title {
+                  padding: 10px;
+                  color: #A8123E;
+                  font-weight: 800;
+              }
+              .content {
+                  padding: 10px;
+                  font-size: 14px;
+              }
+            }
         }
     }
     .actions {
