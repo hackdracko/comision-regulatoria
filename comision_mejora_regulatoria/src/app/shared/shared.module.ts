@@ -10,6 +10,7 @@ import { FooterComponent } from '@layout/footer/footer.component';
 import { HeaderComponent } from '@layout/header/header.component';
 import { NumbersOnlyDirective } from '../_directives/numbers-only.directive';
 import { FormAgendaComponent } from '../common/form-agenda/form-agenda.component';
+import { FormExencionComponent } from '../common/form-exencion/form-exencion.component';
 
 @NgModule({
    imports: [
@@ -25,7 +26,8 @@ import { FormAgendaComponent } from '../common/form-agenda/form-agenda.component
       FooterComponent,
       HeaderComponent,
       NumbersOnlyDirective,
-      FormAgendaComponent
+      FormAgendaComponent,
+      FormExencionComponent
    ],
    exports: [
       CommonModule,
@@ -38,7 +40,8 @@ import { FormAgendaComponent } from '../common/form-agenda/form-agenda.component
       FooterComponent,
       HeaderComponent,
       NumbersOnlyDirective,
-      FormAgendaComponent
+      FormAgendaComponent,
+      FormExencionComponent
    ],
    providers: [
       SessionService

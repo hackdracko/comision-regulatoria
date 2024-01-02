@@ -18,9 +18,12 @@ export class ViewComponent {
   public form: FormGroup | any;
   public TEXTS: any;
   public showActions: boolean = true;
+  public showExencion: boolean = false;
   public dataRequest: RequestDetailResponseModel | any;
   private _idRequest: string | null;
   public hasCosts: number | any;
+  public isCorrect!: number;
+  public observation: string | undefined;
 
   constructor(
     private _dialog: MatDialog,
@@ -47,6 +50,20 @@ export class ViewComponent {
     });
   }
 
+  saveCorrect() {
+    let data = {
+      "idRequest": this._idRequest,
+      "observations": this.observation,
+      "isCorrectInformation": this.isCorrect === 1 ? true : false,
+      "idAuthor": this._sessionService.getUser().idUser
+    }
+    this._agendaService.evaluateInformation(data).then(res => {
+      if(res.success) {
+        this.successMessage();
+      }
+    });
+  }
+
   getEventForm($value: FormBuilder | any) {
     this.form = $value;
   }
@@ -54,6 +71,7 @@ export class ViewComponent {
   getDataRequest($value: RequestDetailResponseModel) {
     this._idRequest = $value.idRequest;
     this.dataRequest = $value;
+    this.showExencion = $value?.exemptionFormatData ? true : false;
   }
 
   successMessage() {

@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Output } from '@angular/core';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-import { ActivatedRoute, Router } from '@angular/router';
+import { ActivatedRoute } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
 import * as moment from 'moment';
-import { CatalogsElementsResponseModel, CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
+import { CatalogsElementsResponseModel } from 'src/app/_models/catalogs-response.model';
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { SessionService } from 'src/app/_services/session.service';
 import { RequestDetailResponseModel } from 'src/app/_models/requests-detail.response.model';
@@ -16,7 +16,7 @@ import { RequestDetailResponseModel } from 'src/app/_models/requests-detail.resp
 export class FormAgendaComponent {
   @Output() formEvent = new EventEmitter<any>();
   @Output() dataRequest = new EventEmitter<RequestDetailResponseModel>();
-  public form: FormGroup;
+  public form: FormGroup | any;
   public enableDatepicker: Boolean = false;
   public TEXTS: any;
   public minDate: any;
@@ -27,7 +27,6 @@ export class FormAgendaComponent {
 
   constructor(
     private _formBuilder: FormBuilder,
-    private _router: Router,
     private _agendaService: AgendaService,
     private _sessionService: SessionService,
     private _activatedRoute: ActivatedRoute
@@ -55,7 +54,7 @@ export class FormAgendaComponent {
   }
 
   formOnChanges(): void {
-    this.form.valueChanges.subscribe(val => {
+    this.form.valueChanges.subscribe(() => {
       if(this.form.valid) this.form.value.presentationDate = this.presentationDate?.value;
       this.formEvent.emit(this.form);
     })
@@ -79,27 +78,6 @@ export class FormAgendaComponent {
 
   get presentationDate() {
     return this.form.get('presentationDate');
-  }
-
-  goTo(path: string) {
-    this._router.navigateByUrl(path);
-  }
-
-  save(isComplete: boolean) {
-    this.presentationDate?.enable();
-    if(this._idRequest)  this.form.value.idRequest = this._idRequest;
-    this.form.value.idObligatedSubject = this.form.value.idObligatedSubject.id;
-    this.form.value.idDirection = this.form.value.idDirection.id;
-    this.form.value.idAuthor = this._sessionService.getUser().idUser;
-    this.form.value.isComplete = isComplete;
-    let date = this.form.value.presentationDate ? (moment(this.form.value.presentationDate)).format('YYYY-MM-DD') : '';
-    this.form.value.presentationDate = date;
-    console.log(this.form.value);
-    this._agendaService.create(this.form.value).then(res => {
-      if(res.success) {
-        this.goTo('regulatory/index');
-      }
-    });
   }
 
   getRequesDetails(id: string) {

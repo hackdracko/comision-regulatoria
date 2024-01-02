@@ -12,5 +12,19 @@
         <button mat-raised-button color="primary" [disabled]="hasCosts == 0" (click)="create()">{{TEXTS.SAVE}}</button>
       </div>
     </div>
-    <app-excencion *ngIf="dataRequest?.exemptionFormatData"></app-excencion>
+    <app-form-exencion *ngIf="showExencion" [dataRequest]="dataRequest"></app-form-exencion>
+    <div *ngIf="dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT'">
+      <mat-radio-group aria-label="Select an option" color="primary" [(ngModel)]="isCorrect">
+        <mat-label>¿La información es correcta?</mat-label>
+        <mat-radio-button [value]="1">Si</mat-radio-button>
+        <mat-radio-button [value]="2">No</mat-radio-button>
+      </mat-radio-group>
+      <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>Observaciones</mat-label>
+          <textarea matInput [(ngModel)]="observation"></textarea>
+      </mat-form-field>
+      <div *ngIf="isCorrect" class="actions">
+          <button mat-raised-button color="primary" (click)="saveCorrect()">Enviar</button>
+      </div>
+    </div>
   </div>

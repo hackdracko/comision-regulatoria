@@ -5,15 +5,13 @@ import { SharedModule } from '@shared/shared.module';
 import { RegulatoryRoutingModule } from './regulatory-routing.module';
 import { DummyService } from 'src/app/_services/dummy.service';
 import { CreateComponent } from './create/create.component';
-import { ExcencionComponent } from './excencion/excencion.component';
 
 
 
 @NgModule({
   declarations: [
     IndexComponent,
-    CreateComponent,
-    ExcencionComponent
+    CreateComponent
   ],
   imports: [
     SharedModule,

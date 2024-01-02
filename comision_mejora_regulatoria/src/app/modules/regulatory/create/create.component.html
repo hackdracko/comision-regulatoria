@@ -1,8 +1,12 @@
 <div class="container">
   <app-form-agenda (formEvent)="getEventForm($event)" (dataRequest)="getDataRequest($event)"></app-form-agenda>
-  <app-excencion *ngIf="showExencion" [dataRequest]="dataRequest"></app-excencion>
+  <app-form-exencion *ngIf="showExencion" (formEvent)="getEventFormExencion($event)" [dataRequest]="dataRequest"></app-form-exencion>
   <div *ngIf="showActions" class="actions">
     <button mat-raised-button color="primary" [disabled]="form?.valid" (click)="save(false)">{{TEXTS.SAVE}}</button>
     <button mat-raised-button color="primary" [disabled]="!form?.valid" (click)="save(true)">{{TEXTS.CREATE}}</button>
+  </div>
+  <div *ngIf="showActionsExencion" class="actions">
+    <button mat-raised-button color="primary" [disabled]="formExcencion?.valid" (click)="saveExencion(false)">{{TEXTS.SAVE}}</button>
+    <button mat-raised-button color="primary" [disabled]="!formExcencion?.valid" (click)="saveExencion(true)">{{TEXTS.SAVE_ALL}}</button>
   </div>
 </div>

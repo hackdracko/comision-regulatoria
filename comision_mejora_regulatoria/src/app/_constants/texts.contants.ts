@@ -9,6 +9,7 @@ export const TextConstants = {
     PERSON: 'Persona',
     CREATE: 'Crear',
     SAVE: 'Guardar',
+    SAVE_ALL: 'Guardar todo',
     ADDRESS_OR_ADMINISTRATION: 'Dirección o Unidad Administrativa responsable de la creación o modificación de la regulación.',
     NAME_PROPOSAL: 'Nombre preliminar de la propuesta regulatoria.',
     NAME_PROPOSAL_SHORT: 'Nombre de la propuesta',

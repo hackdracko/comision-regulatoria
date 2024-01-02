@@ -6,6 +6,8 @@ import * as moment from 'moment';
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { SessionService } from 'src/app/_services/session.service';
 import { RequestDetailResponseModel } from 'src/app/_models/requests-detail.response.model';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { MessageComponent } from 'src/app/common/message/message.component';
 
 @Component({
   selector: 'app-create',
@@ -14,8 +16,10 @@ import { RequestDetailResponseModel } from 'src/app/_models/requests-detail.resp
 })
 export class CreateComponent {
   public form: FormGroup | any;
+  public formExcencion: FormGroup | any;
   public TEXTS: any;
   public showActions: boolean = false;
+  public showActionsExencion: boolean = false;
   public showExencion: boolean = false;
   private _idRequest: string | undefined;
   public dataRequest: RequestDetailResponseModel | undefined;
@@ -24,7 +28,8 @@ export class CreateComponent {
     private _router: Router,
     private _agendaService: AgendaService,
     private _sessionService: SessionService,
-    private _activatedRoute: ActivatedRoute
+    private _activatedRoute: ActivatedRoute,
+    private _dialog: MatDialog
   ) {
     this.TEXTS = TextConstants;
     this._idRequest = this._activatedRoute.snapshot.paramMap.get('id')!;
@@ -44,17 +49,54 @@ export class CreateComponent {
     });
   }
 
+  saveExencion(isComplete: boolean) {
+    if(this._idRequest)  this.formExcencion.value.idRequest = this._idRequest;
+    this.formExcencion.value.idTypeRegulation = this.formExcencion.value.idTypeRegulation.id;
+    this.formExcencion.value.idAuthor = this._sessionService.getUser().idUser;
+    this.formExcencion.value.isComplete = isComplete;
+    this._agendaService.saveExencionFormat(this.formExcencion.value).then(res => {
+      if(res.success) {
+        this.successMessageSaveExcencion();
+      }
+    });
+  }
+
   getEventForm($value: FormBuilder | any) {
     this.form = $value;
+  }
+
+  getEventFormExencion($value: FormBuilder | any) {
+    this.formExcencion = $value;
   }
 
   getDataRequest($value: RequestDetailResponseModel) {
     this.dataRequest = $value;
     this.showActions = $value.isComplete ? false : true;
     this.showExencion = $value.hasCosts === null ? false : ($value.hasCosts ? false : true);
+    this.showActionsExencion = $value.requestStatus?.name === 'REQUIRES_FORMATTING' || $value.requestStatus?.name === 'INCOMPLETE_FORMAT' || $value.requestStatus?.name === 'FORMAT_WITH_OBSERVATIONS' ? true : false;
   }
 
   goTo(path: string) {
     this._router.navigateByUrl(path);
+  }
+
+  successMessageSaveExcencion() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Formato Exención',
+      content: `La solicitud fue guardada correctamente.`,
+      cancel: '',
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        this.goTo('regulatory/index');
+      }
+    });
   }
 }
