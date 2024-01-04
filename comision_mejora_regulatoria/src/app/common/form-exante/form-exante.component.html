@@ -1,0 +1,391 @@
+<div class="excencion">
+    <h1>{{TEXTS.EXANTE_FORMAT}}</h1>
+    <div *ngIf="hasObservations" class="col-sm-12 col-md-12 col-lg-12 observations">
+        <div>
+            <button mat-fab color="warn" aria-label="Example icon button with a home icon">
+                <mat-icon>info</mat-icon>
+            </button>
+        </div>
+        <span class="title-observations">*Observaciones</span>
+        <span class="content">{{dataRequest?.exanteFormatData?.observations}}</span>
+    </div>
+    <mat-tab-group>
+        <mat-tab label="Información general">
+            <form [formGroup]="form">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.NAME_PROPOSAL_SHORT}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.nameRegulatoryProposal}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.DEPENDENCY}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.nameObligatedSubject}}</span>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.RECEPTION_DATE}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.receptionDate}}</span>
+                </div>
+
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.SEND_DATE}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.shippingDate}}</span>
+                </div>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.TYPE_REGULATION}}</mat-label>
+                    <mat-select formControlName="idTypeRegulation" [compareWith]="compareValues">
+                      <mat-option *ngFor="let subject of typeRegulations?.elements" [value]="subject">
+                        {{subject.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idTypeRegulation"></app-errors-viewer></mat-error>
+                  </mat-form-field>
+            
+                <mat-form-field *ngIf="idTypeRegulation?.value?.name === 'Otro'" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.OTHER_TYPE_REGULATION}}</mat-label>
+                    <input matInput formControlName="otherTypeRegulation">
+                    <mat-error><app-errors-viewer [control]="otherTypeRegulation"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="hasHistory">
+                    <mat-label>¿{{TEXTS.HAS_HISTORY}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+
+                <mat-form-field *ngIf="hasHistory?.value" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.NAME_HISTORY}}</mat-label>
+                    <input matInput formControlName="nameAntecedentRegulation">
+                    <mat-error><app-errors-viewer [control]="nameAntecedentRegulation"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="reductionPublicConsultation">
+                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+
+                <mat-form-field *ngIf="reductionPublicConsultation?.value" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.JUSTIFY_REDUCTION}}</mat-label>
+                    <input matInput formControlName="justifyReductionRequest">
+                    <mat-error><app-errors-viewer [control]="justifyReductionRequest"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.LEGAL_BASIS}}</mat-label>
+                    <input matInput formControlName="legalBasisAr">
+                    <mat-error><app-errors-viewer [control]="legalBasisAr"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+        <mat-tab label="Datos de contacto">
+            <form [formGroup]="form">
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.NAME}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.linkAr}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.FORM_PHONE}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.phone}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.FORM_CELLPHONE}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.cellphone}}</span>
+                </div>
+                <div class="col-sm-12 col-md-12 col-lg-12">
+                    <span class="title">{{TEXTS.EMAIL}}</span>
+                    <span class="content">{{dataRequest?.exanteFormatData?.email}}</span>
+                </div>
+            </form>
+        </mat-tab>
+        <mat-tab label="DEFINICIÓN DEL PROBLEMA Y OBJETIVOS GENERALES DE LA REGULACIÓN">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DESCRIBE_GENERAL_OBJECTIVES}}</mat-label>
+                    <textarea matInput rows="3" formControlName="describeGeneralObjectives"></textarea>
+                    <mat-error><app-errors-viewer [control]="describeGeneralObjectives"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DESCRIBE_PROBLEMATIC_ORIGIN}}</mat-label>
+                    <textarea matInput rows="3" formControlName="describeProblematicOrigin"></textarea>
+                    <mat-error><app-errors-viewer [control]="describeProblematicOrigin"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.SOLVE_PROBLEM_RAISED}}</mat-label>
+                    <textarea matInput rows="3" formControlName="solveProblemRaised"></textarea>
+                    <mat-error><app-errors-viewer [control]="solveProblemRaised"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DESCRIBE_REGULATORY_ALTERNATIVES}}</mat-label>
+                    <textarea matInput rows="3" formControlName="describeRegulatoryAlternatives"></textarea>
+                    <mat-error><app-errors-viewer [control]="describeRegulatoryAlternatives"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.LEGAL_PROVISIONS_INFORCE}}</mat-label>
+                    <textarea matInput rows="3" formControlName="legalProvisionsInForce"></textarea>
+                    <mat-error><app-errors-viewer [control]="legalProvisionsInForce"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+        <mat-tab label="POSIBLES ALTERNATIVAS A LA REGULACIÓN">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ALTERNATIVE_CONSIDERED_ESTIMATE_COSTS}}</mat-label>
+                    <textarea matInput rows="3" formControlName="alternativeConsideredEstimateCosts"></textarea>
+                    <mat-error><app-errors-viewer [control]="alternativeConsideredEstimateCosts"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.JUSTIFY_REASONS_BEST_OPTION}}</mat-label>
+                    <textarea matInput rows="3" formControlName="justifyReasonsBestOption"></textarea>
+                    <mat-error><app-errors-viewer [control]="justifyReasonsBestOption"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.PROBLEM_REGULATED_OTHER_STATES}}</mat-label>
+                    <textarea matInput rows="3" formControlName="problemRegulatedOtherStates"></textarea>
+                    <mat-error><app-errors-viewer [control]="problemRegulatedOtherStates"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+        <mat-tab label="POSIBLES ALTERNATIVAS A LA REGULACIÓN">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ID_REGULATORY_PROPOSAL_PROCEDURES_ACTION}}</mat-label>
+                    <mat-select formControlName="idRegulatoryProposalProceduresAction" [compareWith]="compareValues">
+                      <mat-option *ngFor="let item of typeActions?.elements" [value]="item">
+                        {{item.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idRegulatoryProposalProceduresAction"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.NAME_PROCEDURE}}</mat-label>
+                    <input matInput formControlName="nameProcedure">
+                    <mat-error><app-errors-viewer [control]="nameProcedure"></app-errors-viewer></mat-error>
+                </mat-form-field>
+                
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ID_VALIDITY}}</mat-label>
+                    <mat-select formControlName="idValidity" [compareWith]="compareValues">
+                      <mat-option *ngFor="let item of typeValidities?.elements" [value]="item">
+                        {{item.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idValidity"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ID_TYPE_PRESENTATION}}</mat-label>
+                    <mat-select formControlName="idTypePresentation" [compareWith]="compareValues">
+                      <mat-option *ngFor="let item of typePresentations?.elements" [value]="item">
+                        {{item.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idTypePresentation"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.REQUIREMENTS}}</mat-label>
+                    <input matInput formControlName="requirements">
+                    <mat-error><app-errors-viewer [control]="requirements"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ID_FICTIONAL}}</mat-label>
+                    <mat-select formControlName="idFictional" [compareWith]="compareValues">
+                      <mat-option *ngFor="let item of typeFictionals?.elements" [value]="item">
+                        {{item.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idFictional"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ID_RESPONSE_PERIOD}}</mat-label>
+                    <mat-select formControlName="idResponsePeriod" [compareWith]="compareValues">
+                      <mat-option *ngFor="let item of typeValidities?.elements" [value]="item">
+                        {{item.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idResponsePeriod"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.POPULATION_IMPACTED}}</mat-label>
+                    <input matInput formControlName="populationImpacted">
+                    <mat-error><app-errors-viewer [control]="populationImpacted"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.LEGAL_BASIS}}</mat-label>
+                    <input matInput formControlName="legalBasis">
+                    <mat-error><app-errors-viewer [control]="legalBasis"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.APPLICABLE_ARTICLES}}</mat-label>
+                    <input matInput formControlName="applicableArticles">
+                    <mat-error><app-errors-viewer [control]="applicableArticles"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.IDREGULATORY_OBLIGATIONS_ACTION}}</mat-label>
+                    <mat-select formControlName="idRegulatoryObligationsAction" [compareWith]="compareValues">
+                      <mat-option *ngFor="let item of typeActions?.elements" [value]="item">
+                        {{item.name}}
+                      </mat-option>
+                    </mat-select>
+                    <mat-error><app-errors-viewer [control]="idRegulatoryObligationsAction"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.NAME_OBLIGATION}}</mat-label>
+                    <input matInput formControlName="nameObligation">
+                    <mat-error><app-errors-viewer [control]="nameObligation"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.ARTICLE_APPLICABLE}}</mat-label>
+                    <input matInput formControlName="articleApplicable">
+                    <mat-error><app-errors-viewer [control]="articleApplicable"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.JUSTIFICATION}}</mat-label>
+                    <input matInput formControlName="justification">
+                    <mat-error><app-errors-viewer [control]="justification"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+        <mat-tab label="Análisis Costo-Beneficio (Costos)">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.INDICATE_SECTOR_OR_GROUP}}</mat-label>
+                    <input matInput formControlName="indicateSectorOrGroup">
+                    <mat-error><app-errors-viewer [control]="indicateSectorOrGroup"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.COSTS_ADMINISTRATIVE_ACTIVITY}}</mat-label>
+                    <input matInput formControlName="costsAdministrativeActivity">
+                    <mat-error><app-errors-viewer [control]="costsAdministrativeActivity"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DIRECT_ECONOMIC_COSTS}}</mat-label>
+                    <input matInput formControlName="directEconomicCosts">
+                    <mat-error><app-errors-viewer [control]="directEconomicCosts"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.INDIRECT_ECONOMIC_COSTS}}</mat-label>
+                    <input matInput formControlName="indirectEconomicCosts">
+                    <mat-error><app-errors-viewer [control]="indirectEconomicCosts"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.PROVIDE_COST_ESTIMATE}}</mat-label>
+                    <input matInput formControlName="provideCostEstimate">
+                    <mat-error><app-errors-viewer [control]="provideCostEstimate"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.GENERALLY_DESCRIBE_COSTS}}</mat-label>
+                    <input matInput formControlName="generallyDescribeCosts">
+                    <mat-error><app-errors-viewer [control]="generallyDescribeCosts"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+
+        <mat-tab label="Análisis Costo-Beneficio (Beneficios)">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.INDICATE_SECTOR_BENEFITS}}</mat-label>
+                    <input matInput formControlName="indicateSectorBenefits">
+                    <mat-error><app-errors-viewer [control]="indicateSectorBenefits"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.MONETIZED_PROFIT_ESTIMATE}}</mat-label>
+                    <input matInput formControlName="monetizedProfitEstimate">
+                    <mat-error><app-errors-viewer [control]="monetizedProfitEstimate"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DESCRIBE_BENEFITS_INVOLVED}}</mat-label>
+                    <input matInput formControlName="describeBenefitsInvolved">
+                    <mat-error><app-errors-viewer [control]="describeBenefitsInvolved"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.INDICATE_UNIT_BENEFITS}}</mat-label>
+                    <input matInput formControlName="indicateUnitBenefits">
+                    <mat-error><app-errors-viewer [control]="indicateUnitBenefits"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.TOTAL_MONETIZED_COSTS}}</mat-label>
+                    <input matInput formControlName="totalMonetizedCosts">
+                    <mat-error><app-errors-viewer [control]="totalMonetizedCosts"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.GENERALLY_DESCRIBE_BENEFITS}}</mat-label>
+                    <input matInput formControlName="generallyDescribeBenefits">
+                    <mat-error><app-errors-viewer [control]="generallyDescribeBenefits"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+
+        <mat-tab label="Cumplimiento y aplicación de la regulación">
+            <form [formGroup]="form">
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.INCLUDE_PUBLIC_RESOURCES}}</mat-label>
+                    <input matInput formControlName="includePublicResources">
+                    <mat-error><app-errors-viewer [control]="includePublicResources"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DESCRIBE_WHICH_ACHIEVEMENT_REGULATION}}</mat-label>
+                    <input matInput formControlName="describeWhichAchievementRegulation">
+                    <mat-error><app-errors-viewer [control]="describeWhichAchievementRegulation"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+
+        <mat-tab label="Consulta pública">
+            <form [formGroup]="form">
+
+                <mat-radio-group aria-label="Select an option" color="primary" formControlName="partiesConsulted">
+                    <mat-label>{{TEXTS.PARTIES_CONSULTED}}</mat-label>
+                    <mat-radio-button [value]="true">Si</mat-radio-button>
+                    <mat-radio-button [value]="false">No</mat-radio-button>
+                </mat-radio-group>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.INDICATE_MECHANISMS_WERE_USED}}</mat-label>
+                    <input matInput formControlName="indicateMechanismsWereUsed">
+                    <mat-error><app-errors-viewer [control]="indicateMechanismsWereUsed"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.NAME_INDIVIDUALS_GROUP}}</mat-label>
+                    <input matInput formControlName="nameIndividualsGroup">
+                    <mat-error><app-errors-viewer [control]="nameIndividualsGroup"></app-errors-viewer></mat-error>
+                </mat-form-field>
+
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.INDICATE_PROPOSALS_INCLUDED}}</mat-label>
+                    <input matInput formControlName="indicateProposalsIncluded">
+                    <mat-error><app-errors-viewer [control]="indicateProposalsIncluded"></app-errors-viewer></mat-error>
+                </mat-form-field>
+            </form>
+        </mat-tab>
+    </mat-tab-group>
+</div>

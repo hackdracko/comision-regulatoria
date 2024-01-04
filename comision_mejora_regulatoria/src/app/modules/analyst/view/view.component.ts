@@ -19,6 +19,7 @@ export class ViewComponent {
   public TEXTS: any;
   public showActions: boolean = true;
   public showExencion: boolean = false;
+  public showExante: boolean = false;
   public dataRequest: RequestDetailResponseModel | any;
   private _idRequest: string | null;
   public hasCosts: number | any;
@@ -72,6 +73,7 @@ export class ViewComponent {
     this._idRequest = $value.idRequest;
     this.dataRequest = $value;
     this.showExencion = $value?.exemptionFormatData ? true : false;
+    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts ? true : false);
   }
 
   successMessage() {

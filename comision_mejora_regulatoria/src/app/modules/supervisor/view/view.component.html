@@ -1,4 +1,5 @@
 <div class="container">
     <app-form-agenda (formEvent)="getEventForm($event)" (dataRequest)="getDataRequest($event)"></app-form-agenda>
     <app-form-exencion *ngIf="showExencion" [dataRequest]="dataRequest"></app-form-exencion>
+    <app-form-exante *ngIf="showExante" [dataRequest]="dataRequest"></app-form-exante>
 </div>

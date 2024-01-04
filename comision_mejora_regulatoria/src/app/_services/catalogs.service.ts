@@ -21,6 +21,11 @@ export class CatalogsService {
     return this._http.get<ResponseModel<CatalogsResponseModel[]>>(url, {responseType: 'json'}).toPromise();
   }
 
+  getCatalogsExante() {
+    const url = environment.apiUrl + 'catalogs/toExanteFormat';
+    return this._http.get<ResponseModel<CatalogsResponseModel[]>>(url, {responseType: 'json'}).toPromise();
+  }
+
   getPublicOpinion() {
     const url = environment.apiUrl + 'catalogs/toPublicOpinion';
     return this._http.get<ResponseModel<CatalogsResponseModel[]>>(url, {responseType: 'json'}).toPromise();

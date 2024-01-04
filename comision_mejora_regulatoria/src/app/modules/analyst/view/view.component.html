@@ -4,8 +4,8 @@
       <div class="has-costs">
         <label>¿Tiene costos de cumplimiento?</label>
         <mat-radio-group color="primary" aria-label="¿Tiene costos de cumplimiento?" [(ngModel)]="hasCosts">
-          <mat-radio-button value="1">Si</mat-radio-button>
-          <mat-radio-button value="2">No</mat-radio-button>
+          <mat-radio-button [value]="1">Si</mat-radio-button>
+          <mat-radio-button [value]="2">No</mat-radio-button>
         </mat-radio-group>
       </div>
       <div class="actions" *ngIf="showActions">
@@ -13,7 +13,22 @@
       </div>
     </div>
     <app-form-exencion *ngIf="showExencion" [dataRequest]="dataRequest"></app-form-exencion>
-    <div *ngIf="dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT'">
+    <div *ngIf="dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' && showExencion">
+      <mat-radio-group aria-label="Select an option" color="primary" [(ngModel)]="isCorrect">
+        <mat-label>¿La información es correcta?</mat-label>
+        <mat-radio-button [value]="1">Si</mat-radio-button>
+        <mat-radio-button [value]="2">No</mat-radio-button>
+      </mat-radio-group>
+      <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>Observaciones</mat-label>
+          <textarea matInput [(ngModel)]="observation"></textarea>
+      </mat-form-field>
+      <div *ngIf="isCorrect" class="actions">
+          <button mat-raised-button color="primary" (click)="saveCorrect()">Enviar</button>
+      </div>
+    </div>
+    <app-form-exante *ngIf="showExante" [dataRequest]="dataRequest"></app-form-exante>
+    <div *ngIf="dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' && showExante">
       <mat-radio-group aria-label="Select an option" color="primary" [(ngModel)]="isCorrect">
         <mat-label>¿La información es correcta?</mat-label>
         <mat-radio-button [value]="1">Si</mat-radio-button>

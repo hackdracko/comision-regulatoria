@@ -1,0 +1,45 @@
+.excencion {
+    padding-top: 20px;
+    padding-bottom: 30px;
+    .observations {
+        display: flex;
+        align-items: center;
+        .title-observations {
+            padding: 10px;
+            color: #f44336;
+            font-size: 22px;
+        }
+    }
+    form {
+        mat-form-field {
+            padding: 10px;
+        }
+        mat-radio-group {
+            display: flex;
+            flex-direction: column;
+        }
+        div {
+            display: flex;
+            flex-direction: row;
+            .title {
+                padding: 10px;
+                color: #A8123E;
+                font-weight: 800;
+            }
+            .content {
+                padding: 10px;
+                font-size: 14px;
+            }
+        }
+    }
+    .actions {
+        padding-left: 10%;
+        padding-right: 10%;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-evenly;
+        button {
+          width: 30%;
+        }
+    }
+}

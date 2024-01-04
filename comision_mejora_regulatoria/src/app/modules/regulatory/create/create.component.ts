@@ -17,10 +17,12 @@ import { MessageComponent } from 'src/app/common/message/message.component';
 export class CreateComponent {
   public form: FormGroup | any;
   public formExcencion: FormGroup | any;
+  public formExante: FormGroup | any;
   public TEXTS: any;
   public showActions: boolean = false;
   public showActionsExencion: boolean = false;
   public showExencion: boolean = false;
+  public showExante: boolean = false;
   private _idRequest: string | undefined;
   public dataRequest: RequestDetailResponseModel | undefined;
 
@@ -61,6 +63,25 @@ export class CreateComponent {
     });
   }
 
+  saveExante(isComplete: boolean) {
+    debugger;
+    if(this._idRequest)  this.formExante.value.idRequest = this._idRequest;
+    this.formExante.value.idTypeRegulation = this.formExante.value.idTypeRegulation ? this.formExante.value.idTypeRegulation.id : '';
+    this.formExante.value.idRegulatoryProposalProceduresAction = this.formExante.value.idRegulatoryProposalProceduresAction ? this.formExante.value.idRegulatoryProposalProceduresAction.id : '';
+    this.formExante.value.idValidity = this.formExante.value.idValidity ? this.formExante.value.idValidity.id : '';
+    this.formExante.value.idTypePresentation = this.formExante.value.idTypePresentation ? this.formExante.value.idTypePresentation.id : '';
+    this.formExante.value.idFictional = this.formExante.value.idFictional ? this.formExante.value.idFictional.id : '';
+    this.formExante.value.idResponsePeriod = this.formExante.value.idResponsePeriod ? this.formExante.value.idResponsePeriod.id : '';
+    this.formExante.value.idRegulatoryObligationsAction = this.formExante.value.idRegulatoryObligationsAction ? this.formExante.value.idRegulatoryObligationsAction.id : '';
+    this.formExante.value.idAuthor = this._sessionService.getUser().idUser;
+    this.formExante.value.isComplete = isComplete;
+    this._agendaService.saveExanteFormat(this.formExante.value).then(res => {
+      if(res.success) {
+        this.successMessageSaveExcencion();
+      }
+    });
+  }
+
   getEventForm($value: FormBuilder | any) {
     this.form = $value;
   }
@@ -69,10 +90,15 @@ export class CreateComponent {
     this.formExcencion = $value;
   }
 
+  getEventFormExante($value: FormBuilder | any) {
+    this.formExante = $value;
+  }
+
   getDataRequest($value: RequestDetailResponseModel) {
     this.dataRequest = $value;
     this.showActions = $value.isComplete ? false : true;
     this.showExencion = $value.hasCosts === null ? false : ($value.hasCosts ? false : true);
+    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts ? true : false);
     this.showActionsExencion = $value.requestStatus?.name === 'REQUIRES_FORMATTING' || $value.requestStatus?.name === 'INCOMPLETE_FORMAT' || $value.requestStatus?.name === 'FORMAT_WITH_OBSERVATIONS' ? true : false;
   }
 

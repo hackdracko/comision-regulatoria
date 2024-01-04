@@ -10,6 +10,7 @@ export interface RequestDetailResponseModel {
   isComplete: boolean
   hasCosts: boolean
   exemptionFormatData?: ExemptionFormatData
+  exanteFormatData?: any,
   requestStatus?: RequestStatus
 }
 

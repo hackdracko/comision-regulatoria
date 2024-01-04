@@ -12,6 +12,7 @@ export class ViewComponent {
   public form: FormGroup | any;
   public TEXTS: any;
   public showExencion: boolean = false;
+  public showExante: boolean = false;
   public dataRequest: RequestDetailResponseModel | undefined;
 
   constructor(
@@ -26,6 +27,7 @@ export class ViewComponent {
   getDataRequest($value: RequestDetailResponseModel) {
     this.dataRequest = $value;
     this.showExencion = $value?.exemptionFormatData ? true : false;
+    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts ? true : false);
   }
 
 }

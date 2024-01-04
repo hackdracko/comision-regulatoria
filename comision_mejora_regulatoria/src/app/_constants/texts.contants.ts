@@ -49,6 +49,51 @@ export const TextConstants = {
     JUSTIFY_REASONS_NO_COSTS: 'Justifique las razones por las que considera que la regulación propuesta no genera costos de cumplimiento para los particulares, independientemente de los beneficios que ésta genera.',
     ATTACH_ELECTRONIC_VERSIONS: 'Anexe las versiones electrónicas de los documentos consultados o elaborados para diseñar la regulación.',
 
+    DESCRIBE_GENERAL_OBJECTIVES: 'Describa los objetivos generales de la regulación propuesta.',
+    DESCRIBE_PROBLEMATIC_ORIGIN: 'Describa la problemática o situación que da origen a la intervención gubernamental a través de la regulación propuesta. ',
+    SOLVE_PROBLEM_RAISED: 'Mencione de qué manera la propuesta regulatoria pretende resolver la problemática planteada.',
+    DESCRIBE_REGULATORY_ALTERNATIVES: 'Describa las alternativas regulatorias y no regulatorias que se tomaron en cuenta para crear la nueva regulación o, en su caso, para reformar o derogar las vigentes.',
+    LEGAL_PROVISIONS_INFORCE: 'Señale si existen disposiciones jurídicas vigentes directamente aplicables a la problemática que aborda la propuesta regulatoria, enumérelas y explique por qué son insuficientes para atender la problemática identificada.',
+    ALTERNATIVE_CONSIDERED_ESTIMATE_COSTS: 'Señale las alternativas con que se podría resolver la problemática indicada, incluyendo la opción de no emitir la regulación. Asimismo, indique para cada una de las alternativas consideradas una estimación de los costos y beneficios que implicaría su instrumentación',
+    JUSTIFY_REASONS_BEST_OPTION: 'Justifique las razones por las que la regulación propuesta es considerada la mejor opción para atender la problemática señalada.',
+    PROBLEM_REGULATED_OTHER_STATES: 'Describa la forma en la que la problemática se encuentra regulada en otros estados y/o las buenas prácticas en la materia.',
+    
+    ID_REGULATORY_PROPOSAL_PROCEDURES_ACTION: '¿La propuesta regulatoria crea, modifica o elimina trámites?',
+    NAME_PROCEDURE: 'Nombre del trámite',
+    ID_VALIDITY: 'Vigencia',
+    ID_TYPE_PRESENTATION: 'Medio de presentación',
+    REQUIREMENTS: 'Requisitos',
+    ID_FICTIONAL: 'Sobre la Ficta',
+    ID_RESPONSE_PERIOD: 'Plazo de respuesta',
+    POPULATION_IMPACTED: 'Población a la que impacta',
+    APPLICABLE_ARTICLES: 'Artículos aplicables en la propuesta regulatoria',
+    IDREGULATORY_OBLIGATIONS_ACTION: '¿La propuesta regulatoria crea, modifica o elimina obligaciones regulatorias, o acceso a derechos y prestaciones  distintos a trámites?',
+    NAME_OBLIGATION: 'Nombre de la obligación',
+    ARTICLE_APPLICABLE: 'Artículo aplicable en la propuesta regulatoria',
+    JUSTIFICATION: 'Justificación',
+
+    INDICATE_SECTOR_OR_GROUP: 'Indique el sector o grupo al que impacta la regulación',
+    COSTS_ADMINISTRATIVE_ACTIVITY: 'Indique los Costos por Actividad Administrativa (CCA=PxTxC)',
+    DIRECT_ECONOMIC_COSTS: 'Indique los Costos Económicos Directos (CED=NxTxCU)',
+    INDIRECT_ECONOMIC_COSTS: 'Indique los Costos Económicos indirectos ',
+    PROVIDE_COST_ESTIMATE: 'Proporcione la estimación de costos que supone la regulación para cada particular, grupo de personas o sector. ',
+    GENERALLY_DESCRIBE_COSTS: 'Describa de manera general los costos que supone la propuesta regulatoria',
+
+    INDICATE_SECTOR_BENEFITS : 'Indique el sector o grupo al que beneficia la regulación',
+    MONETIZED_PROFIT_ESTIMATE: 'Proporcione la estimación monetizada de los beneficios que produciría la regulación',
+    DESCRIBE_BENEFITS_INVOLVED: 'Describa de manera general los beneficios que implica la regulación propuesta',
+    INDICATE_UNIT_BENEFITS: 'Indique los beneficios unitarios por población objetivo ',
+    TOTAL_MONETIZED_COSTS: 'Total de los costos monetizados que supone la regulación',
+    GENERALLY_DESCRIBE_BENEFITS: 'Describa de manera general los beneficios que supone la propuesta regulatoria',
+
+    INCLUDE_PUBLIC_RESOURCES: 'Describa la forma y/o mecanismos mediante los cuales se implementará la regulación (incluya recursos públicos).',
+    DESCRIBE_WHICH_ACHIEVEMENT_REGULATION: 'Describa la forma y los medios a través de los cuales se evaluará el logro de los objetivos de la regulación. ',
+
+    PARTIES_CONSULTED: '¿Se consultó a las partes o grupos involucrados en la implementación de la propuesta regulatoria?',
+    INDICATE_MECHANISMS_WERE_USED: 'Indique los mecanismos que se usaron para llevar a cabo la consulta pública. ',
+    NAME_INDIVIDUALS_GROUP: 'Señale el nombre de los particulares o grupo que a los que se sometió a consulta la regulación.',
+    INDICATE_PROPOSALS_INCLUDED: 'Indique las propuestas que se incluyeron en la regulación como resultado de las consultas realizadas. ',
+
     FORM_EMAIL: 'Dirección de correo electrónico',
     FORM_NAME: 'Nombre',
     FORM_LASTNAME: 'Apellido paterno',
@@ -98,5 +143,6 @@ export const TextConstants = {
     PUBLIC_COMMENTS: 'En el apartado siguiente, podrá escribir de manera precisa sus opiniones, comentarios y sugerencias respecto a las propuestas regulatorias presentadas en la Agenda Regulatoria.',
     PUBLIC_OPINIONS: 'Comentarios Consulta Pública',
 
-    EXENCION_FORMAT: 'Formato Exención'
+    EXENCION_FORMAT: 'Formato Exención',
+    EXANTE_FORMAT: 'Formato Exante'
 }

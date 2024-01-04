@@ -75,8 +75,18 @@ export class AgendaService {
     return this._http.post<any>(url, data).toPromise();
   }
 
+  saveExanteFormat(data: any) {
+    const url = environment.apiUrl + 'request/saveExanteFormat';
+    return this._http.post<any>(url, data).toPromise();
+  }
+
   evaluateInformation(data: any) {
     const url = environment.apiUrl + 'request/evaluateInformation';
+    return this._http.post<any>(url, data).toPromise();
+  }
+
+  continuityRequest(data: any) {
+    const url = environment.apiUrl + 'request/continuityRequest';
     return this._http.post<any>(url, data).toPromise();
   }
 }

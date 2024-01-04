@@ -150,7 +150,7 @@ export class IndexComponent {
     dialogConfig.data = {
       type: 'message',
       title: 'Asignación de analista',
-      content: `La socitud fue asignada correctamente.`,
+      content: `La solicitud fue asignada correctamente.`,
       cancel: '',
       accept: TextConstants.MESSAGE_ACCEPT
     }
@@ -179,6 +179,36 @@ export class IndexComponent {
     const dialogRef = this._dialog.open(OpinionsComponent, dialogConfig);
 
     dialogRef.afterClosed().subscribe(result => {
+    });
+  }
+
+  continuityRequest(idRequest: string) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Asignación a comisionado',
+      content: `¿Estás seguro de asignar esta solicitud al Comisionado?`,
+      cancel: TextConstants.MESSAGE_CANCEL,
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        const postingRequest: PostingRequestModel = {
+          idAuthor: this._sessionService.getUser().idUser,
+          idRequest: idRequest
+        }
+        this._agendaService.continuityRequest(postingRequest).then(res => {
+          if(res) {
+            this.getRequests();
+          }
+        });
+      } else {
+        this.getRequests();
+      }
     });
   }
 }
