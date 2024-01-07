@@ -89,4 +89,8 @@ export class AgendaService {
     const url = environment.apiUrl + 'request/continuityRequest';
     return this._http.post<any>(url, data).toPromise();
   }
+
+  getReport(idRequest: string) {
+    return environment.apiUrl + 'request/jasper?idRequest=' + idRequest;
+  }
 }

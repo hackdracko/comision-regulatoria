@@ -64,7 +64,6 @@ export class CreateComponent {
   }
 
   saveExante(isComplete: boolean) {
-    debugger;
     if(this._idRequest)  this.formExante.value.idRequest = this._idRequest;
     this.formExante.value.idTypeRegulation = this.formExante.value.idTypeRegulation ? this.formExante.value.idTypeRegulation.id : '';
     this.formExante.value.idRegulatoryProposalProceduresAction = this.formExante.value.idRegulatoryProposalProceduresAction ? this.formExante.value.idRegulatoryProposalProceduresAction.id : '';

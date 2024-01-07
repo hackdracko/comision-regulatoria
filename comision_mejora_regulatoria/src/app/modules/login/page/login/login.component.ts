@@ -141,6 +141,9 @@ export class LoginComponent {
         case 'ANALYST':
           route = '/analyst/index';
           break;
+        case 'COMMISIONER':
+          route = '/commissioner/index';
+          break;
         default:
           route = '/regulatory/index';
           break;

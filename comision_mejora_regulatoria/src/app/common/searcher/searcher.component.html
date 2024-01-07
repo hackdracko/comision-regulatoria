@@ -1,0 +1,5 @@
+<mat-form-field>
+    <mat-label>{{TEXTS.SEARCH}}</mat-label>
+    <input type="search" matInput [(ngModel)]="searchValue" (keyup)="search($event)" (ngModelChange)="search($event)">
+    <mat-icon matSuffix>search</mat-icon>
+</mat-form-field>

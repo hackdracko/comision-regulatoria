@@ -211,4 +211,8 @@ export class IndexComponent {
       }
     });
   }
+
+  getReport(idRequest: string) {
+    window.open(this._agendaService.getReport(idRequest), "_blank");
+  }
 }

@@ -37,6 +37,11 @@ const routes: Routes = [
         canActivate: [AuthGuard]
     },
     {
+        path: INTERNAL_PATHS.COMMISSIONER_INDEX,
+        loadChildren: () => import('@modules/commissioner/commissioner.module').then(m => m.CommissionerModule),
+        canActivate: [AuthGuard]
+    },
+    {
         path: INTERNAL_PATHS.PUBLIC_INDEX,
         loadChildren: () => import('@modules/public/public.module').then(m => m.PublicModule)
     },

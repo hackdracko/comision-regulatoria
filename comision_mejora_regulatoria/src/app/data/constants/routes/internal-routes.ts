@@ -19,6 +19,9 @@ export const ROUTES_PATHS = {
 	ANALYST: {
 		INDEX: `analyst`,
 	},
+	COMMISSIONER: {
+		INDEX: `commissioner`,
+	},
 	PUBLIC: {
 		INDEX: `public`,
 	},
@@ -62,6 +65,11 @@ export const INTERNAL_PATHS = {
 	 * ANALYST
 	 */
 	ANALYST_INDEX: `${ROUTES_PATHS.ANALYST.INDEX}`,
+
+	/**
+	 * COMMISSIONER
+	 */
+	COMMISSIONER_INDEX: `${ROUTES_PATHS.COMMISSIONER.INDEX}`,
 
 	/**
 	 * PUBLIC
@@ -110,6 +118,11 @@ export const INTERNAL_ROUTES = {
 	 * Analyst
 	 */
 	ANALYST_INDEX: `/${INTERNAL_PATHS.ANALYST_INDEX}/${INTERNAL_PATHS.ANALYST_INDEX}`,
+
+	/**
+	 * Analyst
+	 */
+	COMMISSIONER_INDEX: `/${INTERNAL_PATHS.COMMISSIONER_INDEX}/${INTERNAL_PATHS.COMMISSIONER_INDEX}`,
 
 	/**
 	 * Public

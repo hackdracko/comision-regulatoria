@@ -25,6 +25,7 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatPaginatorModule } from '@angular/material/paginator';
 
 @NgModule({
 	declarations: [
@@ -54,7 +55,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 		MatSliderModule,
 		MatRadioModule,
 		MatDialogModule,
-		MatGridListModule
+		MatGridListModule,
+		MatPaginatorModule
   ],
 	providers: [
 		{ provide: MAT_DATE_LOCALE, useValue: 'es-ES' }
@@ -84,7 +86,8 @@ import { MatTooltipModule } from '@angular/material/tooltip';
 		MatSliderModule,
 		MatRadioModule,
 		MatDialogModule,
-		MatGridListModule
+		MatGridListModule,
+		MatPaginatorModule
 	]
 })
 export class MaterialModule { }

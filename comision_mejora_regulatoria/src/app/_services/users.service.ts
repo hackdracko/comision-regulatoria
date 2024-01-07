@@ -12,9 +12,13 @@ import { UpdatePasswordRequestModel } from '../_models/update-password.request.m
 export class UsersService {
   constructor(private _http: HttpClient) { }
 
-  get() {
+  get(page: number, size: number, search: string) {
     const url = environment.apiUrl + 'users/getAll';
-    return this._http.get<ResponseModel<UsersResponseModel>>(url).toPromise();
+    let params = new HttpParams();
+    params = params.append('page', page);
+    params = params.append('size', size);
+    params = params.append('search', search);
+    return this._http.get<ResponseModel<UsersResponseModel>>(url, {params: params, responseType: 'json'}).toPromise();
   }
 
   create(data: any) {

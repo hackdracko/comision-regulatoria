@@ -26,9 +26,13 @@ export class IndexComponent {
     this.getUsers();
   }
 
-  getUsers() {
-    this._usersService.get().then(res => {
-      this.users = res?.data;
+  getSearch(value: string) {
+    this.getUsers(value);
+  }
+
+  getUsers(search: string = '') {
+    this._usersService.get(0, 10, search).then(res => {
+      // this.users = res?.data;
     });
   }
 

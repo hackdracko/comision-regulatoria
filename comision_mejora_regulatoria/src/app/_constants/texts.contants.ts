@@ -106,6 +106,7 @@ export const TextConstants = {
     FORM_FOLIO: 'Folio',
     FORM_SEARCH: 'Buscar',
     FORM_ID_USER: 'ID Usuario',
+    SEARCH: 'Busqueda',
 
     LOGIN_WELCOME: 'Bienvenido',
     LOGIN_LEGEND1: 'Ingresa tus datos para iniciar sesión',

@@ -1,10 +1,6 @@
 <div class="container">
     <div class="searcher">
-        <mat-form-field class="col-sm-4 col-md-4 col-lg-4">
-            <mat-label>{{TEXTS.FORM_ID_USER}}</mat-label>
-            <input matInput placeholder="{{TEXTS.FORM_ID_USER}}">
-        </mat-form-field>
-        <button mat-raised-button color="primary">{{TEXTS.FORM_SEARCH}}</button>
+      <app-searcher (searcherEvent)="getSearch($event)"></app-searcher>
     </div>
     <div class="table-content">
         <table class="table">

@@ -64,7 +64,7 @@ export class FormExencionComponent {
   ngOnChanges(changes: any) {
     if (changes.dataRequest.currentValue) {
       this.hasObservations = this.dataRequest?.exemptionFormatData?.observations ? true : false; 
-      if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'INCOMPLETE_FORMAT' || this.dataRequest?.requestStatus?.name === 'FORMAT_WITH_OBSERVATIONS' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION' || this.dataRequest?.requestStatus?.name === 'APPROVED_OPINION') {
+      if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'INCOMPLETE_FORMAT' || this.dataRequest?.requestStatus?.name === 'FORMAT_WITH_OBSERVATIONS' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION' || this.dataRequest?.requestStatus?.name === 'APPROVED_OPINION' || this.dataRequest?.requestStatus?.name === 'FINISHED') {
         this.setValues();
       }
     }
@@ -91,7 +91,10 @@ export class FormExencionComponent {
     this.reducesRestrictsBenefits?.setValue(this.dataRequest?.exemptionFormatData?.reducesRestrictsBenefits);
     this.establishesModifiesMethodologies?.setValue(this.dataRequest?.exemptionFormatData?.establishesModifiesMethodologies);
     this.attachElectronicVersions?.setValue(this.dataRequest?.exemptionFormatData?.attachElectronicVersions);
-    if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION' || this.dataRequest?.requestStatus?.name === 'APPROVED_OPINION') {
+    if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION' || this.dataRequest?.requestStatus?.name === 'APPROVED_OPINION' || this.dataRequest?.requestStatus?.name === 'FINISHED') {
+      this.form.disable();
+    }
+    if(this._sessionService.getUser().role.name === 'SUPERVISOR') {
       this.form.disable();
     }
   }

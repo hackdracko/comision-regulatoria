@@ -12,6 +12,7 @@ import { NumbersOnlyDirective } from '../_directives/numbers-only.directive';
 import { FormAgendaComponent } from '../common/form-agenda/form-agenda.component';
 import { FormExencionComponent } from '../common/form-exencion/form-exencion.component';
 import { FormExanteComponent } from '../common/form-exante/form-exante.component';
+import { SearcherComponent } from '../common/searcher/searcher.component';
 
 @NgModule({
    imports: [
@@ -29,7 +30,8 @@ import { FormExanteComponent } from '../common/form-exante/form-exante.component
       NumbersOnlyDirective,
       FormAgendaComponent,
       FormExencionComponent,
-      FormExanteComponent
+      FormExanteComponent,
+      SearcherComponent
    ],
    exports: [
       CommonModule,
@@ -44,7 +46,8 @@ import { FormExanteComponent } from '../common/form-exante/form-exante.component
       NumbersOnlyDirective,
       FormAgendaComponent,
       FormExencionComponent,
-      FormExanteComponent
+      FormExanteComponent,
+      SearcherComponent
    ],
    providers: [
       SessionService

@@ -63,31 +63,8 @@ export class SkeletonComponent {
       {"id": 3, "menu": "Crear Agenda regulatoria", "route": "/regulatory/create", "isActive": false, "role": ["REGULATORY_AGENDA"]},
       {"id": 4, "menu": "Bandeja de solicitudes", "route": "/supervisor/index", "isActive": false, "role": ["SUPERVISOR"]},
       {"id": 5, "menu": "Bandeja de solicitudes", "route": "/analyst/index", "isActive": false, "role": ["ANALYST"]},
-      //{"id": 6, "menu": "Comisionado", "route": "/main/regulatory-agenda", "isActive": false, "role": ["ADMIN", "COMMISIONER"]},
+      {"id": 6, "menu": "Bandeja de solicitudes", "route": "/commissioner/index", "isActive": false, "role": ["COMMISIONER"]},
     ]
   }
-
-  /*checkRoles() {
-    this.menu = this.menuOriginalValues;
-    let roles = this._sessionService.getRole();
-    let currentRoles:string[] = [];
-    let buildMenu: any[] = [];
-      if(roles) {
-        Object.entries(roles).forEach(([key, value], index) => {
-          if(value) {
-            currentRoles.push(key);
-          }
-        });
-        this.menu.filter(d => d.role.forEach(c =>{
-          let test = currentRoles.includes(c);
-          if(test) buildMenu.push(d);
-          return false;
-        }));
-        const uniqueData = buildMenu.filter((obj, index) => {
-          return index === buildMenu.findIndex(o => obj.id === o.id);
-      });
-        this.menu = uniqueData;
-      }
-  }*/
 
 }

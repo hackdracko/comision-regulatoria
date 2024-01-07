@@ -1,0 +1,49 @@
+.container {
+    padding-top: 20px;
+    .title {
+      display: flex;
+      flex-direction: row;
+    }
+    .create-form {
+        padding-top: 20px;
+        padding-left: 10%;
+        padding-right: 10%;
+        form {
+            mat-form-field {
+                padding: 10px;
+            }
+            mat-radio-group {
+              display: flex;
+              flex-direction: column;
+              padding-left: 24px;
+              padding-bottom: 20px;
+              mat-label {
+                color: rgba(0, 0, 0, 0.6);
+                font-size: 13px;
+                font-weight: 400;
+              }
+            }
+            div {
+              .title {
+                  padding: 10px;
+                  color: #A8123E;
+                  font-weight: 800;
+              }
+              .content {
+                  padding: 10px;
+                  font-size: 14px;
+              }
+            }
+        }
+    }
+    .actions {
+        padding-left: 10%;
+        padding-right: 10%;
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-evenly;
+        button {
+          width: 30%;
+        }
+      }
+  }

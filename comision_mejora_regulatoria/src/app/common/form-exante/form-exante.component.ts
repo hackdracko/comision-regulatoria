@@ -4,6 +4,7 @@ import { TextConstants } from 'src/app/_constants/texts.contants';
 import { CatalogsResponseModel } from 'src/app/_models/catalogs-response.model';
 import { RequestDetailResponseModel } from 'src/app/_models/requests-detail.response.model';
 import { CatalogsService } from 'src/app/_services/catalogs.service';
+import { SessionService } from 'src/app/_services/session.service';
 
 @Component({
   selector: 'app-form-exante',
@@ -24,6 +25,7 @@ export class FormExanteComponent {
 
   constructor(
     private _formBuilder: FormBuilder,
+    private _sessionService: SessionService,
     private _catalogsService: CatalogsService
   ) {
     this.TEXTS = TextConstants;
@@ -94,7 +96,7 @@ export class FormExanteComponent {
   ngOnChanges(changes: any) {
     if (changes.dataRequest.currentValue) {
       this.hasObservations = this.dataRequest?.exanteFormatData.observations ? true : false; 
-      if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'INCOMPLETE_FORMAT' || this.dataRequest?.requestStatus?.name === 'FORMAT_WITH_OBSERVATIONS' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION') {
+      if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'INCOMPLETE_FORMAT' || this.dataRequest?.requestStatus?.name === 'FORMAT_WITH_OBSERVATIONS' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION' || this.dataRequest?.requestStatus?.name === 'APPROVED_OPINION' || this.dataRequest?.requestStatus?.name === 'FINISHED') {
         this.fillForm(changes.dataRequest.currentValue.exanteFormatData);
       }
     }
@@ -112,14 +114,46 @@ export class FormExanteComponent {
         try {
           this.form.get(key).setValue(value);
         } catch {
-          console.info(`Data exist but "${key}" field is not necessary for the form`);
-          if(key === 'typeRegulation') {
-            this.idTypeRegulation?.setValue(value);
+          switch (key) {
+            case 'typeRegulation':
+              this.idTypeRegulation?.setValue(value);
+              break;
+
+            case 'regulatoryProposalProceduresAction':
+              this.idRegulatoryProposalProceduresAction?.setValue(value);
+              break;
+
+            case 'validity':
+              this.idValidity?.setValue(value);
+              break;
+
+            case 'typePresentation':
+              this.idTypePresentation?.setValue(value);
+              break;
+
+            case 'fictional':
+              this.idFictional?.setValue(value);
+              break;
+
+            case 'responsePeriod':
+              this.idResponsePeriod?.setValue(value);
+              break;
+
+            case 'regulatoryObligationsAction':
+              this.idRegulatoryObligationsAction?.setValue(value);
+              break;
+
+            default:
+              console.info(`Data exist but "${key}" field is not necessary for the form`);
+              break;
           }
         }
       }
     );
-    if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION') {
+    if(this.dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' || this.dataRequest?.requestStatus?.name === 'READY_FOR_OPINION' || this.dataRequest?.requestStatus?.name === 'APPROVED_OPINION' || this.dataRequest?.requestStatus?.name === 'FINISHED') {
+      this.form.disable();
+    }
+    if(this._sessionService.getUser().role.name === 'SUPERVISOR') {
       this.form.disable();
     }
   }
