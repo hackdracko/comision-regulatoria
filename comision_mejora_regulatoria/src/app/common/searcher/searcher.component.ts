@@ -23,12 +23,10 @@ export class SearcherComponent {
 
     this.lastChangeTimer = setTimeout(() => {
         if (value) {
-          if(this.searchValue.length >= 3) {
-            console.log(this.searchValue);
-            this.searcherEvent.emit(this.searchValue);
-          }
+          console.log(this.searchValue);
+          this.searcherEvent.emit(this.searchValue);
         } else {
-          this.searcherEvent.emit('');
+          this.searcherEvent.emit(this.searchValue);
         }
       }, 500);
   }

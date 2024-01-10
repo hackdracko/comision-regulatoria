@@ -13,6 +13,7 @@ import { FormAgendaComponent } from '../common/form-agenda/form-agenda.component
 import { FormExencionComponent } from '../common/form-exencion/form-exencion.component';
 import { FormExanteComponent } from '../common/form-exante/form-exante.component';
 import { SearcherComponent } from '../common/searcher/searcher.component';
+import { PaginatorComponent } from '../common/paginator/paginator.component';
 
 @NgModule({
    imports: [
@@ -31,7 +32,8 @@ import { SearcherComponent } from '../common/searcher/searcher.component';
       FormAgendaComponent,
       FormExencionComponent,
       FormExanteComponent,
-      SearcherComponent
+      SearcherComponent,
+      PaginatorComponent
    ],
    exports: [
       CommonModule,
@@ -47,7 +49,8 @@ import { SearcherComponent } from '../common/searcher/searcher.component';
       FormAgendaComponent,
       FormExencionComponent,
       FormExanteComponent,
-      SearcherComponent
+      SearcherComponent,
+      PaginatorComponent
    ],
    providers: [
       SessionService

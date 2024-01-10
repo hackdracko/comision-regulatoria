@@ -26,5 +26,8 @@
               </tr>
             </tbody>
           </table>
+          <div>
+            <app-paginator [length]="length" (paginatorEvent)="getPaginatorEvent($event)"></app-paginator>
+          </div>
     </div>
 </div>

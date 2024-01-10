@@ -5,6 +5,7 @@ import { EditUser } from '../edit-user/edit-user.component';
 import { MessageComponent } from 'src/app/common/message/message.component';
 import { UsersService } from 'src/app/_services/users.service';
 import { SessionService } from './../../../_services/session.service';
+import { PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-index',
@@ -14,12 +15,18 @@ import { SessionService } from './../../../_services/session.service';
 export class IndexComponent {
   public TEXTS: any;
   public users : any = [];
+  public length: number | undefined;
+  public page: number;
+  public size: number;
 
   constructor(
     private _sessionService: SessionService,
     private _usersService: UsersService,
     private _dialog: MatDialog) {
     this.TEXTS = TextConstants;
+    this.length = 0;
+    this.page = 0;
+    this.size = 10;
   }
 
   ngOnInit(): void {
@@ -31,8 +38,9 @@ export class IndexComponent {
   }
 
   getUsers(search: string = '') {
-    this._usersService.get(0, 10, search).then(res => {
-      // this.users = res?.data;
+    this._usersService.get(this.page, this.size, search).then(res => {
+      this.users = res?.data;
+      this.length = res?.totalElements;
     });
   }
 
@@ -94,5 +102,11 @@ export class IndexComponent {
     dialogRef.afterClosed().subscribe(result => {
       this.getUsers();
     });
+  }
+
+  getPaginatorEvent(data: PageEvent) {
+    this.page = data.pageIndex;
+    this.size = data.pageSize;
+    this.getUsers();
   }
 }

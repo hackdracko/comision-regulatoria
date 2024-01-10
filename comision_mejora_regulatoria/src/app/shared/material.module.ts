@@ -25,7 +25,8 @@ import { MatTableModule } from '@angular/material/table';
 import { MatTabsModule } from '@angular/material/tabs';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import { MatTooltipModule } from '@angular/material/tooltip';
-import { MatPaginatorModule } from '@angular/material/paginator';
+import { MatPaginatorIntl, MatPaginatorModule } from '@angular/material/paginator';
+import { PaginatorIntlService } from '../_services/paginator-intl.service';
 
 @NgModule({
 	declarations: [
@@ -59,7 +60,8 @@ import { MatPaginatorModule } from '@angular/material/paginator';
 		MatPaginatorModule
   ],
 	providers: [
-		{ provide: MAT_DATE_LOCALE, useValue: 'es-ES' }
+		{ provide: MAT_DATE_LOCALE, useValue: 'es-ES' },
+		{ provide: MatPaginatorIntl, useClass: PaginatorIntlService}
 	],
 	exports : [
 		MatAutocompleteModule,

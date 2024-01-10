@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
+import { PageEvent } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
 import { PostingRequestModel } from 'src/app/_models/posting-request.model';
@@ -17,6 +18,9 @@ import { MessageComponent } from 'src/app/common/message/message.component';
 export class IndexComponent {
   public TEXTS: any;
   public requests : RequestByRolResponseModel[] | undefined;
+  public length: number | any;
+  public page: number;
+  public size: number;
 
   constructor(
     private _sessionService: SessionService,
@@ -24,16 +28,24 @@ export class IndexComponent {
     private _router: Router,
     private _dialog: MatDialog) {
     this.TEXTS = TextConstants;
+    this.length = 0;
+    this.page = 0;
+    this.size = 10;
   }
 
   ngOnInit(): void {
     this.getRequests();
   }
 
-  getRequests() {
-    this._agendaService.getRequestByRole(this._sessionService.getUser().idUser).then(res => {
+  getSearch(value: string) {
+    this.getRequests(value);
+  }
+
+  getRequests(search: string = '') {
+    this._agendaService.getRequestByRole(this._sessionService.getUser().idUser, this.page, this.size, search).then(res => {
       if(res?.success) {
         this.requests = res.data;
+        this.length = res?.totalElements;
       }
     });
   }
@@ -70,5 +82,11 @@ export class IndexComponent {
         this.getRequests();
       }
     });
+  }
+
+  getPaginatorEvent(data: PageEvent) {
+    this.page = data.pageIndex;
+    this.size = data.pageSize;
+    this.getRequests();
   }
 }

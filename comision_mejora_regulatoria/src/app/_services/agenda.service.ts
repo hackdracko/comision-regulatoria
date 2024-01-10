@@ -27,10 +27,13 @@ export class AgendaService {
     return this._http.get<ResponseModel<AgendaPublicResponseModel[]>>(url, {responseType: 'json'}).toPromise();
   }
 
-  getRequestByRole(id: string) {
+  getRequestByRole(id: string, page: number, size: number, search: string) {
     const url = environment.apiUrl + 'request/getRequestByRole';
     let params = new HttpParams();
     params = params.append('id', id);
+    params = params.append('page', page);
+    params = params.append('size', size);
+    params = params.append('search', search);
     return this._http.get<ResponseModel<RequestByRolResponseModel[]>>(url, {params: params, responseType: 'json'}).toPromise();
   }
 

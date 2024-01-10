@@ -11,6 +11,7 @@ import { SessionService } from 'src/app/_services/session.service';
 import { UsersService } from 'src/app/_services/users.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 import { OpinionsComponent } from '../opinions/opinions.component';
+import { PageEvent } from '@angular/material/paginator';
 
 @Component({
   selector: 'app-index',
@@ -21,6 +22,9 @@ export class IndexComponent {
   public TEXTS: any;
   public requests : RequestByRolResponseModel[] | undefined;
   public analysts: AnalystsResponseModel[] | undefined;
+  public length: number | any;
+  public page: number;
+  public size: number;
 
   constructor(
     private _sessionService: SessionService,
@@ -29,6 +33,9 @@ export class IndexComponent {
     private _dialog: MatDialog,
     private _router: Router) {
     this.TEXTS = TextConstants;
+    this.length = 0;
+    this.page = 0;
+    this.size = 10;
   }
 
   ngOnInit(): void {
@@ -36,10 +43,15 @@ export class IndexComponent {
     this.getAnalysts();
   }
 
-  getRequests() {
-    this._agendaService.getRequestByRole(this._sessionService.getUser().idUser).then(res => {
+  getSearch(value: string) {
+    this.getRequests(value);
+  }
+
+  getRequests(search: string = '') {
+    this._agendaService.getRequestByRole(this._sessionService.getUser().idUser, this.page, this.size, search).then(res => {
       if(res?.success) {
         this.requests = res.data;
+        this.length = res?.totalElements;
       }
     });
   }
@@ -214,5 +226,11 @@ export class IndexComponent {
 
   getReport(idRequest: string) {
     window.open(this._agendaService.getReport(idRequest), "_blank");
+  }
+
+  getPaginatorEvent(data: PageEvent) {
+    this.page = data.pageIndex;
+    this.size = data.pageSize;
+    this.getRequests();
   }
 }

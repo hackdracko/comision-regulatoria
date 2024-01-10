@@ -1,11 +1,7 @@
 <div class="container">
-    <div class="searcher">
-        <mat-form-field class="col-sm-4 col-md-4 col-lg-4">
-            <mat-label>{{TEXTS.FORM_SEARCH}}</mat-label>
-            <input matInput placeholder="{{TEXTS.FORM_SEARCH}}">
-        </mat-form-field>
-        <button mat-raised-button color="primary">{{TEXTS.FORM_SEARCH}}</button>
-    </div>
+  <div class="searcher">
+    <app-searcher (searcherEvent)="getSearch($event)"></app-searcher>
+  </div>
     <div class="table-content">
         <table class="table">
             <thead>
@@ -44,5 +40,8 @@
               </tr>
             </tbody>
           </table>
+        <div *ngIf="length > 0">
+          <app-paginator [length]="length" (paginatorEvent)="getPaginatorEvent($event)"></app-paginator>
+        </div>
     </div>
 </div>
