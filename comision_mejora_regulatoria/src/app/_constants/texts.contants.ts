@@ -20,6 +20,7 @@ export const TextConstants = {
     PROBLEM_TO_RESOLVE: 'Problemática que se pretende resolver..',
     JUSTIFY_PROPOSAL: 'Justificación para emitir la propuesta',
     DATE_PRESENTATION: 'Fecha tentativa de presentación.',
+    EXTEMPORANEUS: 'Solicitud extemporanea.',
     ADD_FORMAT: 'Añadir formato',
     ASSIGN: 'Asignar',
     TITLE_REGULATORY: 'Comisión de Mejora Regulatoria del Estado de Puebla "Agenda Regulatoria"',

@@ -35,14 +35,20 @@
           <mat-error><app-errors-viewer [control]="justificationProposal"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+        <mat-form-field *ngIf="showCalendar" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>5.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
-          <input matInput [matDatepicker]="picker" [matDatepickerFilter]="filterMonths" [min]="minDate" formControlName="presentationDate">
+          <input matInput [matDatepicker]="picker" [matDatepickerFilter]="filterDate" [min]="minDate" formControlName="presentationDate">
           <mat-hint>MM/DD/YYYY</mat-hint>
           <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
-          <mat-datepicker #picker disabled="false"></mat-datepicker>
+          <mat-datepicker #picker disabled="false" startView="year"></mat-datepicker>
           <mat-error><app-errors-viewer [control]="presentationDate"></app-errors-viewer></mat-error>
         </mat-form-field>
+
+        <div *ngIf="!showCalendar" class="col-sm-12 col-md-12 col-lg-12 row">
+          <mat-label>5.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
+          <mat-checkbox formControlName="extemporaneus">{{TEXTS.EXTEMPORANEUS}}</mat-checkbox>
+          <mat-error><app-errors-viewer [control]="extemporaneus"></app-errors-viewer></mat-error>
+        </div>
       </form>
     </div>
   </div>

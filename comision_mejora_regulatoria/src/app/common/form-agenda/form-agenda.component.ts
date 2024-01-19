@@ -24,6 +24,7 @@ export class FormAgendaComponent {
   public direction: CatalogsElementsResponseModel | undefined;
   public showExencion: boolean = false;
   private _idRequest: string | undefined;
+  public showCalendar: boolean = false;
 
   constructor(
     private _formBuilder: FormBuilder,
@@ -47,9 +48,11 @@ export class FormAgendaComponent {
       regulationMatter: ['', [Validators.required, Validators.minLength(3)]],
       problem: ['', [Validators.required, Validators.minLength(3)]],
       justificationProposal: ['', [Validators.required, Validators.minLength(3)]],
-      presentationDate: [new Date(), [Validators.required]]
+      presentationDate: [new Date()],
+      extemporaneus: []
     });
     this.presentationDate?.disable();
+    this.checkIsExtemporaneus();
     this.formOnChanges();
   }
 
@@ -58,6 +61,19 @@ export class FormAgendaComponent {
       if(this.form.valid) this.form.value.presentationDate = this.presentationDate?.value;
       this.formEvent.emit(this.form);
     })
+  }
+
+  checkIsExtemporaneus() {
+    let dateServer = this._sessionService.getUser().serverDate;
+    dateServer = dateServer.split("-");
+    let month = +dateServer[1];
+    this.showCalendar = (month === 5 || month === 11) ? true : false;
+    debugger;
+    if(this.showCalendar) {
+      this.presentationDate.addValidators(Validators.required);
+    } else {
+      this.extemporaneus.addValidators(Validators.required);
+    }
   }
 
   get nameRegulatoryProposal() {
@@ -78,6 +94,10 @@ export class FormAgendaComponent {
 
   get presentationDate() {
     return this.form.get('presentationDate');
+  }
+
+  get extemporaneus() {
+    return this.form.get('extemporaneus');
   }
 
   getRequesDetails(id: string) {
@@ -115,8 +135,10 @@ export class FormAgendaComponent {
     return option.id === value.id;
   }
 
-  filterMonths = (m: Date | null): boolean => {
-    const month = (m || new Date()).getMonth();
-    return month !== 5 && month !== 6 && month !== 7 && month !== 8 && month !== 9 && month !== 10;
+  filterDate = (date: Date | null): boolean => {
+    const day = (date || new Date()).getDate();
+    const month = (date || new Date()).getMonth();
+    const year = (date || new Date()).getFullYear();
+    return ((day === 1 || day === 2 || day === 3 || day === 4 || day === 5) && (month === 4 || month === 10) && year === 2024);
   };
 }

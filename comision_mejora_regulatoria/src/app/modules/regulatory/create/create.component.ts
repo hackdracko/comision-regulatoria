@@ -83,6 +83,7 @@ export class CreateComponent {
 
   getEventForm($value: FormBuilder | any) {
     this.form = $value;
+    debugger
   }
 
   getEventFormExencion($value: FormBuilder | any) {
