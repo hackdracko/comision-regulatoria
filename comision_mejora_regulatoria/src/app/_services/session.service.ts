@@ -7,7 +7,7 @@ export class SessionService {
   ) { }
 
   version() {
-    return '0.0.18';
+    return '0.0.21';
   }
 
   getSession(name: string) {

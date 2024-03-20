@@ -5,6 +5,7 @@ import { HttpClient, HttpParams } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { environment } from '@env/environment.development';
+import { ResponseModel } from '../_models/response.model';
 
 @Injectable({
   providedIn: 'root'
@@ -54,5 +55,12 @@ export class AuthService {
   getToken(data: any): Observable<any> {
     const url = environment.apiUrl + 'obtenerToken';
     return this._http.post<any>(url, data, {observe: 'response'});
+  }
+
+  getParams(key: string) {
+    const url = environment.apiUrl + 'params/value';
+    let params = new HttpParams();
+    params = params.append('key', key);
+    return this._http.get<ResponseModel<boolean>>(url, {params: params, responseType: 'json'}).toPromise();
   }
 }

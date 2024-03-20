@@ -7,6 +7,7 @@ import { CatalogsElementsResponseModel } from 'src/app/_models/catalogs-response
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { SessionService } from 'src/app/_services/session.service';
 import { RequestDetailResponseModel } from 'src/app/_models/requests-detail.response.model';
+import { AuthService } from 'src/app/_services/auth.service';
 
 @Component({
   selector: 'app-form-agenda',
@@ -24,17 +25,20 @@ export class FormAgendaComponent {
   public direction: CatalogsElementsResponseModel | undefined;
   public showExencion: boolean = false;
   private _idRequest: string | undefined;
-  public showCalendar: boolean = false;
+  public showCalendar: boolean | undefined = false;
+  public forceCalendar: boolean | undefined = false;
 
   constructor(
     private _formBuilder: FormBuilder,
     private _agendaService: AgendaService,
+    private _authService: AuthService,
     private _sessionService: SessionService,
     private _activatedRoute: ActivatedRoute
   ) {
     console.log('FormAgendaComponent');
     this.TEXTS = TextConstants;
     this.initForm();
+    this.getParams();
     this.minDate = moment(new Date()).format('YYYY-MM-DD');
     this._idRequest = this._activatedRoute.snapshot.paramMap.get('id')!;
     if(this._idRequest) {
@@ -48,12 +52,21 @@ export class FormAgendaComponent {
       regulationMatter: ['', [Validators.required, Validators.minLength(3)]],
       problem: ['', [Validators.required, Validators.minLength(3)]],
       justificationProposal: ['', [Validators.required, Validators.minLength(3)]],
-      presentationDate: [new Date()],
-      extemporaneus: []
+      presentationDate: [new Date()]
     });
     this.presentationDate?.disable();
     this.checkIsExtemporaneus();
     this.formOnChanges();
+  }
+
+  getParams() {
+    this._authService.getParams('IS_FLAG_FORCE').then(res => {
+      this.forceCalendar = res?.data
+      if(this.forceCalendar) {
+        this.showCalendar = true;
+        this.presentationDate.addValidators(Validators.required);
+      }
+    });
   }
 
   formOnChanges(): void {
@@ -68,11 +81,9 @@ export class FormAgendaComponent {
     dateServer = dateServer.split("-");
     let month = +dateServer[1];
     this.showCalendar = (month === 5 || month === 11) ? true : false;
-    debugger;
+    this.showCalendar = this.forceCalendar;
     if(this.showCalendar) {
       this.presentationDate.addValidators(Validators.required);
-    } else {
-      this.extemporaneus.addValidators(Validators.required);
     }
   }
 
@@ -94,10 +105,6 @@ export class FormAgendaComponent {
 
   get presentationDate() {
     return this.form.get('presentationDate');
-  }
-
-  get extemporaneus() {
-    return this.form.get('extemporaneus');
   }
 
   getRequesDetails(id: string) {

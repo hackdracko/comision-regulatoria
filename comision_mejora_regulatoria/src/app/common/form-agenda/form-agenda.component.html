@@ -44,10 +44,8 @@
           <mat-error><app-errors-viewer [control]="presentationDate"></app-errors-viewer></mat-error>
         </mat-form-field>
 
-        <div *ngIf="!showCalendar" class="col-sm-12 col-md-12 col-lg-12 row">
-          <mat-label>5.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
-          <mat-checkbox formControlName="extemporaneus">{{TEXTS.EXTEMPORANEUS}}</mat-checkbox>
-          <mat-error><app-errors-viewer [control]="extemporaneus"></app-errors-viewer></mat-error>
+        <div *ngIf="!showCalendar" class="col-sm-12 col-md-12 col-lg-12 row extemporaneous">
+          <span>{{TEXTS.EXTEMPORANEUS}}</span>
         </div>
       </form>
     </div>

@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
@@ -6,6 +7,7 @@ import { RequestByRolResponseModel } from 'src/app/_models/request-by-rol.respon
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { DummyService } from 'src/app/_services/dummy.service';
 import { SessionService } from 'src/app/_services/session.service';
+import { SignatureComponent } from 'src/app/common/signature/signature.component';
 
 @Component({
   selector: 'app-index',
@@ -22,6 +24,7 @@ export class IndexComponent {
   constructor(
     private _sessionService: SessionService,
     private _agendaService: AgendaService,
+    private _dialog: MatDialog,
     private _router: Router) {
     this.TEXTS = TextConstants;
     this.length = 0;
@@ -54,5 +57,16 @@ export class IndexComponent {
     this.page = data.pageIndex;
     this.size = data.pageSize;
     this.getRequests();
+  }
+
+  signature() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '600px';
+    dialogConfig.disableClose = true;
+    const dialogRef = this._dialog.open(SignatureComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(result => {
+
+    });
   }
 }

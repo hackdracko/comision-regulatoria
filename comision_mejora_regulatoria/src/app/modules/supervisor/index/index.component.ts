@@ -12,6 +12,7 @@ import { UsersService } from 'src/app/_services/users.service';
 import { MessageComponent } from 'src/app/common/message/message.component';
 import { OpinionsComponent } from '../opinions/opinions.component';
 import { PageEvent } from '@angular/material/paginator';
+import { SignatureComponent } from 'src/app/common/signature/signature.component';
 
 @Component({
   selector: 'app-index',
@@ -233,4 +234,18 @@ export class IndexComponent {
     this.size = data.pageSize;
     this.getRequests();
   }
+
+  // signature(idRequest: string) {
+  //   const dialogConfig = new MatDialogConfig();
+  //   dialogConfig.width = '600px';
+  //   dialogConfig.disableClose = true;
+  //   dialogConfig.data = {
+  //     id: idRequest
+  //   }
+  //   const dialogRef = this._dialog.open(SignatureComponent, dialogConfig);
+
+  //   dialogRef.afterClosed().subscribe(result => {
+
+  //   });
+  // }
 }

@@ -31,6 +31,7 @@
                     <mat-icon *ngIf="request.requestStatus.name === 'READY_FOR_OPINION'" color="primary" aria-hidden="false" aria-label="icon" fontIcon="file_open" (click)="continuityRequest(request.idRequest)"></mat-icon>
                     <mat-icon *ngIf="request.requestStatus.name === 'FINISHED'" color="primary" aria-hidden="false" aria-label="icon" fontIcon="picture_as_pdf" (click)="getReport(request.idRequest)"></mat-icon>
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="delete" (click)="remove(request)"></mat-icon>
+                    <!-- <mat-icon *ngIf="request.requestStatus.name === 'FINISHED'" aria-hidden="false" aria-label="icon" (click)="signature(request.idRequest)"> <span class="material-symbols-outlined"> signature </span></mat-icon> -->
                   </div>
                   <mat-chip *ngIf="request?.opinions! > 0" class="opinions" (click)="showOpinions(request.idRequest)">
                     <!-- <mat-icon aria-hidden="false" aria-label="icon" fontIcon="info"></mat-icon> -->
