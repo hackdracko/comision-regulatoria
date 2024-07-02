@@ -106,4 +106,11 @@ export class AgendaService {
     const url = environment.apiUrl + 'request/requestAIR';
     return this._http.put<ResponseModel<null>>(url, data).toPromise();
   }
+
+  metrics(auth: string) {
+    const url = environment.apiUrl + 'metrics/all';
+    let params = new HttpParams();
+    params = params.append('auth', auth);
+    return this._http.get<ResponseModel<null>>(url, {params: params, responseType: 'json'}).toPromise();
+  }
 }

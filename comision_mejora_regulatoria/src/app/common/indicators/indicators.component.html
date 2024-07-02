@@ -4,15 +4,30 @@
               <thead>
                 <tr>
                   <th scope="col" colspan="5">Indicadores</th>
+                </tr>
               </thead>
               <tbody>
                 <tr>
-                    <td>Indicador1</td>
-                    <td>Indicador2</td>
-                    <td>Indicador3</td>
-                    <td>Indicador4</td>
-                    <td>Indicador5</td>
+                    <th scope="col" colspan="1">Usuarios</th>
                 </tr>
+                    <tr><td>Total Usuarios : {{res?.totalUsers}}</td></tr>
+                    <tr><td>Total Usuarios Admin: {{res?.totalUsersAdmin}}</td></tr>
+                    <tr><td>Total Usuarios Agenda: {{res?.totalUsersRegulatoryAgenda}}</td></tr>
+                    <tr><td>Total Usuarios Supervisor: {{res?.totalUsersSupervisor}}</td></tr>
+                    <tr><td>Total Usuarios Analista: {{res?.totalUsersAnalyst}}</td></tr>
+                    <tr><td>Total Usuarios Comisionado: {{res?.totalUsersCommissioner}}</td></tr>
+                <tr>
+                    <th scope="col" colspan="1">Agendas</th>
+                </tr>
+                    <tr><td>Total Solicitudes : {{res?.totalRequest}}</td></tr>
+                    <tr><td>Total Solicitudes Incompletas: {{res?.totalRequestIncomplete}}</td></tr>
+                    <tr><td>Total Solicitudes Exante: {{res?.totalRequestWithExante}}</td></tr>
+                    <tr><td>Total Solicitudes Exencion: {{res?.totalRequestWithExemption}}</td></tr>
+                    <tr><td>Total Solicitudes Opinion: {{res?.totalRequestWithRegulatoryOpinion}}</td></tr>
+                    <tr><td>Total Solicitudes Pendiente AIR: {{res?.totalRequestPendingAIR}}</td></tr>
+                    <tr><td>Total Solicitudes Listo AIR: {{res?.totalRequestReadyAIR}}</td></tr>
+                    <tr><td>Total Solicitudes con Observaciones: {{res?.totalRequestFormatWithObservations}}</td></tr>
+                    <tr><td>Total Solicitudes Terminadas: {{res?.totalRequestFinished}}</td></tr>
               </tbody>
             </table>
       </div>
