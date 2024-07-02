@@ -13,6 +13,7 @@ export class ViewComponent {
   public TEXTS: any;
   public showExencion: boolean = false;
   public showExante: boolean = false;
+  public showDictamen: boolean = false;
   public dataRequest: RequestDetailResponseModel | undefined;
 
   constructor(
@@ -26,8 +27,9 @@ export class ViewComponent {
 
   getDataRequest($value: RequestDetailResponseModel) {
     this.dataRequest = $value;
-    this.showExencion = $value?.exemptionFormatData ? true : false;
-    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts ? true : false);
+    this.showDictamen = $value.hasCosts === null ? false : ($value.hasCosts === 1 ? true : false);
+    this.showExencion = $value.hasCosts === null ? false : ($value.hasCosts === 2 ? true : false);
+    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts === 3 ? true : false);
   }
 
 }

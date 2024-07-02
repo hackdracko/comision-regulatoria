@@ -73,6 +73,11 @@ export class AgendaService {
     return this._http.get<ResponseModel<OpinionsByRolResponseModel[]>>(url, {params: params, responseType: 'json'}).toPromise();
   }
 
+  saveDictumFormat(data: any) {
+    const url = environment.apiUrl + 'request/saveRegulatoryOpinionFormat';
+    return this._http.post<any>(url, data).toPromise();
+  }
+
   saveExencionFormat(data: any) {
     const url = environment.apiUrl + 'request/saveExemptionFormat';
     return this._http.post<any>(url, data).toPromise();
@@ -95,5 +100,10 @@ export class AgendaService {
 
   getReport(idRequest: string) {
     return environment.apiUrl + 'request/jasper?idRequest=' + idRequest;
+  }
+
+  requestAir(data: PostingRequestModel) {
+    const url = environment.apiUrl + 'request/requestAIR';
+    return this._http.put<ResponseModel<null>>(url, data).toPromise();
   }
 }

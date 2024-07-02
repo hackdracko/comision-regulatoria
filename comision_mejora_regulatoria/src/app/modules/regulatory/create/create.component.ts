@@ -16,6 +16,7 @@ import { MessageComponent } from 'src/app/common/message/message.component';
 })
 export class CreateComponent {
   public form: FormGroup | any;
+  public formDictamen: FormGroup | any;
   public formExcencion: FormGroup | any;
   public formExante: FormGroup | any;
   public TEXTS: any;
@@ -23,6 +24,7 @@ export class CreateComponent {
   public showActionsExencion: boolean = false;
   public showExencion: boolean = false;
   public showExante: boolean = false;
+  public showDictamen: boolean = false;
   private _idRequest: string | undefined;
   public dataRequest: RequestDetailResponseModel | undefined;
 
@@ -47,6 +49,18 @@ export class CreateComponent {
     this._agendaService.create(this.form.value).then(res => {
       if(res.success) {
         this.goTo('regulatory/index');
+      }
+    });
+  }
+
+  saveDictum(isComplete: boolean) {
+    if(this._idRequest)  this.formDictamen.value.idRequest = this._idRequest;
+    this.formDictamen.value.idTypeRegulation = this.formDictamen.value.idTypeRegulation.id;
+    this.formDictamen.value.idAuthor = this._sessionService.getUser().idUser;
+    this.formDictamen.value.isComplete = isComplete;
+    this._agendaService.saveDictumFormat(this.formDictamen.value).then(res => {
+      if(res.success) {
+        this.successMessageSaveExcencion();
       }
     });
   }
@@ -85,6 +99,10 @@ export class CreateComponent {
     this.form = $value;
   }
 
+  getEventFormDictamen($value: FormBuilder | any) {
+    this.formDictamen = $value;
+  }
+
   getEventFormExencion($value: FormBuilder | any) {
     this.formExcencion = $value;
   }
@@ -96,8 +114,9 @@ export class CreateComponent {
   getDataRequest($value: RequestDetailResponseModel) {
     this.dataRequest = $value;
     this.showActions = $value.isComplete ? false : true;
-    this.showExencion = $value.hasCosts === null ? false : ($value.hasCosts ? false : true);
-    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts ? true : false);
+    this.showDictamen = $value.hasCosts === null ? false : ($value.hasCosts === 1 ? true : false);
+    this.showExencion = $value.hasCosts === null ? false : ($value.hasCosts === 2 ? true : false);
+    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts === 3 ? true : false);
     this.showActionsExencion = $value.requestStatus?.name === 'REQUIRES_FORMATTING' || $value.requestStatus?.name === 'INCOMPLETE_FORMAT' || $value.requestStatus?.name === 'FORMAT_WITH_OBSERVATIONS' ? true : false;
   }
 

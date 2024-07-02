@@ -115,22 +115,22 @@
                     <mat-error><app-errors-viewer [control]="justifyReasonsNoCosts"></app-errors-viewer></mat-error>
                 </mat-form-field>
                 <mat-radio-group aria-label="Select an option" color="primary" formControlName="createsNewObligations">
-                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-label>¿{{TEXTS.CREATES_NEW_OBLIGATIONS}}?</mat-label>
                     <mat-radio-button [value]="true">Si</mat-radio-button>
                     <mat-radio-button [value]="false">No</mat-radio-button>
                 </mat-radio-group>
                 <mat-radio-group aria-label="Select an option" color="primary" formControlName="modifyCreateProcedures">
-                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-label>¿{{TEXTS.MODIFY_CREATE_PROCEDURES}}?</mat-label>
                     <mat-radio-button [value]="true">Si</mat-radio-button>
                     <mat-radio-button [value]="false">No</mat-radio-button>
                 </mat-radio-group>
                 <mat-radio-group aria-label="Select an option" color="primary" formControlName="reducesRestrictsBenefits">
-                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-label>¿{{TEXTS.REDUCES_RESTRICTS_BENEFITS}}?</mat-label>
                     <mat-radio-button [value]="true">Si</mat-radio-button>
                     <mat-radio-button [value]="false">No</mat-radio-button>
                 </mat-radio-group>
                 <mat-radio-group aria-label="Select an option" color="primary" formControlName="establishesModifiesMethodologies">
-                    <mat-label>¿{{TEXTS.REDUCTION_PUBLIC}}?</mat-label>
+                    <mat-label>¿{{TEXTS.ESTABLISHES_MODIFIES_METHODOLOGIES}}?</mat-label>
                     <mat-radio-button [value]="true">Si</mat-radio-button>
                     <mat-radio-button [value]="false">No</mat-radio-button>
                 </mat-radio-group>
@@ -144,6 +144,8 @@
                     <mat-error><app-errors-viewer [control]="attachElectronicVersions"></app-errors-viewer></mat-error>
                 </mat-form-field>
             </form>
+            <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="csvInputChange($event)"/>
+            <button mat-flat-button color="primary" (click)="csvInput.click()">Cargar Archivo</button>
         </mat-tab>
     </mat-tab-group>
 </div>

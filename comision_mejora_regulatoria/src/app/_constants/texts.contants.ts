@@ -43,6 +43,11 @@ export const TextConstants = {
     NAME_HISTORY: 'Nombre de la regulación antecedente',
     REDUCTION_PUBLIC: 'Reducción de consulta pública',
     JUSTIFY_REDUCTION: 'Justifique la solicitud de reducción de Consulta Pública',
+    CREATES_NEW_OBLIGATIONS: 'Crea nuevas obligaciones y/o sanciones para los particulares o hace más estrictas las existentes.',
+    MODIFY_CREATE_PROCEDURES: 'Modifica o crea trámites que signifiquen mayores cargas administrativas o costos de cumplimiento para los particulares.',
+    REDUCES_RESTRICTS_BENEFITS: 'Reduce o restringe prestaciones o derechos para los particulares.',
+    ESTABLISHES_MODIFIES_METHODOLOGIES: 'Establece o modifica definiciones, clasificaciones, metodologías, criterios, caracterizaciones o cualquier otro término de referencia, afectando derechos, obligaciones, prestaciones o trámites de los particulares.',
+    
     LEGAL_BASIS: 'Fundamento jurídico de la propuesta regulatoria',
     LINK_AR: 'Enlace de mejora regulatoria',
     EMAIL: 'Email',
@@ -146,5 +151,25 @@ export const TextConstants = {
     PUBLIC_OPINIONS: 'Comentarios Consulta Pública',
 
     EXENCION_FORMAT: 'Formato Exención',
-    EXANTE_FORMAT: 'Formato Exante'
+    EXANTE_FORMAT: 'Formato Exante',
+    DICTAMEN_FORMAT: 'Dictamen',
+
+    DICTAMEN_EDITOR: 'Editor de la propuesta regulatoria',
+    DICTAMEN_AREA: 'Área operadora del proyecto',
+    DICTAMEN_TELEPHONE: 'Teléfono',
+    DICTAMEN_CELLPHONE: 'Celular',
+    DICTAMEN_EMAIL: 'Email',
+
+    DICTAMEN_BENEFICIARY: 'Los criterios de selección de los beneficiarios, instituciones o localidades objetivo.',
+    DICTAMEN_FULL_DESC: 'Descripción completa del mecanismo de selección o asignación. ',
+    DICTAMEN_TEXTUAL: 'La especificación textual para todos los trámites o requisitos que identifiquen la acción a realizar.',
+    DICTAMEN_GIVE: 'Los casos o supuestos que dan derecho a realizar la solicitud.',
+    DICTAMEN_MEANS: 'Los medios para la realización de la solicitud. ',
+    DICTAMEN_NECESSARY: 'Los datos y documentos anexos estrictamente necesarios para tramitar la solicitud y acreditar si el potencial beneficiario cumple con los criterios de elegibilidad.',
+    DICTAMEN_DEFINITION: 'La definición de los plazos que tiene el supuesto beneficiario para realizar su solicitud así como el plazo de prevención  plazo máximo de resolución por parte de la autoridad.',
+    DICTAMEN_SPECIFICATION: 'La especificación de las unidades administrativas ante quienes se realiza el trámite o en su caso, si hay algún mecanismo alterno.',
+    DICTAMEN_CONSULTED: 'Se consultó a las partes o grupos involucrados en la implementación de la propuesta regulatoria',
+    DICTAMEN_INDICATE_MECHANISM: 'Indique los mecanismos que se usaron para llevar a cabo la consulta pública.',
+    DICTAMEN_INDICATE_NAME: 'Señale el nombre de los particulares o grupo que a los que se sometió a consulta la regulación.',
+    DICTAMEN_PROPOSAL: 'Indique las propuestas que se incluyeron en la regulación como resultado de las consultas realizadas.'
 }

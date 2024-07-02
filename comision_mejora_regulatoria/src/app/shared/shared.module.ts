@@ -14,6 +14,8 @@ import { FormExencionComponent } from '../common/form-exencion/form-exencion.com
 import { FormExanteComponent } from '../common/form-exante/form-exante.component';
 import { SearcherComponent } from '../common/searcher/searcher.component';
 import { PaginatorComponent } from '../common/paginator/paginator.component';
+import { FormDictamenComponent } from '../common/form-dictamen/form-dictamen.component';
+import { IndicatorsComponent } from '../common/indicators/indicators.component';
 
 @NgModule({
    imports: [
@@ -32,6 +34,8 @@ import { PaginatorComponent } from '../common/paginator/paginator.component';
       FormAgendaComponent,
       FormExencionComponent,
       FormExanteComponent,
+      FormDictamenComponent,
+      IndicatorsComponent,
       SearcherComponent,
       PaginatorComponent
    ],
@@ -49,6 +53,8 @@ import { PaginatorComponent } from '../common/paginator/paginator.component';
       FormAgendaComponent,
       FormExencionComponent,
       FormExanteComponent,
+      FormDictamenComponent,
+      IndicatorsComponent,
       SearcherComponent,
       PaginatorComponent
    ],

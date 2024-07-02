@@ -20,11 +20,13 @@ export class ViewComponent {
   public showActions: boolean = true;
   public showExencion: boolean = false;
   public showExante: boolean = false;
+  public showDictamen: boolean = false;
   public dataRequest: RequestDetailResponseModel | any;
   private _idRequest: string | null;
   public hasCosts: number | any;
   public isCorrect!: number;
   public observation: string | undefined;
+  public dictum: string | undefined;
 
   constructor(
     private _dialog: MatDialog,
@@ -44,7 +46,7 @@ export class ViewComponent {
     const data: CostsARequestModel = {
       idRequest: this._idRequest,
       idAuthor: this._sessionService.getUser().idUser,
-      hasCosts: this.hasCosts === 1 ? true : false
+      hasCosts: this.hasCosts
     }
     this._agendaService.costsAR(data).then(res => {
       this.successMessage();
@@ -55,6 +57,7 @@ export class ViewComponent {
     let data = {
       "idRequest": this._idRequest,
       "observations": this.observation,
+      "dictum": this.dictum,
       "isCorrectInformation": this.isCorrect === 1 ? true : false,
       "idAuthor": this._sessionService.getUser().idUser
     }
@@ -72,8 +75,9 @@ export class ViewComponent {
   getDataRequest($value: RequestDetailResponseModel) {
     this._idRequest = $value.idRequest;
     this.dataRequest = $value;
-    this.showExencion = $value?.exemptionFormatData ? true : false;
-    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts ? true : false);
+    this.showDictamen = $value.hasCosts === null ? false : ($value.hasCosts === 1 ? true : false);
+    this.showExencion = $value.hasCosts === null ? false : ($value.hasCosts === 2 ? true : false);
+    this.showExante = $value.exanteFormatData === null ? false : ($value.hasCosts === 3 ? true : false);
   }
 
   successMessage() {

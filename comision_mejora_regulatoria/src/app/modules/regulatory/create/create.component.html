@@ -1,10 +1,17 @@
 <div class="container">
   <app-form-agenda (formEvent)="getEventForm($event)" (dataRequest)="getDataRequest($event)"></app-form-agenda>
+  <app-form-dictamen *ngIf="showDictamen" (formEvent)="getEventFormDictamen($event)" [dataRequest]="dataRequest"></app-form-dictamen>
   <app-form-exencion *ngIf="showExencion" (formEvent)="getEventFormExencion($event)" [dataRequest]="dataRequest"></app-form-exencion>
   <app-form-exante *ngIf="showExante" (formEvent)="getEventFormExante($event)" [dataRequest]="dataRequest"></app-form-exante>
+  <p *ngIf="dataRequest?.dictum">{{dataRequest?.dictum}}</p>
   <div *ngIf="showActions" class="actions">
     <button mat-raised-button color="primary" [disabled]="form?.valid" (click)="save(false)">{{TEXTS.SAVE}}</button>
     <button mat-raised-button color="primary" [disabled]="!form?.valid" (click)="save(true)">{{TEXTS.CREATE}}</button>
+  </div>
+
+  <div *ngIf="showActionsExencion && showDictamen" class="actions">
+    <button mat-raised-button color="primary" *ngIf="formDictamen" [disabled]="formDictamen?.valid" (click)="saveDictum(false)">{{TEXTS.SAVE}}</button>
+    <button mat-raised-button color="primary" [disabled]="!formDictamen?.valid" (click)="saveDictum(true)">{{TEXTS.SAVE_ALL}}</button>
   </div>
 
   <div *ngIf="showActionsExencion && showExencion" class="actions">

@@ -1,13 +1,21 @@
 <div class="container">
     <app-form-agenda (formEvent)="getEventForm($event)" (dataRequest)="getDataRequest($event)"></app-form-agenda>
     <div *ngIf="dataRequest?.requestStatus?.name === 'ATTENTION_RULING'">
-      <div class="has-costs">
+      <!-- <div class="has-costs">
         <label>¿Tiene costos de cumplimiento?</label>
         <mat-radio-group color="primary" aria-label="¿Tiene costos de cumplimiento?" [(ngModel)]="hasCosts">
           <mat-radio-button [value]="1">Si</mat-radio-button>
           <mat-radio-button [value]="2">No</mat-radio-button>
         </mat-radio-group>
-      </div>
+      </div> -->
+      <mat-form-field class="has-costs">
+        <mat-label>Elige formato</mat-label>
+        <mat-select [(ngModel)]="hasCosts">
+          <mat-option [value]="1">Formato AIR dictamen regulatorio</mat-option>
+          <mat-option [value]="2">Formato AIR exencion</mat-option>
+          <mat-option [value]="3">Formato AIR ordinario</mat-option>
+        </mat-select>
+      </mat-form-field>
       <div class="actions" *ngIf="showActions">
         <button mat-raised-button color="primary" [disabled]="hasCosts == 0" (click)="create()">{{TEXTS.SAVE}}</button>
       </div>
@@ -19,6 +27,10 @@
         <mat-radio-button [value]="1">Si</mat-radio-button>
         <mat-radio-button [value]="2">No</mat-radio-button>
       </mat-radio-group>
+      <mat-form-field *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+        <mat-label>Dictamen</mat-label>
+        <textarea matInput [(ngModel)]="dictum"></textarea>
+    </mat-form-field>
       <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>Observaciones</mat-label>
           <textarea matInput [(ngModel)]="observation"></textarea>
@@ -34,6 +46,29 @@
         <mat-radio-button [value]="1">Si</mat-radio-button>
         <mat-radio-button [value]="2">No</mat-radio-button>
       </mat-radio-group>
+      <mat-form-field *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+        <mat-label>Dictamen</mat-label>
+        <textarea matInput [(ngModel)]="dictum"></textarea>
+    </mat-form-field>
+      <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+          <mat-label>Observaciones</mat-label>
+          <textarea matInput [(ngModel)]="observation"></textarea>
+      </mat-form-field>
+      <div *ngIf="isCorrect" class="actions">
+          <button mat-raised-button color="primary" (click)="saveCorrect()">Enviar</button>
+      </div>
+    </div>
+    <app-form-dictamen *ngIf="showDictamen" [dataRequest]="dataRequest"></app-form-dictamen>
+    <div *ngIf="dataRequest?.requestStatus?.name === 'INTEGRATED_FORMAT' && showDictamen">
+      <mat-radio-group aria-label="Select an option" color="primary" [(ngModel)]="isCorrect">
+        <mat-label>¿La información es correcta?</mat-label>
+        <mat-radio-button [value]="1">Si</mat-radio-button>
+        <mat-radio-button [value]="2">No</mat-radio-button>
+      </mat-radio-group>
+      <mat-form-field *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+        <mat-label>Dictamen</mat-label>
+        <textarea matInput [(ngModel)]="dictum"></textarea>
+    </mat-form-field>
       <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>Observaciones</mat-label>
           <textarea matInput [(ngModel)]="observation"></textarea>

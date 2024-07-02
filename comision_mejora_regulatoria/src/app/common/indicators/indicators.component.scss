@@ -1,0 +1,21 @@
+.container {
+    padding: 20px;
+    .searcher {
+        display: flex;
+        justify-content: flex-end;
+    }
+
+    .actions {
+        display: flex;
+        .posted {
+            color: green;
+        }
+    }
+
+    .opinions {
+        background-color: #EA4034;
+        small {
+            color: white;
+        }
+    }
+}

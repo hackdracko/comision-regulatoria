@@ -21,7 +21,7 @@
                 <td>{{request?.nameRegulatoryProposal}}</td>
                 <td>{{request?.requestStatus?.description}}</td>
                 <td>
-                  <app-assign-analyst [idRequest]="request.idRequest" [analysts]="analysts" [request]="request" (reloadRequests)="reloadRequests($event)"></app-assign-analyst>
+                  <app-assign-analyst *ngIf="request.requestStatus.name==='READY_AIR'" [idRequest]="request.idRequest" [analysts]="analysts" [request]="request" (reloadRequests)="reloadRequests($event)"></app-assign-analyst>
                 </td>
                 <td>
                   <div class="actions">

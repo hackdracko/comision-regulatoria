@@ -21,7 +21,8 @@ export class AuthInterceptor implements HttpInterceptor {
     private _session: SessionService,
     private _auth: AuthService,
     private _loader: LoaderService,
-    private _dialog: MatDialog
+    private _dialog: MatDialog,
+    private _router: Router
   ) {
     this._token = '';
   }
@@ -58,6 +59,9 @@ export class AuthInterceptor implements HttpInterceptor {
                   this._auth.logout();
                 }
               break;
+            case 500:
+              this.sessionExpired();
+              break;
             default:
               this.errorMessage(_error);
               break;
@@ -92,6 +96,26 @@ export class AuthInterceptor implements HttpInterceptor {
 
     dialogRef.afterClosed().subscribe(result => {
 
+    });
+  }
+
+  sessionExpired() {
+    const contentMessage = 'La sesión expiro';
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Mensaje de sesión',
+      content: contentMessage,
+      cancel: '',
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(result => {
+      this._session.clearSession();
+      this._router.navigateByUrl('login');
     });
   }
 }

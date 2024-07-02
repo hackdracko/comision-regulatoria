@@ -8,9 +8,11 @@ export interface RequestDetailResponseModel {
   justificationProposal: string
   presentationDate: string
   isComplete: boolean
-  hasCosts: boolean
+  hasCosts: number
+  dictum: string
   exemptionFormatData?: ExemptionFormatData
-  exanteFormatData?: any,
+  exanteFormatData?: any
+  regulatoryOpinionFormatData?: any
   requestStatus?: RequestStatus
 }
 

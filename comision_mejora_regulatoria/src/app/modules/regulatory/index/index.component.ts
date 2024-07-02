@@ -3,10 +3,12 @@ import { MatDialog, MatDialogConfig } from '@angular/material/dialog';
 import { PageEvent } from '@angular/material/paginator';
 import { Router } from '@angular/router';
 import { TextConstants } from 'src/app/_constants/texts.contants';
+import { PostingRequestModel } from 'src/app/_models/posting-request.model';
 import { RequestByRolResponseModel } from 'src/app/_models/request-by-rol.response.model';
 import { AgendaService } from 'src/app/_services/agenda.service';
 import { DummyService } from 'src/app/_services/dummy.service';
 import { SessionService } from 'src/app/_services/session.service';
+import { MessageComponent } from 'src/app/common/message/message.component';
 import { SignatureComponent } from 'src/app/common/signature/signature.component';
 
 @Component({
@@ -59,6 +61,18 @@ export class IndexComponent {
     this.getRequests();
   }
 
+  assignDocument(id: string) {
+    const data: PostingRequestModel = {
+      idRequest: id,
+      idAuthor: this._sessionService.getUser().idUser,
+    }
+    this._agendaService.requestAir(data).then(res => {
+      if(res?.success) {
+        this.successMessageAirRequest();
+      }
+    });
+  }
+
   signature() {
     const dialogConfig = new MatDialogConfig();
     dialogConfig.width = '600px';
@@ -67,6 +81,27 @@ export class IndexComponent {
 
     dialogRef.afterClosed().subscribe(result => {
 
+    });
+  }
+
+  successMessageAirRequest() {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      type: 'message',
+      title: 'Solicitud de analisis de impacto regulatorio',
+      content: `La solicitud fue solicitada correctamente.`,
+      cancel: '',
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        this.getRequests();
+        this.goTo('regulatory/index');
+      }
     });
   }
 }
