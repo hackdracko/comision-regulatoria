@@ -16,6 +16,7 @@ import { SearcherComponent } from '../common/searcher/searcher.component';
 import { PaginatorComponent } from '../common/paginator/paginator.component';
 import { FormDictamenComponent } from '../common/form-dictamen/form-dictamen.component';
 import { IndicatorsComponent } from '../common/indicators/indicators.component';
+import { AngularEditorModule } from '@kolkov/angular-editor';
 
 @NgModule({
    imports: [
@@ -24,7 +25,8 @@ import { IndicatorsComponent } from '../common/indicators/indicators.component';
       HttpClientModule,
       RouterModule,
       CommonModule,
-      MaterialModule
+      MaterialModule,
+      AngularEditorModule
    ],
    declarations: [
       ErrorsViewerComponent,
@@ -46,6 +48,7 @@ import { IndicatorsComponent } from '../common/indicators/indicators.component';
       HttpClientModule,
       RouterModule,
       MaterialModule,
+      AngularEditorModule,
       ErrorsViewerComponent,
       FooterComponent,
       HeaderComponent,
@@ -56,7 +59,7 @@ import { IndicatorsComponent } from '../common/indicators/indicators.component';
       FormDictamenComponent,
       IndicatorsComponent,
       SearcherComponent,
-      PaginatorComponent
+      PaginatorComponent,
    ],
    providers: [
       SessionService

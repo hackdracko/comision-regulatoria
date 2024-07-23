@@ -8,6 +8,7 @@ import { CostsARequestModel } from 'src/app/_models/costs-ar-request.model';
 import { MessageComponent } from 'src/app/common/message/message.component';
 import { RequestDetailResponseModel } from 'src/app/_models/requests-detail.response.model';
 import { Router } from '@angular/router';
+import { AngularEditorConfig } from '@kolkov/angular-editor';
 
 @Component({
   selector: 'app-view',
@@ -37,6 +38,35 @@ export class ViewComponent {
     this.TEXTS = TextConstants;
     this.hasCosts = 0;
   }
+
+  config: AngularEditorConfig = {
+    editable: true,
+    spellcheck: true,
+    height: '15rem',
+    minHeight: '5rem',
+    placeholder: 'Dictamen',
+    translate: 'yes',
+    defaultParagraphSeparator: 'p',
+    defaultFontName: 'Arial',
+    toolbarHiddenButtons: [
+      ['insertImage', 'insertVideo', 'link', 'unlink', 'toggleEditorMode']
+      ],
+    customClasses: [
+      {
+        name: "quote",
+        class: "quote",
+      },
+      {
+        name: 'redText',
+        class: 'redText'
+      },
+      {
+        name: "titleText",
+        class: "titleText",
+        tag: "h1",
+      },
+    ]
+  };
 
   goTo(path: string) {
     this._router.navigateByUrl(path);

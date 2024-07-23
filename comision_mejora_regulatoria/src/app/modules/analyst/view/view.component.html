@@ -27,10 +27,10 @@
         <mat-radio-button [value]="1">Si</mat-radio-button>
         <mat-radio-button [value]="2">No</mat-radio-button>
       </mat-radio-group>
-      <mat-form-field *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+      <div *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
         <mat-label>Dictamen</mat-label>
-        <textarea matInput [(ngModel)]="dictum"></textarea>
-    </mat-form-field>
+        <angular-editor [config]="config" [(ngModel)]="dictum"></angular-editor>
+      </div>
       <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>Observaciones</mat-label>
           <textarea matInput [(ngModel)]="observation"></textarea>
@@ -46,10 +46,10 @@
         <mat-radio-button [value]="1">Si</mat-radio-button>
         <mat-radio-button [value]="2">No</mat-radio-button>
       </mat-radio-group>
-      <mat-form-field *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+      <div *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
         <mat-label>Dictamen</mat-label>
-        <textarea matInput [(ngModel)]="dictum"></textarea>
-    </mat-form-field>
+        <angular-editor [config]="config" [(ngModel)]="dictum"></angular-editor>
+      </div>
       <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>Observaciones</mat-label>
           <textarea matInput [(ngModel)]="observation"></textarea>
@@ -65,10 +65,10 @@
         <mat-radio-button [value]="1">Si</mat-radio-button>
         <mat-radio-button [value]="2">No</mat-radio-button>
       </mat-radio-group>
-      <mat-form-field *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+      <div *ngIf="isCorrect === 1" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
         <mat-label>Dictamen</mat-label>
-        <textarea matInput [(ngModel)]="dictum"></textarea>
-    </mat-form-field>
+        <angular-editor [config]="config" [(ngModel)]="dictum"></angular-editor>
+      </div>
       <mat-form-field *ngIf="isCorrect === 2" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
           <mat-label>Observaciones</mat-label>
           <textarea matInput [(ngModel)]="observation"></textarea>

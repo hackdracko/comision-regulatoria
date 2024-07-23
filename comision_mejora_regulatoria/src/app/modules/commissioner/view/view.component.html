@@ -3,5 +3,5 @@
     <app-form-dictamen *ngIf="showDictamen" [dataRequest]="dataRequest"></app-form-dictamen>
     <app-form-exencion *ngIf="showExencion" [dataRequest]="dataRequest"></app-form-exencion>
     <app-form-exante *ngIf="showExante" [dataRequest]="dataRequest"></app-form-exante>
-    <p *ngIf="dataRequest?.dictum">{{dataRequest?.dictum}}</p>
+    <div *ngIf="dataRequest?.dictum" [innerHTML]='dataRequest?.dictum'></div>
 </div>
