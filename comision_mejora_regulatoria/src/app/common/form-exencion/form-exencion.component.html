@@ -78,6 +78,7 @@
                 </mat-form-field>
             </form>
         </mat-tab>
+        
         <mat-tab label="Datos de contacto">
             <form [formGroup]="form">
                 <div class="col-sm-12 col-md-12 col-lg-12">
@@ -96,8 +97,34 @@
                     <span class="title">{{TEXTS.EMAIL}}</span>
                     <span class="content">{{dataRequest?.exemptionFormatData?.email}}</span>
                 </div>
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DICTAMEN_EDITOR}}</mat-label>
+                    <input matInput formControlName="editorAR">
+                    <mat-error><app-errors-viewer [control]="editorAR"></app-errors-viewer></mat-error>
+                </mat-form-field>
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DICTAMEN_AREA}}</mat-label>
+                    <input matInput formControlName="projectOperatingArea">
+                    <mat-error><app-errors-viewer [control]="projectOperatingArea"></app-errors-viewer></mat-error>
+                </mat-form-field>
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DICTAMEN_TELEPHONE}}</mat-label>
+                    <input matInput formControlName="operatingAreaPhone" numbersOnly>
+                    <mat-error><app-errors-viewer [control]="operatingAreaPhone"></app-errors-viewer></mat-error>
+                </mat-form-field>
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DICTAMEN_CELLPHONE}}</mat-label>
+                    <input matInput formControlName="operatingAreaCellphone" numbersOnly>
+                    <mat-error><app-errors-viewer [control]="operatingAreaCellphone"></app-errors-viewer></mat-error>
+                </mat-form-field>
+                <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
+                    <mat-label>{{TEXTS.DICTAMEN_EMAIL}}</mat-label>
+                    <input matInput formControlName="operatingAreaEmail">
+                    <mat-error><app-errors-viewer [control]="operatingAreaEmail"></app-errors-viewer></mat-error>
+                </mat-form-field>
             </form>
         </mat-tab>
+
         <mat-tab label="DEFINICIÓN DEL PROBLEMA Y OBJETIVOS GENERALES DE LA REGULACIÓN">
             <form [formGroup]="form">
                 <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">

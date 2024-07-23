@@ -14,6 +14,7 @@ export const TextConstants = {
     NAME_PROPOSAL: 'Nombre preliminar de la propuesta regulatoria.',
     NAME_PROPOSAL_SHORT: 'Nombre de la propuesta',
     SUBJECT_REGULATION: 'Materia sobre la que versará la regulación.',
+    CREATION_OR_MODIFICATION: 'La regulación es de creación o modificación, marcar la opción:',
     REGULATION: 'Regulación.',
     CREATION: 'Creación',
     UPDATE: 'Modificación',

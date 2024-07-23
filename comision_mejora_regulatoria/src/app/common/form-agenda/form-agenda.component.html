@@ -23,20 +23,26 @@
           <mat-error><app-errors-viewer [control]="regulationMatter"></app-errors-viewer></mat-error>
         </mat-form-field>
 
+        <mat-radio-group aria-label="Select an option" color="primary" formControlName="regulationCreationModification">
+          <mat-label>3.- {{TEXTS.CREATION_OR_MODIFICATION}}</mat-label>
+          <mat-radio-button [value]="true">{{TEXTS.CREATION}}</mat-radio-button>
+          <mat-radio-button [value]="false">{{TEXTS.UPDATE}}</mat-radio-button>
+        </mat-radio-group>
+
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>3.- {{TEXTS.PROBLEM_TO_RESOLVE}}</mat-label>
+          <mat-label>4.- {{TEXTS.PROBLEM_TO_RESOLVE}}</mat-label>
           <input matInput formControlName="problem">
           <mat-error><app-errors-viewer [control]="problem"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>4.- {{TEXTS.JUSTIFY_PROPOSAL}}</mat-label>
+          <mat-label>5.- {{TEXTS.JUSTIFY_PROPOSAL}}</mat-label>
           <textarea matInput rows="3" formControlName="justificationProposal"></textarea>
           <mat-error><app-errors-viewer [control]="justificationProposal"></app-errors-viewer></mat-error>
         </mat-form-field>
 
         <mat-form-field *ngIf="showCalendar" class="col-sm-12 col-md-12 col-lg-12" floatLabel="always">
-          <mat-label>5.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
+          <mat-label>6.- {{TEXTS.DATE_PRESENTATION}}</mat-label>
           <input matInput [matDatepicker]="picker" [matDatepickerFilter]="filterDate" [min]="minDate" formControlName="presentationDate">
           <mat-hint>MM/DD/YYYY</mat-hint>
           <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>

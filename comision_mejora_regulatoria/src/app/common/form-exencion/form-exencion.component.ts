@@ -50,6 +50,11 @@ export class FormExencionComponent {
       reductionPublicConsultation: ['', [Validators.required]],
       justifyReductionRequest: ['', [Validators.minLength(3)]],
       legalBasisAr: ['', [Validators.required, Validators.minLength(3)]],
+      editorAR: ['', [Validators.required, Validators.minLength(3)]],
+      projectOperatingArea: ['', [Validators.required, Validators.minLength(3)]],
+      operatingAreaPhone: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
+      operatingAreaCellphone: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
+      operatingAreaEmail: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
       explainBrieflyAr: ['', [Validators.required, Validators.minLength(3)]],
       justifyReasonsNoCosts: ['', [Validators.required, Validators.minLength(3)]],
       createsNewObligations: ['', [Validators.required, Validators.minLength(3)]],
@@ -84,6 +89,11 @@ export class FormExencionComponent {
     this.reductionPublicConsultation?.setValue(this.dataRequest?.exemptionFormatData?.reductionPublicConsultation);
     this.justifyReductionRequest?.setValue(this.dataRequest?.exemptionFormatData?.justifyReductionRequest);
     this.legalBasisAr?.setValue(this.dataRequest?.exemptionFormatData?.legalBasisAr);
+    this.editorAR?.setValue(this.dataRequest?.exemptionFormatData?.editorAR);
+    this.projectOperatingArea?.setValue(this.dataRequest?.exemptionFormatData?.projectOperatingArea);
+    this.operatingAreaPhone?.setValue(this.dataRequest?.exemptionFormatData?.operatingAreaPhone);
+    this.operatingAreaCellphone?.setValue(this.dataRequest?.exemptionFormatData?.operatingAreaCellphone);
+    this.operatingAreaEmail?.setValue(this.dataRequest?.exemptionFormatData?.operatingAreaEmail);
     this.explainBrieflyAr?.setValue(this.dataRequest?.exemptionFormatData?.explainBrieflyAr);
     this.justifyReasonsNoCosts?.setValue(this.dataRequest?.exemptionFormatData?.justifyReasonsNoCosts);
     this.createsNewObligations?.setValue(this.dataRequest?.exemptionFormatData?.createsNewObligations);
@@ -125,6 +135,26 @@ export class FormExencionComponent {
 
   get legalBasisAr() {
     return this.form.get('legalBasisAr');
+  }
+
+  get editorAR() {
+    return this.form.get('editorAR');
+  }
+
+  get projectOperatingArea() {
+    return this.form.get('projectOperatingArea');
+  }
+
+  get operatingAreaPhone() {
+    return this.form.get('operatingAreaPhone');
+  }
+
+  get operatingAreaCellphone() {
+    return this.form.get('operatingAreaCellphone');
+  }
+
+  get operatingAreaEmail() {
+    return this.form.get('operatingAreaEmail');
   }
 
   get explainBrieflyAr() {

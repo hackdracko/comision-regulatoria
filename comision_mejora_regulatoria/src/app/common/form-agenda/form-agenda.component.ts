@@ -50,6 +50,7 @@ export class FormAgendaComponent {
     this.form = this._formBuilder.group({
       nameRegulatoryProposal: ['', [Validators.required, Validators.minLength(3)]],
       regulationMatter: ['', [Validators.required, Validators.minLength(3)]],
+      regulationCreationModification: [true, [Validators.required]],
       problem: ['', [Validators.required, Validators.minLength(3)]],
       justificationProposal: ['', [Validators.required, Validators.minLength(3)]],
       presentationDate: [new Date()]
@@ -95,6 +96,10 @@ export class FormAgendaComponent {
     return this.form.get('regulationMatter');
   }
 
+  get regulationCreationModification() {
+    return this.form.get('regulationCreationModification');
+  }
+
   get problem() {
     return this.form.get('problem');
   }
@@ -117,6 +122,7 @@ export class FormAgendaComponent {
         this.direction = res?.data?.direction;
         this.nameRegulatoryProposal?.setValue(res?.data?.nameRegulatoryProposal);
         this.regulationMatter?.setValue(res?.data?.regulationMatter);
+        this.regulationCreationModification?.setValue(res?.data?.regulationCreationModification);
         this.problem?.setValue(res?.data?.problem);
         this.justificationProposal?.setValue(res?.data?.justificationProposal);
         let presentationDate = res?.data?.presentationDate;
@@ -130,6 +136,7 @@ export class FormAgendaComponent {
         if (isComplete) {
           this.nameRegulatoryProposal?.disable();
           this.regulationMatter?.disable();
+          this.regulationCreationModification?.disable();
           this.problem?.disable();
           this.justificationProposal?.disable(); 
         }

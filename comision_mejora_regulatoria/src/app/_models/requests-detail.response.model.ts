@@ -4,13 +4,14 @@ export interface RequestDetailResponseModel {
   obligatedSubject: ObligatedSubject
   nameRegulatoryProposal: string
   regulationMatter: string
+  regulationCreationModification: boolean
   problem: string
   justificationProposal: string
   presentationDate: string
   isComplete: boolean
   hasCosts: number
   dictum: string
-  exemptionFormatData?: ExemptionFormatData
+  exemptionFormatData?: any
   exanteFormatData?: any
   regulatoryOpinionFormatData?: any
   requestStatus?: RequestStatus

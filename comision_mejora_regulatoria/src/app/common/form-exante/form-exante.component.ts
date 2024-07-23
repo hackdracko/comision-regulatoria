@@ -43,6 +43,12 @@ export class FormExanteComponent {
       reductionPublicConsultation: ['', [Validators.required]],
       justifyReductionRequest: ['', [Validators.minLength(3)]],
       legalBasisAr: ['', [Validators.required, Validators.minLength(3)]],
+      editorAR: ['', [Validators.required, Validators.minLength(3)]],
+      projectOperatingArea: ['', [Validators.required, Validators.minLength(3)]],
+      operatingAreaPhone: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
+      operatingAreaCellphone: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(10)]],
+      operatingAreaEmail: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(100)]],
+
       describeGeneralObjectives: ['', [Validators.required, Validators.minLength(3)]],
       describeProblematicOrigin: ['', [Validators.required, Validators.minLength(3)]],
       solveProblemRaised: ['', [Validators.required, Validators.minLength(3)]],
@@ -185,6 +191,26 @@ export class FormExanteComponent {
 
   get legalBasisAr() {
     return this.form.get('legalBasisAr');
+  }
+
+  get editorAR() {
+    return this.form.get('editorAR');
+  }
+
+  get projectOperatingArea() {
+    return this.form.get('projectOperatingArea');
+  }
+
+  get operatingAreaPhone() {
+    return this.form.get('operatingAreaPhone');
+  }
+
+  get operatingAreaCellphone() {
+    return this.form.get('operatingAreaCellphone');
+  }
+
+  get operatingAreaEmail() {
+    return this.form.get('operatingAreaEmail');
   }
 
   get describeGeneralObjectives() {
