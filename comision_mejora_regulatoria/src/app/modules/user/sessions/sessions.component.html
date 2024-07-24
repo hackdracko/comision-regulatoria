@@ -1,0 +1,32 @@
+<div class="container">
+    <div class="searcher">
+      <app-searcher (searcherEvent)="getSearch($event)"></app-searcher>
+    </div>
+    
+    <div class="close-session">
+        <button class="close-session" mat-raised-button *ngIf="users.length > 0" color="primary" (click)="closeSessions()">Borrar todas las sesiones</button>
+    </div>
+    <div class="table-content">
+        <table class="table">
+            <thead>
+              <tr>
+                <th scope="col">{{TEXTS.EMAIL}}</th>
+                <th scope="col">{{TEXTS.FULLNAME}}</th>
+                <th scope="col">{{TEXTS.ACTIONS}}</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr *ngFor="let session of users">
+                <th scope="row">{{session.email}}</th>
+                <td>{{session.name}} {{session.lastName}} {{session.secondLastName}}</td>
+                <td>
+                    <mat-icon aria-hidden="false" aria-label="icon" fontIcon="close" (click)="closeSessionByUser(session)"></mat-icon>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <div>
+            <app-paginator [length]="length" (paginatorEvent)="getPaginatorEvent($event)"></app-paginator>
+          </div>
+    </div>
+</div>

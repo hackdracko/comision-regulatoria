@@ -49,7 +49,7 @@ export class ViewComponent {
     defaultParagraphSeparator: 'p',
     defaultFontName: 'Arial',
     toolbarHiddenButtons: [
-      ['insertImage', 'insertVideo', 'link', 'unlink', 'toggleEditorMode']
+      ['insertImage', 'insertVideo', 'link', 'unlink']
       ],
     customClasses: [
       {

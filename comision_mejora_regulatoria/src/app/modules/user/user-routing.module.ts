@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import { IndexComponent } from './index/index.component';
+import { SessionsComponent } from './sessions/sessions.component';
 
 const routes: Routes = [
   {
@@ -9,7 +10,10 @@ const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'index', component: IndexComponent
+    path: 'index', component: IndexComponent,
+  },
+  {
+    path: 'sessions', component: SessionsComponent,
   },
 ];
 

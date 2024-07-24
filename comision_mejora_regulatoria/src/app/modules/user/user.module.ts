@@ -4,10 +4,12 @@ import { IndexComponent } from './index/index.component';
 import { SharedModule } from '@shared/shared.module';
 import { UserRoutingModule } from './user-routing.module';
 import { DummyService } from 'src/app/_services/dummy.service';
+import { SessionsComponent } from './sessions/sessions.component';
 
 @NgModule({
   declarations: [
-    IndexComponent
+    IndexComponent,
+    SessionsComponent
   ],
   imports: [
     SharedModule,

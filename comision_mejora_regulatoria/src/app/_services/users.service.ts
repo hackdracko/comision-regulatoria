@@ -48,4 +48,23 @@ export class UsersService {
     const url = environment.apiUrl + 'users/updatePassword';
     return this._http.put<any>(url, data).toPromise();
   }
+
+  getAllSessions(page: number, size: number, search: string, idAuthor: string) {
+    const url = environment.apiUrl + 'users/allSessions';
+    let params = new HttpParams();
+    params = params.append('page', page);
+    params = params.append('size', size);
+    params = params.append('search', search);
+    params = params.append('admin', idAuthor);
+    return this._http.get<ResponseModel<any>>(url, {params: params, responseType: 'json'}).toPromise();
+  }
+
+  deleteSessionByUser(idAuthor: string, userEmail: string) {
+    const url = environment.apiUrl + 'users/removeSession';
+    let params = new HttpParams();
+    params = params.append('admin', idAuthor);
+    params = params.append('userEmail', userEmail);
+    return this._http.delete<any>(url, {params: params, responseType: 'json'}).toPromise();
+  }
+  
 }

@@ -64,7 +64,8 @@ export class SkeletonComponent {
       {"id": 4, "menu": "Bandeja de solicitudes", "route": "/supervisor/index", "isActive": false, "role": ["SUPERVISOR"]},
       {"id": 5, "menu": "Bandeja de solicitudes", "route": "/analyst/index", "isActive": false, "role": ["ANALYST"]},
       {"id": 6, "menu": "Bandeja de solicitudes", "route": "/commissioner/index", "isActive": false, "role": ["COMMISIONER"]},
-      {"id": 6, "menu": "Indicadores", "route": "/supervisor/indicators", "isActive": false, "role": ["SUPERVISOR"]},
+      {"id": 7, "menu": "Indicadores", "route": "/supervisor/indicators", "isActive": false, "role": ["SUPERVISOR"]},
+      {"id": 8, "menu": "Sesiones", "route": "/user/sessions", "isActive": false, "role": ["ADMIN"]},
     ]
   }
 

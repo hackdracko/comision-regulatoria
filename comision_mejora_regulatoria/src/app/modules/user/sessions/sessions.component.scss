@@ -1,0 +1,12 @@
+.container {
+    padding: 20px;
+    .searcher {
+        display: flex;
+        justify-content: flex-end;
+    }
+    .close-session {
+        display: flex;
+        justify-content: flex-end;
+        margin-bottom: 20px;
+    }
+}
