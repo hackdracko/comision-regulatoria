@@ -48,9 +48,10 @@ export class FormAgendaComponent {
 
   initForm() {
     this.form = this._formBuilder.group({
+      hasRegulatoryProposalsPresent: [''],
       nameRegulatoryProposal: ['', [Validators.required, Validators.minLength(3)]],
       regulationMatter: ['', [Validators.required, Validators.minLength(3)]],
-      regulationCreationModification: [true, [Validators.required]],
+      regulationCreationModification: ['', [Validators.required]],
       problem: ['', [Validators.required, Validators.minLength(3)]],
       justificationProposal: ['', [Validators.required, Validators.minLength(3)]],
       presentationDate: [new Date()]
@@ -60,11 +61,46 @@ export class FormAgendaComponent {
     this.formOnChanges();
   }
 
+  changeFormValidators() {
+    if (this.hasRegulatoryProposalsPresent.value) {
+      this.nameRegulatoryProposal.setValidators([Validators.required]);
+      this.nameRegulatoryProposal.updateValueAndValidity();
+      this.regulationMatter.setValidators([Validators.required, Validators.minLength(3)]);
+      this.regulationMatter.updateValueAndValidity();
+      this.regulationMatter.setValidators([Validators.required, Validators.minLength(3)]);
+      this.regulationMatter.updateValueAndValidity();
+      this.regulationCreationModification.setValidators([Validators.required]);
+      this.regulationCreationModification.updateValueAndValidity();
+      this.problem.setValidators([Validators.required, Validators.minLength(3)]);
+      this.problem.updateValueAndValidity();
+      this.justificationProposal.setValidators([Validators.required, Validators.minLength(3)]);
+      this.justificationProposal.updateValueAndValidity();
+      this.presentationDate.setValidators([Validators.required]);
+      this.presentationDate.updateValueAndValidity();
+    } else {
+      this.nameRegulatoryProposal.setValidators([]);
+      this.nameRegulatoryProposal.updateValueAndValidity();
+      this.regulationMatter.setValidators([]);
+      this.regulationMatter.updateValueAndValidity();
+      this.regulationMatter.setValidators([]);
+      this.regulationMatter.updateValueAndValidity();
+      this.regulationCreationModification.setValidators([]);
+      this.regulationCreationModification.updateValueAndValidity();
+      this.problem.setValidators([]);
+      this.problem.updateValueAndValidity();
+      this.justificationProposal.setValidators([]);
+      this.justificationProposal.updateValueAndValidity();
+      this.presentationDate.setValidators([]);
+      this.presentationDate.updateValueAndValidity();
+    }
+  }
+
   getParams() {
     this._authService.getParams('IS_FLAG_FORCE').then(res => {
-      this.forceCalendar = res?.data
+      this.forceCalendar = res?.data;
       if(this.forceCalendar) {
         this.showCalendar = true;
+        this.hasRegulatoryProposalsPresent.addValidators([Validators.required]);
         this.presentationDate.addValidators(Validators.required);
       }
     });
@@ -86,6 +122,10 @@ export class FormAgendaComponent {
     if(this.showCalendar) {
       this.presentationDate.addValidators(Validators.required);
     }
+  }
+
+  get hasRegulatoryProposalsPresent() {
+    return this.form.get('hasRegulatoryProposalsPresent');
   }
 
   get nameRegulatoryProposal() {
@@ -117,6 +157,13 @@ export class FormAgendaComponent {
       if (res?.success) {
         let isComplete = res?.data?.isComplete;
         this.dataRequest.emit(res.data);
+        if (res?.data?.hasRegulatoryProposalsPresent != null) {
+          this.showCalendar = true;
+          this.hasRegulatoryProposalsPresent?.setValue(res?.data?.hasRegulatoryProposalsPresent);
+        } else {
+          this.forceCalendar = false;
+          this.showCalendar = false;
+        }
         this.showExencion = res?.data?.hasCosts === null ? false : (res?.data?.hasCosts ? false : true);
         this.subject = res?.data?.obligatedSubject;
         this.direction = res?.data?.direction;
@@ -134,6 +181,7 @@ export class FormAgendaComponent {
         }
         this.presentationDate?.setValue(dateConvert);
         if (isComplete) {
+          this.hasRegulatoryProposalsPresent?.disable();
           this.nameRegulatoryProposal?.disable();
           this.regulationMatter?.disable();
           this.regulationCreationModification?.disable();
@@ -155,4 +203,15 @@ export class FormAgendaComponent {
     const year = (date || new Date()).getFullYear();
     return ((day === 1 || day === 2 || day === 3 || day === 4 || day === 5) && (month === 4 || month === 10) && year === 2024);
   };
+
+  checkValidationProposalPresent() {
+    let flag = true;
+    if(this.forceCalendar || this.showCalendar) {
+      if(!this.hasRegulatoryProposalsPresent.value) {
+        flag = false;
+      }
+    }
+    return flag;
+
+  }
 }

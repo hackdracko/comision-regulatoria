@@ -4,7 +4,7 @@
   <app-form-exencion *ngIf="showExencion" (formEvent)="getEventFormExencion($event)" [dataRequest]="dataRequest"></app-form-exencion>
   <app-form-exante *ngIf="showExante" (formEvent)="getEventFormExante($event)" [dataRequest]="dataRequest"></app-form-exante>
   <div *ngIf="dataRequest?.dictum" [innerHTML]='dataRequest?.dictum'></div>
-  <div *ngIf="showActions" class="actions">
+  <div *ngIf="showActions && form" class="actions">
     <button mat-raised-button color="primary" [disabled]="form?.valid" (click)="save(false)">{{TEXTS.SAVE}}</button>
     <button mat-raised-button color="primary" [disabled]="!form?.valid" (click)="save(true)">{{TEXTS.CREATE}}</button>
   </div>

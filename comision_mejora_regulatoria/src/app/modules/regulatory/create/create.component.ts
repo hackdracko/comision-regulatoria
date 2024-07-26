@@ -45,11 +45,32 @@ export class CreateComponent {
     this.form.value.idAuthor = this._sessionService.getUser().idUser;
     this.form.value.isComplete = isComplete;
     let date = this.form.value.presentationDate ? (moment(this.form.value.presentationDate)).format('YYYY-MM-DD') : '';
-    this.form.value.presentationDate = date;
+    if(this.form.value.hasOwnProperty('hasRegulatoryProposalsPresent')) {
+      if (this.form.value.hasRegulatoryProposalsPresent) {let date = this.form.value.presentationDate ? (moment(this.form.value.presentationDate)).format('YYYY-MM-DD') : '';
+        this.form.value.presentationDate = date;
+      } else {
+        if (this.form.value.hasRegulatoryProposalsPresent === ''){
+          delete this.form.value.hasRegulatoryProposalsPresent;
+          this.form.value.presentationDate = date;
+        } else {
+          delete this.form.value.regulationCreationModification;
+          delete this.form.value.justificationProposal;
+          delete this.form.value.nameRegulatoryProposal;
+          delete this.form.value.presentationDate;
+          delete this.form.value.problem;
+          delete this.form.value.regulationMatter;
+          this.form.value.idRequest = null;
+        }
+      }
+    } else {let date = this.form.value.presentationDate ? (moment(this.form.value.presentationDate)).format('YYYY-MM-DD') : '';
+      this.form.value.presentationDate = date;
+    }
     this._agendaService.create(this.form.value).then(res => {
       if(res.success) {
         this.goTo('regulatory/index');
       }
+    }).catch(e => {
+      this.goTo('regulatory/index');
     });
   }
 

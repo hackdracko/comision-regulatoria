@@ -1,4 +1,6 @@
 export const TextConstants = {
+    YES: 'Si',
+    NO: 'No',
     FULLNAME: 'Nombre completo',
     NAME: 'Nombre',
     PROFILES: 'Perfil(es)',
@@ -105,6 +107,7 @@ export const TextConstants = {
     FORM_NAME: 'Nombre',
     FORM_LASTNAME: 'Apellido paterno',
     FORM_SECONDLASTNAME: 'Apellido Materno',
+    FORM_PROPOSAL_PRESENT: 'En este periodo de solicitud de agenda Regulatoria. ¿Tiene propuestas regulatorias a presentar?',
     FORM_SUBJECT: 'Sujeto obligado',
     FORM_ADDRESS: 'Dirección o unidad',
     FORM_PHONE: 'Teléfono',
