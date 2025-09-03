@@ -171,8 +171,6 @@
                     <mat-error><app-errors-viewer [control]="attachElectronicVersions"></app-errors-viewer></mat-error>
                 </mat-form-field>
             </form>
-            <input #csvInput hidden="true" type="file" onclick="this.value=null" (change)="csvInputChange($event)"/>
-            <button mat-flat-button color="primary" (click)="csvInput.click()">Cargar Archivo</button>
         </mat-tab>
     </mat-tab-group>
 </div>

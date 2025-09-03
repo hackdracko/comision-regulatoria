@@ -229,6 +229,10 @@ export class IndexComponent {
     window.open(this._agendaService.getReport(idRequest), "_blank");
   }
 
+  downloadFile(idRequest: string) {
+    window.open(this._agendaService.downloadFile(idRequest), "_blank");
+  }
+
   getPaginatorEvent(data: PageEvent) {
     this.page = data.pageIndex;
     this.size = data.pageSize;

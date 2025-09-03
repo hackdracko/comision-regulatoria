@@ -113,4 +113,17 @@ export class AgendaService {
     params = params.append('auth', auth);
     return this._http.get<ResponseModel<null>>(url, {params: params, responseType: 'json'}).toPromise();
   }
+
+  uploadFile(file: File, idRequest: string, idAuthor: string) {
+    const url = environment.apiUrl + 'request/requestAIR';
+    const formData: FormData = new FormData();
+    formData.append('file', file, file.name);
+    formData.append('idRequest', idRequest);
+    formData.append('idAuthor', idAuthor);
+    return this._http.put<any>(url, formData).toPromise();
+  }
+
+  downloadFile(id: string) {
+    return environment.apiUrl + 'request/downloadFile?idRequest=' + id;
+  }
 }

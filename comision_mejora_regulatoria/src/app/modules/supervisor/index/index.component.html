@@ -26,11 +26,12 @@
                 <td>
                   <div class="actions">
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('supervisor/view/' + request.idRequest)"></mat-icon>
-                    <mat-icon *ngIf="!request.publicInterfacePosting && request.requestStatus.name !== 'NOT_PRESENT'" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_up" (click)="posting(true, request)"></mat-icon>
+                    <!-- <mat-icon *ngIf="!request.publicInterfacePosting && request.requestStatus.name !== 'NOT_PRESENT'" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_up" (click)="posting(true, request)"></mat-icon> -->
                     <mat-icon *ngIf="request.publicInterfacePosting" class="posted" aria-hidden="false" aria-label="icon" fontIcon="language" (click)="posting(false, request)"></mat-icon>
                     <mat-icon *ngIf="request.requestStatus.name === 'READY_FOR_OPINION'" color="primary" aria-hidden="false" aria-label="icon" fontIcon="file_open" (click)="continuityRequest(request.idRequest)"></mat-icon>
-                    <mat-icon *ngIf="request.requestStatus.name === 'FINISHED'" color="primary" aria-hidden="false" aria-label="icon" fontIcon="picture_as_pdf" (click)="getReport(request.idRequest)"></mat-icon>
+                    <mat-icon *ngIf="request.requestStatus.name === 'FINISHED'" color="primary" aria-hidden="false" aria-label="icon" fontIcon="folder_open" (click)="getReport(request.idRequest)"></mat-icon>
                     <mat-icon *ngIf="request.requestStatus.name !== 'NOT_PRESENT'" aria-hidden="false" aria-label="icon" fontIcon="delete" (click)="remove(request)"></mat-icon>
+                    <mat-icon *ngIf="request.requestStatus.name !== 'NOT_PRESENT'" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_down" (click)="downloadFile(request.idRequest)"></mat-icon>
                     <!-- <mat-icon *ngIf="request.requestStatus.name === 'FINISHED'" aria-hidden="false" aria-label="icon" (click)="signature(request.idRequest)"> <span class="material-symbols-outlined"> signature </span></mat-icon> -->
                   </div>
                   <mat-chip *ngIf="request?.opinions! > 0" class="opinions" (click)="showOpinions(request.idRequest)">

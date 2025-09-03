@@ -1,5 +1,5 @@
 <div class="message" *ngIf="data.type==='message'">
-    <div mat-dialog-title class="title">{{data.title}}</div>
+    <div mat-dialog-title align="center" class="title">{{data.title}}</div>
     <div mat-dialog-content class="content">{{data.content}}</div>
     <div class="actions">
         <button mat-raised-button *ngIf="data.cancel" color="primary" (click)="close()">{{data.cancel}}</button>
@@ -8,7 +8,7 @@
 </div>
 
 <div class="message" *ngIf="data.type==='recovery'">
-    <div mat-dialog-title class="title">{{data.title}}</div>
+    <div mat-dialog-title align="center" class="title">{{data.title}}</div>
     <div mat-dialog-content class="content-recovery">{{data.content}}</div>
     <div class="recovery-form">
         <form [formGroup]="form">
@@ -40,4 +40,26 @@
         <button mat-raised-button *ngIf="data.cancel" color="primary" (click)="close()">{{data.cancel}}</button>
         <button mat-raised-button *ngIf="data.accept" [disabled]="!form.valid"  color="primary" (click)="recovery()">{{data.accept}}</button>
     </div>
+</div>
+
+<div class="message" *ngIf="data.type==='uploadFile'">
+  <div mat-dialog-title align="center" class="title">{{data.title}}</div>
+  <div mat-dialog-content class="content-upload">
+
+    <div>
+      {{data.content}}
+    </div>
+
+    <small>{{uploadText}}</small>
+  
+    <div *ngIf="!flagUploaded" class="upload-container">
+      <input #fileInput hidden="true" type="file" onclick="this.value=null" (change)="uploadDocument($event)"/>
+      <button mat-flat-button color="primary" (click)="fileInput.click()">Cargar Archivo</button>
+    </div>
+  </div>
+  <div class="actions">
+    <button mat-raised-button *ngIf="data.cancel && !flagUploaded" color="primary" (click)="close()">Cerrar</button>
+    <button mat-raised-button *ngIf="!flagUploaded" [disabled]="!flagUploadFile"  color="warn" (click)="sendFile()">Enviar archivo</button>
+    <button mat-raised-button *ngIf="flagUploaded" color="primary" (click)="next()">{{data.accept}}</button>
+  </div>
 </div>

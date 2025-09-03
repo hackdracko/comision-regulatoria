@@ -54,4 +54,8 @@ export class IndexComponent {
     this.size = data.pageSize;
     this.getRequests();
   }
+
+  downloadFile(idRequest: string) {
+    window.open(this._agendaService.downloadFile(idRequest), "_blank");
+  }
 }

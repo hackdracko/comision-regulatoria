@@ -61,6 +61,28 @@ export class IndexComponent {
     this.getRequests();
   }
 
+  uploadFile(id: string) {
+    const dialogConfig = new MatDialogConfig();
+    dialogConfig.width = '400px';
+    dialogConfig.disableClose = true;
+    dialogConfig.data = {
+      idRequest: id,
+      type: 'uploadFile',
+      title: 'Solicitud de analisis de impacto regulatorio',
+      content: `Es obligatorio subir la propuesta regulatoria en un archivo word`,
+      cancel: TextConstants.MESSAGE_CANCEL,
+      accept: TextConstants.MESSAGE_ACCEPT
+    }
+    const dialogRef = this._dialog.open(MessageComponent, dialogConfig);
+
+    dialogRef.afterClosed().subscribe(res => {
+      if(res){
+        this.getRequests();
+        this.goTo('regulatory/index');
+      }
+    });
+  }
+
   assignDocument(id: string) {
     const data: PostingRequestModel = {
       idRequest: id,
@@ -104,4 +126,5 @@ export class IndexComponent {
       }
     });
   }
+
 }

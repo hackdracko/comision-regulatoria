@@ -26,7 +26,6 @@ export class SignatureComponent {
   }
 
   loadScript() {
-    debugger;
     this._script = this._renderer2.createElement('script');
     this._script.type = `text/javascript`;
     this._script.text = `

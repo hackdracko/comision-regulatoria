@@ -230,8 +230,5 @@ export class FormExencionComponent {
   goTo(path: string) {
     this._router.navigateByUrl(path);
   }
-
-  csvInputChange(fileInputEvent: any) {
-    console.log(fileInputEvent.target.files[0]);
-  }
+  
 }

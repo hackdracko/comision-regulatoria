@@ -21,6 +21,7 @@
                 <td>{{request.requestStatus.description}}</td>
                 <td>
                     <mat-icon aria-hidden="false" aria-label="icon" fontIcon="search" (click)="goTo('analyst/view/' + request.idRequest)"></mat-icon>
+                    <mat-icon *ngIf="request.requestStatus.name !== 'NOT_PRESENT'" aria-hidden="false" aria-label="icon" fontIcon="arrow_circle_down" (click)="downloadFile(request.idRequest)"></mat-icon>
                 </td>
               </tr>
             </tbody>
